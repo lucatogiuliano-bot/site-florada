@@ -65,3 +65,35 @@ function converterData(texto) {
   if (m) return m[3] + '-' + m[2].padStart(2, '0') + '-' + m[1].padStart(2, '0');
   return null;
 }
+// Planilha só da irrigação: colunas data e irrigacao (mm por dia).
+// Devolve um mapa data → mm. Dias que não estão na planilha contam como sem irrigação.
+function lerIrrigacaoCSV(texto) {
+  texto = texto.replace(/^\uFEFF/, '');
+  const linhas = texto.split(/\r?\n/).filter(l => l.trim() !== '');
+  if (linhas.length < 2) throw new Error('a planilha da irrigação está vazia.');
+  const separador = linhas[0].includes(';') ? ';' : ',';
+  const cabecalho = linhas[0].split(separador).map(c => c.trim().toLowerCase());
+  const iData = cabecalho.indexOf('data');
+  const iIrr = cabecalho.indexOf('irrigacao');
+  if (iData === -1 || iIrr === -1) {
+    throw new Error('a planilha da irrigação precisa das colunas "data" e "irrigacao".');
+  }
+  const mapa = new Map();
+  const problemas = [];
+  for (let n = 1; n < linhas.length; n++) {
+    const campos = linhas[n].split(separador).map(c => c.trim());
+    const data = converterData(campos[iData]);
+    const bruto = campos[iIrr] || '0';
+    const mm = Number(separador === ';' ? bruto.replace(',', '.') : bruto);
+    if (data === null || !Number.isFinite(mm) || mm < 0) { problemas.push(n + 1); continue; }
+    mapa.set(data, (mapa.get(data) || 0) + mm);   // duas linhas no mesmo dia: soma
+  }
+  return { mapa, problemas };
+}
+
+// Põe a irrigação da planilha própria dentro dos dados do clima
+function juntarIrrigacao(dados, mapa) {
+  dados.irrigacao = dados.datas.map(d => mapa.get(d) || 0);
+  const ano = dados.datas[0].slice(0, 4);
+  return [...mapa.keys()].filter(d => d.slice(0, 4) !== ano).length;   // dias fora do ano do clima
+}

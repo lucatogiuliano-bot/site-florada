@@ -110,7 +110,7 @@ function preverFlorada(datas, excesso, gd, p) {
 
   // 1. Liberação: primeiro dia com excesso de água depois dos 90 dias de indução
   let liberacao = null;
-  for (let i = inicio + p.diasInducao; i < datas.length; i++) {
+  for (let i = inicio + p.diasInducao; i < datas.length && datas[i] <= dataBorda; i++) {
     if (excesso[i] > 0) { liberacao = i; break; }
   }
   if (liberacao === null) return { liberacao: null, florada: dataBorda, borda: true };
@@ -147,4 +147,16 @@ const FAIXAS_PREVISAO = {
 const DATA_REFERENCIA = {
   irrigado: { dia: '08-05', texto: 'mediana das floradas irrigadas da calibração' },
   sequeiro: { dia: '09-19', texto: 'mediana das floradas de sequeiro da calibração' }
+};
+// Ajuste das variedades (protocolo, seção R44): dias somados à data prevista
+const AJUSTE_VARIEDADE = {
+  'pera':         { nome: 'Pera',         dias: 0 },
+  'natal':        { nome: 'Natal',        dias: 0 },
+  'valencia':     { nome: 'Valência',     dias: 0 },
+  'folha-murcha': { nome: 'Folha Murcha', dias: 0 },
+  'lima':         { nome: 'Lima',         dias: 0 },
+  'bahia':        { nome: 'Bahia',        dias: 0 },
+  'ponkan':       { nome: 'Ponkan',       dias: 28 },
+  'murcote':      { nome: 'Murcote',      dias: 25, aviso: 'Ajuste da Murcote ainda com poucos dados.' },
+  'cravo':        { nome: 'Cravo',        dias: 0 }
 };
