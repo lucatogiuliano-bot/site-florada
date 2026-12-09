@@ -1,0 +1,435 @@
+// app.js – cuida da tela (o cálculo fica no modelo.js)
+
+// 1. Acha os elementos da página pelo id
+const campoMunicipio    = document.getElementById('municipio');
+const listaMunicipios   = document.getElementById('lista-municipios');
+const infoMunicipio     = document.getElementById('info-municipio');
+const campoAno          = document.getElementById('ano');
+const blocoAno          = document.getElementById('campo-ano');
+const blocoArquivo      = document.getElementById('campo-arquivo');
+const campoArquivo      = document.getElementById('arquivo');
+const campoVariedade    = document.getElementById('variedade');
+const campoCadValor     = document.getElementById('cad-valor');
+const textoCadMunicipio = document.getElementById('texto-cad-municipio');
+const botaoPrever       = document.getElementById('botao-prever');
+const areaResultado     = document.getElementById('resultado');
+const conteudoResultado = document.getElementById('conteudo-resultado');
+const campoIrrigacao    = document.getElementById('campo-irrigacao');
+const arquivoIrrigacao  = document.getElementById('arquivo-irrigacao');
+
+let municipioEscolhido = null;   // { codigo, m } ou null
+
+const valorMarcado = nome => document.querySelector(`input[name="${nome}"]:checked`).value;
+
+// 2. Preparação da tela
+// Anos: do mais recente ao mais antigo
+for (let a = ULTIMO_ANO_XAVIER; a >= PRIMEIRO_ANO_HISTORICO; a--) campoAno.add(new Option(a, a));
+
+// Lista de municípios para a busca
+carregarMunicipios().then(lista => {
+  const rotulos = Object.values(lista).map(rotuloMunicipio).sort((a, b) => a.localeCompare(b, 'pt-BR'));
+  listaMunicipios.innerHTML = rotulos.map(r => `<option value="${r}">`).join('');
+}).catch(erro => {
+  infoMunicipio.hidden = false;
+  infoMunicipio.innerHTML = `<p class="aviso">Não consegui carregar a lista de municípios: ${erro.message}</p>`;
+});
+
+campoMunicipio.addEventListener('input', aoEscolherMunicipio);
+campoMunicipio.addEventListener('change', aoEscolherMunicipio);
+
+function aoEscolherMunicipio() {
+  const codigo = ROTULO_PARA_CODIGO.get(campoMunicipio.value.trim());
+  municipioEscolhido = codigo ? { codigo, m: MUNICIPIOS[codigo] } : null;
+  mostrarMunicipio();
+}
+
+function mostrarMunicipio() {
+  if (!municipioEscolhido) {
+    infoMunicipio.hidden = true;
+    textoCadMunicipio.textContent = 'Escolha o município para ver a CAD do solo.';
+    return;
+  }
+  const { m } = municipioEscolhido;
+  const selo = m.cint
+    ? `<span class="etiqueta">Cinturão citrícola · região de ${REGIOES_CINTURAO[m.cint]} (Fundecitrus)</span>`
+    : `<span class="etiqueta neutra">Fora do cinturão citrícola do Fundecitrus</span>`;
+  const cad = m.solo && m.solo.cad40;
+  const normal = (doy, bordas) => doy ? formatarCurto(diaDoAnoParaData(2001, doy)) +
+    (bordas ? ` (${bordas} ${bordas === 1 ? 'ano' : 'anos'} sem florada até 31/12)` : '') : 'sem data';
+  infoMunicipio.hidden = false;
+  infoMunicipio.innerHTML = `
+    ${selo}
+    <p><b>Solo dominante:</b> ${descreverSolo(m.solo)}</p>
+    <p><b>Água no solo:</b> ${cad ? `${String(m.solo.ad).replace('.', ',')} mm por cm de solo; com raízes até 40 cm, CAD de <b>${cad} mm</b>.`
+                                  : 'sem valor para este solo; o site usa a CAD do modelo (100 mm).'}</p>
+    <p><b>Ano normal (1996–2025):</b> irrigado ${normal(m.i_normal, 0)}; sequeiro ${normal(m.s_normal, m.s_bordas)}.</p>
+    <p class="nota">Solo: mapa de solos do IBGE (BDiA). Água disponível: Araújo Filho et al. (2022). Ano normal: mediana das floradas do modelo com o clima do Xavier.</p>`;
+  textoCadMunicipio.textContent = cad
+    ? `${cad} mm: ${capitalizar(m.solo.ordem)} ${capitalizar(m.solo.subordem)}, raízes até 40 cm.`
+    : 'Sem valor para o solo deste município; o site usa 100 mm.';
+}
+
+// Mostra o ano ou a planilha, conforme a fonte do clima
+function atualizarFonte() {
+  const fonte = valorMarcado('fonte');
+  blocoAno.hidden = fonte !== 'municipio';
+  blocoArquivo.hidden = fonte !== 'planilha';
+}
+document.querySelectorAll('input[name="fonte"]').forEach(r => r.addEventListener('change', atualizarFonte));
+atualizarFonte();
+
+// Mostra o campo da planilha de irrigação só na opção "com registro"
+function atualizarCampoIrrigacao() {
+  campoIrrigacao.hidden = valorMarcado('irrigacao') !== 'irrigado-registro';
+}
+document.querySelectorAll('input[name="irrigacao"]').forEach(r => r.addEventListener('change', atualizarCampoIrrigacao));
+atualizarCampoIrrigacao();
+
+botaoPrever.addEventListener('click', aoClicarPrever);
+
+// 3. Lê as escolhas da tela
+function lerOpcoes() {
+  const modo = valorMarcado('irrigacao');
+  const escolhaCad = valorMarcado('cad');
+  const fonte = valorMarcado('fonte');
+  let cad = PARAMETROS_CONSENSO.cad;
+  let avisoCad = '';
+  if (escolhaCad === 'propria') {
+    cad = Number(campoCadValor.value);
+    if (!Number.isFinite(cad) || cad < 10 || cad > 300) {
+      throw new Error('informe a CAD da propriedade em mm, entre 10 e 300.');
+    }
+  } else if (escolhaCad === 'municipio') {
+    if (!municipioEscolhido) throw new Error('escolha o município para usar a CAD do solo dele, ou escolha outra CAD.');
+    const cadSolo = municipioEscolhido.m.solo && municipioEscolhido.m.solo.cad40;
+    if (cadSolo) cad = cadSolo;
+    else avisoCad = 'Este município não tem CAD do solo; usei a CAD do modelo (100 mm).';
+  }
+  if (fonte === 'municipio' && !municipioEscolhido) throw new Error('escolha o município na lista.');
+  return {
+    modo,                                              // 'sequeiro', 'irrigado-teorico' ou 'irrigado-registro'
+    tipoFaixa: modo === 'sequeiro' ? 'sequeiro' : 'irrigado',
+    cad, escolhaCad, avisoCad, fonte,
+    ano: Number(campoAno.value),
+    municipio: municipioEscolhido,
+    variedade: AJUSTE_VARIEDADE[campoVariedade.value]
+  };
+}
+
+// 4. Clique no botão
+async function aoClicarPrever() {
+  areaResultado.hidden = false;
+  conteudoResultado.innerHTML = '<p class="detalhe">Calculando…</p>';
+  try {
+    const opcoes = lerOpcoes();
+    let dados = null, r, problemas = [];
+
+    if (opcoes.fonte === 'planilha') {
+      const arquivo = campoArquivo.files[0];
+      if (!arquivo) throw new Error('escolha a planilha do clima.');
+      const lido = lerCSV(await arquivo.text());
+      dados = lido.dados; problemas = lido.problemas;
+      if (dados.datas.length === 0) throw new Error('nenhuma linha da planilha pôde ser lida.');
+      opcoes.origemClima = 'sua planilha';
+    } else {
+      const { codigo, m } = opcoes.municipio;
+      if (m.cint && opcoes.ano >= PRIMEIRO_ANO_CLIMA_CINTURAO) {
+        dados = await carregarClimaCinturao(codigo, opcoes.ano);
+        opcoes.origemClima = 'Xavier et al. (2022), diário';
+      } else if (opcoes.modo === 'irrigado-registro' || opcoes.escolhaCad === 'propria') {
+        throw new Error(m.cint
+          ? `o clima diário do cinturão começa em ${PRIMEIRO_ANO_CLIMA_CINTURAO}. Para ${opcoes.ano}, use a CAD do município ou a do modelo, ou envie a sua planilha do clima.`
+          : 'fora do cinturão, o recálculo com a sua CAD ou com as suas lâminas vai usar o clima da NASA POWER, que entra na próxima versão do site. Por enquanto, use a CAD do município ou a do modelo, ou envie a sua planilha do clima.');
+      } else {
+        r = await previsaoDoHistorico(opcoes);
+        opcoes.origemClima = 'histórico do município (modelo com o clima do Xavier)';
+      }
+    }
+
+    if (dados) {
+      if (opcoes.modo === 'irrigado-registro' && arquivoIrrigacao.files[0]) {
+        const irr = lerIrrigacaoCSV(await arquivoIrrigacao.files[0].text());
+        const fora = juntarIrrigacao(dados, irr.mapa);
+        if (fora > 0) problemas.push(`${fora} dia(s) da irrigação fora do ano do clima`);
+        if (irr.problemas.length > 0) problemas.push(`linhas da irrigação ${irr.problemas.slice(0, 5).join(', ')}`);
+      }
+      r = calcularPrevisao(dados, opcoes);
+    }
+
+    let html = montarResultado(r, opcoes);
+    if (dados && opcoes.modo === 'irrigado-registro' && r.situacao === 'prevista') {
+      const p = { ...PARAMETROS_CONSENSO, cad: opcoes.cad };
+      const gd = dados.tmax.map((t, i) => grausDiaOmetto(t, dados.tmin[i], p.tb, p.TB));
+      html += montarSimulacao(simularCenarios(dados, p, gd, opcoes.variedade.dias), r.florada);
+    }
+    if (problemas.length > 0) {
+      html += `<p class="aviso">Atenção: ${problemas.length} problema(s) na leitura: ${problemas.slice(0, 5).join('; ')}.</p>`;
+    }
+    conteudoResultado.innerHTML = html;
+  } catch (erro) {
+    conteudoResultado.innerHTML = `<p class="aviso">Não consegui calcular: ${erro.message}</p>`;
+  }
+}
+
+// 5. Data de referência: ano normal do município ou, sem município, a mediana da calibração
+function referenciaPara(opcoes, ano) {
+  const mun = opcoes.municipio;
+  if (mun) {
+    const m = mun.m;
+    let doy;
+    if (opcoes.tipoFaixa === 'irrigado') doy = m.i_normal;
+    else doy = opcoes.escolhaCad === 'modelo' ? m.s100_normal : m.s_normal;
+    if (doy) {
+      return { data: ano + diaDoAnoParaData(2001, doy).slice(4),   // dia e mês de um ano sem 29/02
+               rotulo: `Ano normal em ${m.n}`,
+               texto: `ano normal em ${m.n}: mediana das floradas de 1996 a 2025 calculadas pelo modelo` };
+    }
+  }
+  const ref = DATA_REFERENCIA[opcoes.tipoFaixa];
+  return { data: ano + '-' + ref.dia, rotulo: 'Data de referência, sem modelo', texto: ref.texto };
+}
+
+// Junta faixas, ajuste da variedade e referência numa previsão pronta
+function resultadoPrevisto(floradaModelo, liberacao, aguaLiberacao, opcoes, ano) {
+  const f = FAIXAS_PREVISAO[opcoes.tipoFaixa];
+  const ajuste = opcoes.variedade.dias;
+  const florada = somarDias(floradaModelo, ajuste);          // ajuste da variedade (0 nas laranjas)
+  return {
+    situacao: 'prevista', liberacao, floradaModelo, florada, ajuste, aguaLiberacao,
+    referencia: referenciaPara(opcoes, ano),
+    provavel: [somarDias(florada, -f.provavel[0]), somarDias(florada, f.provavel[1])],
+    ampla:    [somarDias(florada, -f.ampla[0]),    somarDias(florada, f.ampla[1])]
+  };
+}
+
+// 6. Florada tirada do histórico pronto do município (sem recalcular)
+async function previsaoDoHistorico(opcoes) {
+  const { codigo, m } = opcoes.municipio;
+  const h = await carregarHistorico(m.uf);
+  const serie = h.municipios[codigo];
+  let versao = 'i';
+  if (opcoes.modo === 'sequeiro') {
+    versao = (opcoes.escolhaCad === 'municipio' && m.solo && m.solo.cad40) ? 's' : 's100';
+  }
+  const i = opcoes.ano - PRIMEIRO_ANO_HISTORICO;
+  const ano = String(opcoes.ano);
+  if (serie[versao + 'b'].includes(i)) {
+    return { situacao: 'borda', liberacao: null, florada: ano + '-10-31', doHistorico: true };
+  }
+  const r = resultadoPrevisto(diaDoAnoParaData(ano, serie[versao][i]), null, null, opcoes, ano);
+  r.doHistorico = true;
+  return r;
+}
+
+// 7. Roda o motor e devolve um objeto com tudo o que a tela precisa
+function calcularPrevisao(dados, opcoes) {
+  verificarPeriodo(dados.datas);
+  const p = { ...PARAMETROS_CONSENSO, cad: opcoes.cad };   // cópia dos parâmetros com a CAD escolhida
+  const ano = dados.datas[0].slice(0, 4);
+
+  const gd = dados.tmax.map((t, i) => grausDiaOmetto(t, dados.tmin[i], p.tb, p.TB));
+
+  let excesso;
+  if (opcoes.modo === 'sequeiro') {
+    const etc = dados.eto.map(e => p.etcSequeiro * e);
+    excesso = balancoThornthwaiteMather(dados.chuva, etc, p.cad);
+  } else if (opcoes.modo === 'irrigado-registro') {
+    if (!dados.irrigacao.some(v => v > 0)) {
+      throw new Error('não achei lâminas de irrigação. Envie a planilha da irrigação ' +
+                      'ou escolha "Irrigado, sem registro das lâminas".');
+    }
+    const etc = dados.eto.map(e => p.kcIrrigado * e);
+    excesso = balancoGotejoDuasFracoes(dados.chuva, dados.irrigacao, etc, p.cad, p.fracaoMolhada);
+  } else {
+    // Irrigado sem registro: a água não falta depois da indução.
+    // Marca excesso só no primeiro dia depois dos 90 dias de indução (regra do site, seção R48).
+    excesso = dados.datas.map(() => 0);
+    const iLib = dados.datas.indexOf(ano + '-' + p.inicio) + p.diasInducao;
+    excesso[iLib] = 1;
+  }
+
+  const r = preverFlorada(dados.datas, excesso, gd, p);
+  const ultimoDia = dados.datas[dados.datas.length - 1];
+
+  // Água que caiu no dia da liberação (chuva e irrigação)
+  let aguaLiberacao = null;
+  if (r.liberacao !== null) {
+    const i = dados.datas.indexOf(r.liberacao);
+    aguaLiberacao = { chuva: dados.chuva[i], irrigacao: dados.irrigacao[i], teorica: opcoes.modo === 'irrigado-teorico' };
+  }
+
+  if (!r.borda) return resultadoPrevisto(r.florada, r.liberacao, aguaLiberacao, opcoes, ano);
+  if (ultimoDia >= ano + '-12-31') {
+    return { situacao: 'borda', liberacao: r.liberacao, florada: r.florada, aguaLiberacao };
+  }
+  if (r.liberacao === null) {
+    return { situacao: 'sem-liberacao', ultimoDia };
+  }
+  const iLib = dados.datas.indexOf(r.liberacao);
+  let soma = 0;
+  for (let i = iLib + p.defasagem; i < gd.length; i++) soma += gd[i];
+  return { situacao: 'somando', liberacao: r.liberacao, aguaLiberacao, ultimoDia, soma: Math.round(soma), meta: p.somaGD };
+}
+
+// 8. Transforma o objeto em HTML para a tela
+const NOME_MODO = {
+  'sequeiro': 'sequeiro',
+  'irrigado-teorico': 'irrigado, sem registro das lâminas',
+  'irrigado-registro': 'irrigado, com registro das lâminas'
+};
+const NOME_CAD = { municipio: 'do solo do município', modelo: 'do modelo', propria: 'da propriedade' };
+
+function montarResultado(r, opcoes) {
+  const textoCad = opcoes.modo === 'irrigado-teorico'
+    ? 'CAD: não entra nesta opção (a água não falta)'
+    : `CAD: ${opcoes.cad} mm (${NOME_CAD[opcoes.escolhaCad]})`;
+  const lugar = opcoes.municipio ? `${rotuloMunicipio(opcoes.municipio.m)} · ` : '';
+  const anoTexto = opcoes.fonte === 'municipio' ? `Ano: ${opcoes.ano} · ` : '';
+  const dadosUsados = `<p class="nota">${lugar}${anoTexto}Variedade: ${opcoes.variedade.nome} · Pomar: ${NOME_MODO[opcoes.modo]} · ${textoCad} · Clima: ${opcoes.origemClima}</p>` +
+                      (opcoes.avisoCad ? `<p class="aviso">${opcoes.avisoCad}</p>` : '');
+
+  if (r.situacao === 'sem-liberacao') {
+    return `<p>Até <b>${formatarData(r.ultimoDia)}</b> ainda não houve a chuva (ou irrigação) que libera a florada.</p>
+            <p class="detalhe">A indução termina em 21/06. Depois disso, a liberação vem no primeiro dia com excesso de água no solo.</p>
+            ${dadosUsados}`;
+  }
+
+  const textoAgua = r.liberacao
+    ? `<p class="detalhe">Liberação da florada em <b>${formatarData(r.liberacao)}</b> (${descreverAgua(r.aguaLiberacao)}).</p>`
+    : (r.doHistorico ? `<p class="detalhe">Data tirada do histórico do município, calculado com o mesmo modelo. O histórico guarda só a data da florada, sem o dia da liberação.</p>` : '');
+
+  if (r.situacao === 'somando') {
+    const pct = Math.min(100, Math.round(100 * r.soma / r.meta));
+    return `${textoAgua}
+            <p>Até <b>${formatarData(r.ultimoDia)}</b>, a soma térmica está em <b>${r.soma} de ${r.meta} graus-dia</b>.</p>
+            <div class="progresso"><div class="progresso-feito" style="width:${pct}%"></div></div>
+            <p class="detalhe">Carregue a planilha de novo com mais dias para ver a data prevista.</p>
+            ${dadosUsados}`;
+  }
+
+  if (r.situacao === 'borda') {
+    return `${r.liberacao ? textoAgua : ''}
+            <p>${r.liberacao ? 'O modelo não chegou à florada dentro do ano.' : 'Até 31/12 não houve chuva (ou irrigação) que liberasse a florada.'}</p>
+            <p class="detalhe">Pela regra do protocolo, a data fica na borda de <b>${formatarData(r.florada)}</b>. É um ano em que o modelo não consegue prever a florada; use com cuidado.</p>
+            ${dadosUsados}`;
+  }
+
+  // situacao === 'prevista'
+  let html = `<p class="rotulo">Florada prevista (plena florada)</p>
+              <p class="data-grande">${formatarData(r.florada)}</p>
+              ${montarLinhaDoTempo(r)}
+              <ul class="legenda">
+                <li><span class="cor cor-provavel"></span>Provável (5 em cada 10 floradas): ${formatarCurto(r.provavel[0])} a ${formatarCurto(r.provavel[1])}</li>
+                <li><span class="cor cor-ampla"></span>Ampla (8 em cada 10 floradas): ${formatarCurto(r.ampla[0])} a ${formatarCurto(r.ampla[1])}</li>
+                <li><span class="cor cor-referencia"></span>${r.referencia.rotulo}: ${formatarCurto(r.referencia.data)}</li>
+              </ul>
+              ${textoAgua}`;
+  if (r.ajuste !== 0) {
+    html += `<p class="detalhe">Ajuste da ${opcoes.variedade.nome}: +${r.ajuste} dias sobre a data do modelo
+             (${formatarCurto(r.floradaModelo)}).${opcoes.variedade.aviso ? ' ' + opcoes.variedade.aviso : ''}</p>`;
+  }
+  html += montarComparacao(r, opcoes);
+  if (opcoes.modo === 'sequeiro') {
+    html += `<p class="detalhe">No sequeiro, o modelo costuma prever um pouco tarde: a florada tende a vir antes da data prevista.</p>`;
+  }
+  return html + dadosUsados;
+}
+
+// Compara a previsão com a data de referência
+function montarComparacao(r, opcoes) {
+  const dif = diasEntre(r.referencia.data, r.florada);    // positivo: previsão depois da referência
+  const n = Math.abs(dif);
+  const txt = n === 1 ? '1 dia' : n + ' dias';
+  let posicao;
+  if (dif === 0) posicao = 'cai no mesmo dia do';
+  else if (dif > 0) posicao = `fica ${txt} depois do`;
+  else posicao = `fica ${txt} antes do`;
+  const comMunicipio = !!opcoes.municipio && r.referencia.rotulo.startsWith('Ano normal');
+
+  let explicacao;
+  if (comMunicipio) {
+    explicacao = opcoes.tipoFaixa === 'irrigado'
+      ? 'No irrigado, a data muda pouco de um ano para outro: depende só do calor depois de 21/06. Diferenças grandes aqui vêm de um inverno bem mais quente ou mais frio que o normal.'
+      : 'No sequeiro, a diferença para o ano normal vem quase toda da chuva do fim do inverno: chuva cedo adianta a florada; inverno seco atrasa.';
+    return `<div class="comparacao">
+              <p>A previsão ${posicao} ano normal (<b>${formatarCurto(r.referencia.data)}</b>, ${r.referencia.texto}).</p>
+              <p class="detalhe">${explicacao}</p>
+            </div>`;
+  }
+  if (opcoes.tipoFaixa === 'irrigado') {
+    explicacao = 'Em pomar irrigado, o modelo acerta a época média, mas acompanha pouco a diferença entre safras. ' +
+                 'Na maioria dos anos, a previsão fica perto da data de referência, e as duas erram parecido.';
+  } else {
+    explicacao = 'No sequeiro, a chuva muda de ano para ano e o modelo acompanha essa mudança. ' +
+                 'É aqui que ele mais se afasta da data de referência e onde mais ajuda.';
+  }
+  return `<div class="comparacao">
+            <p>A previsão ${posicao.replace(/do$/, 'da')} data de referência (<b>${formatarCurto(r.referencia.data)}</b>, ${r.referencia.texto}).</p>
+            <p class="detalhe">${explicacao}</p>
+          </div>`;
+}
+
+// Barra com as duas faixas, um traço na data prevista e outro na data de referência
+function montarLinhaDoTempo(r) {
+  const ref = r.referencia.data;
+  const primeiro = ref < r.ampla[0] ? ref : r.ampla[0];
+  const ultimo   = ref > r.ampla[1] ? ref : r.ampla[1];
+  const inicio = somarDias(primeiro, -5);
+  const total  = diasEntre(inicio, somarDias(ultimo, 5));
+  const pos = iso => (100 * diasEntre(inicio, iso) / total).toFixed(1) + '%';
+  const larg = (a, b) => (100 * diasEntre(a, b) / total).toFixed(1) + '%';
+
+  return `<div class="linha-tempo">
+            <div class="faixa faixa-ampla"    style="left:${pos(r.ampla[0])};    width:${larg(r.ampla[0], r.ampla[1])}"></div>
+            <div class="faixa faixa-provavel" style="left:${pos(r.provavel[0])}; width:${larg(r.provavel[0], r.provavel[1])}"></div>
+            <div class="marcador marcador-referencia" style="left:${pos(ref)}"></div>
+            <div class="marcador" style="left:${pos(r.florada)}"></div>
+          </div>`;
+}
+
+function descreverAgua(a) {
+  if (a.teorica) return 'irrigação sem registro: considera-se que a água não falta depois da indução';
+  const partes = [];
+  if (a.chuva > 0) partes.push(a.chuva.toFixed(1).replace('.', ',') + ' mm de chuva');
+  if (a.irrigacao > 0) partes.push(a.irrigacao.toFixed(1).replace('.', ',') + ' mm de irrigação');
+  return partes.length > 0 ? partes.join(' e ') : 'água acumulada no solo';
+}
+
+// 9. Confere se a planilha serve para o modelo
+function verificarPeriodo(datas) {
+  const ano = datas[0].slice(0, 4);
+  if (datas[0] !== ano + '-01-01') {
+    throw new Error('a planilha tem que começar em 01/01, porque o balanço hídrico começa com o solo cheio nesse dia. ' +
+                    'A sua começa em ' + formatarData(datas[0]) + '.');
+  }
+  for (let i = 1; i < datas.length; i++) {
+    if (somarDias(datas[i - 1], 1) !== datas[i]) {
+      throw new Error('falta dia na planilha: depois de ' + formatarData(datas[i - 1]) +
+                      ' vem ' + formatarData(datas[i]) + '.');
+    }
+  }
+  if (datas[datas.length - 1] < ano + '-06-21') {
+    throw new Error('a planilha precisa ir pelo menos até 21/06, o fim da indução.');
+  }
+}
+
+// 10. Funções de data (sempre no formato 'AAAA-MM-DD', em UTC)
+function somarDias(iso, n) {
+  const d = new Date(iso + 'T00:00:00Z');
+  d.setUTCDate(d.getUTCDate() + n);
+  return d.toISOString().slice(0, 10);
+}
+
+function diasEntre(a, b) {
+  return Math.round((new Date(b + 'T00:00:00Z') - new Date(a + 'T00:00:00Z')) / 86400000);
+}
+
+function formatarData(iso) {           // '2012-06-21' → '21/06/2012'
+  const [ano, mes, dia] = iso.split('-');
+  return dia + '/' + mes + '/' + ano;
+}
+
+function formatarCurto(iso) {          // '2012-06-21' → '21/06'
+  const [, mes, dia] = iso.split('-');
+  return dia + '/' + mes;
+}

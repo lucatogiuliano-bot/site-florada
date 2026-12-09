@@ -127,8 +127,7 @@ function calcularPrevisao(dados, opcoes) {
       ampla:    [somarDias(florada, -f.ampla[0]),    somarDias(florada, f.ampla[1])]
     };
   }
-    const dadosCompletos = r.liberacao === null ? ultimoDia >= ano + '-10-31' : ultimoDia >= ano + '-12-31';
-  if (dadosCompletos) {
+       if (ultimoDia >= ano + '-12-31') {
     return { situacao: 'borda', liberacao: r.liberacao, florada: r.florada, aguaLiberacao };
   }
   if (r.liberacao === null) {

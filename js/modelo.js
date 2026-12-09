@@ -110,7 +110,7 @@ function preverFlorada(datas, excesso, gd, p) {
 
   // 1. Liberação: primeiro dia com excesso de água depois dos 90 dias de indução
   let liberacao = null;
-  for (let i = inicio + p.diasInducao; i < datas.length && datas[i] <= dataBorda; i++) {
+  for (let i = inicio + p.diasInducao; i < datas.length; i++) {
     if (excesso[i] > 0) { liberacao = i; break; }
   }
   if (liberacao === null) return { liberacao: null, florada: dataBorda, borda: true };

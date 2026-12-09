@@ -1,0 +1,122 @@
+/* Previsão da florada · estilo base (campo limpo) */
+@import url('https://fonts.googleapis.com/css2?family=Lexend:wght@400;600;700&family=Source+Sans+3:wght@400;600;700&display=swap');
+
+:root {
+  --verde: #1C6B45;        /* cor principal */
+  --verde-escuro: #14502F;
+  --verde-claro: #E8F3EC;
+  --azul: #2B6CB0;         /* sequeiro nos gráficos */
+  --laranja: #C2410C;      /* só para atenção */
+  --laranja-claro: #FCEBDD;
+  --laranja-texto: #9A3412;
+  --fundo: #FFFFFF;
+  --cinza-fundo: #F4F7F5;
+  --borda: #D7DDD9;
+  --texto: #16211B;
+  --texto-2: #4A574B;
+  --raio: 16px;
+}
+
+* { box-sizing: border-box; }
+body { margin: 0; background: var(--fundo); color: var(--texto);
+       font-family: 'Source Sans 3', sans-serif; font-size: 17px; line-height: 1.5; }
+h1, h2, h3 { font-family: Lexend, sans-serif; margin: 0; line-height: 1.2; }
+h1 { font-size: 2.2rem; }  h2 { font-size: 1.35rem; }
+a { color: var(--verde); }  a:hover { color: var(--verde-escuro); }
+
+/* Cabeçalho e menu */
+.topo { background: var(--verde); color: #fff; }
+.topo .conteudo { display: flex; flex-wrap: wrap; gap: 16px; align-items: center;
+                  justify-content: space-between; padding: 16px 24px; }
+.topo .marca { font-family: Lexend, sans-serif; font-size: 1.3rem; font-weight: 700; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 20px; }
+.topo nav a { color: var(--verde-claro); text-decoration: none; }
+.topo nav a.ativo { color: #fff; font-weight: 700; text-decoration: underline; text-underline-offset: 6px; }
+
+/* Largura das páginas */
+.conteudo { max-width: 1200px; margin: 0 auto; }
+main.conteudo { padding: 32px 24px 64px; display: flex; flex-direction: column; gap: 24px; }
+
+/* Cartões, etiquetas e botões */
+.cartao { border: 1px solid var(--borda); border-radius: var(--raio); padding: 24px;
+          display: flex; flex-direction: column; gap: 12px; }
+.bloco  { background: var(--cinza-fundo); border-radius: 12px; padding: 16px; }
+.destaque { background: var(--verde-claro); border: 2px solid var(--verde); }
+.etiqueta { display: inline-block; padding: 6px 12px; border-radius: 999px; font-size: 15px; font-weight: 600;
+            background: var(--verde-claro); color: var(--verde); }
+.etiqueta.atencao { background: var(--laranja-claro); color: var(--laranja-texto); }
+.botao { min-height: 48px; padding: 0 22px; border: 0; border-radius: 12px; cursor: pointer;
+         background: var(--verde); color: #fff; font-family: Lexend, sans-serif; font-size: 1rem; font-weight: 600; }
+.botao.secundario { background: #fff; color: var(--verde); border: 2px solid var(--verde); }
+.nota { font-size: 15px; color: var(--texto-2); }
+
+/* Formulários */
+label { font-weight: 600; font-size: 16px; }
+input[type=text], select { min-height: 48px; border: 1px solid #C9D1CC; border-radius: 12px;
+                           padding: 0 14px; font-size: 17px; font-family: inherit; background: #fff; }
+input[type=radio] { accent-color: var(--verde); width: 20px; height: 20px; }
+.opcao { display: flex; gap: 12px; padding: 14px 16px; border: 1px solid #C9D1CC; border-radius: 12px; cursor: pointer; }
+.opcao:has(input:checked) { border: 2px solid var(--verde); background: var(--verde-claro); }
+
+/* Grades que viram uma coluna no celular */
+.grade-2, .grade-3, .grade-4 { display: grid; gap: 14px; }
+.grade-2 { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+.grade-3 { grid-template-columns: repeat(3, minmax(0, 1fr)); }
+.grade-4 { grid-template-columns: repeat(4, minmax(0, 1fr)); }
+@media (max-width: 800px) {
+  .grade-2, .grade-3, .grade-4 { grid-template-columns: 1fr; }
+  h1 { font-size: 1.8rem; }
+}
+
+/* Tabelas */
+.tabela { overflow-x: auto; }
+table { border-collapse: collapse; width: 100%; }
+th, td { padding: 10px 12px; text-align: left; border-bottom: 1px solid #E1E6E3; font-size: 16px; }
+th { background: var(--cinza-fundo); color: var(--verde); font-weight: 600; }
+
+/* Rodapé */
+footer.conteudo { display: flex; flex-wrap: wrap; gap: 20px; justify-content: space-between;
+                  padding: 24px; font-size: 15px; color: var(--texto-2); }
+[hidden] { display: none !important; }
+/* Campos do formulário */
+.campo { display: flex; flex-direction: column; gap: 8px; }
+fieldset.campo { border: 0; margin: 0; padding: 0; }
+fieldset.campo legend { font-weight: 600; font-size: 16px; margin-bottom: 8px; padding: 0; }
+input[type=number] { min-height: 44px; border: 1px solid #C9D1CC; border-radius: 10px; padding: 0 12px; font-size: 16px; font-family: inherit; }
+code { background: var(--cinza-fundo); padding: 1px 5px; border-radius: 4px; font-size: 0.9em; }
+
+/* Resultado */
+.rotulo { margin: 0; font-family: Lexend, sans-serif; font-weight: 600; color: var(--verde); }
+.data-grande { margin: 0; font-family: Lexend, sans-serif; font-size: 3.5rem; font-weight: 700; line-height: 1; }
+.detalhe { color: var(--texto-2); font-size: 16px; margin: 6px 0; }
+.aviso { background: var(--laranja-claro); color: var(--laranja-texto); padding: 12px 14px; border-radius: 10px; margin: 8px 0; }
+.comparacao { background: var(--cinza-fundo); border-radius: 12px; padding: 12px 16px; }
+.comparacao p { margin: 4px 0; }
+
+.linha-tempo { position: relative; height: 28px; margin: 14px 0 6px; background: var(--cinza-fundo); border-radius: 6px; }
+.faixa { position: absolute; top: 0; bottom: 0; border-radius: 6px; }
+.faixa-ampla { background: #CFE3D6; }
+.faixa-provavel { background: #9CC5AE; top: 5px; bottom: 5px; }
+.marcador { position: absolute; top: -6px; bottom: -6px; width: 3px; margin-left: -1px; background: var(--verde); }
+.marcador-referencia { background: var(--texto-2); width: 2px; }
+
+.legenda { list-style: none; padding: 0; margin: 8px 0; display: flex; flex-direction: column; gap: 4px; font-size: 16px; }
+.cor { display: inline-block; width: 14px; height: 14px; border-radius: 3px; margin-right: 8px; vertical-align: -2px; }
+.cor-provavel { background: #9CC5AE; }
+.cor-ampla { background: #CFE3D6; }
+.cor-referencia { background: var(--texto-2); width: 4px; }
+
+.progresso { height: 14px; background: var(--cinza-fundo); border-radius: 7px; overflow: hidden; }
+.progresso-feito { height: 100%; background: var(--verde); }
+/* Simulação da irrigação */
+.simulacao { margin-top: 24px; padding-top: 20px; border-top: 1px solid #D7DDD9; }
+.simulacao h3 { margin: 0 0 6px; font-family: Lexend, sans-serif; font-size: 20px; }
+.tabela-rolagem { overflow-x: auto; }
+.tabela-sim { border-collapse: collapse; width: 100%; min-width: 560px; margin: 12px 0; }
+.tabela-sim th, .tabela-sim td { padding: 8px 10px; border-bottom: 1px solid #E1E6E3; text-align: center; font-size: 16px; }
+.tabela-sim thead th { color: var(--verde); background: var(--cinza-fundo); }
+.tabela-sim tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
+.tabela-sim td.minha { background: #E6F1EA; outline: 2px solid var(--verde); outline-offset: -2px; }/* Município */
+.info-municipio p { margin: 6px 0; }
+.etiqueta.neutra { background: var(--cinza-fundo); color: var(--texto-2); }
+input[type=text] { width: 100%; }
