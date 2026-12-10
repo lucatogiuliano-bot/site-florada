@@ -1,0 +1,45 @@
+name: Previsão da semana (ECMWF)
+
+on:
+  schedule:
+    # Toda segunda-feira às 09:00 UTC = 06:00 em Brasília
+    - cron: "0 9 * * 1"
+  workflow_dispatch:   # botão "Run workflow" para rodar na mão
+
+permissions:
+  contents: write      # deixa a automação gravar o resultado no repositório
+
+concurrency:
+  group: dados-do-site
+  cancel-in-progress: false
+
+jobs:
+  previsao:
+    runs-on: ubuntu-latest
+    steps:
+      - name: Baixar o repositório
+        uses: actions/checkout@v4
+
+      - name: Instalar o Python
+        uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+
+      - name: Instalar dependências
+        run: pip install requests
+
+      - name: Gerar a previsão da semana
+        run: python scripts/tempo_semana.py
+
+      - name: Gravar no site
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add dados/tempo
+          if git diff --cached --quiet; then
+            echo "Nada novo para gravar."
+          else
+            git commit -m "Previsão da semana $(date -u +%Y-%m-%d)"
+            git pull --rebase
+            git push
+          fi
