@@ -1,0 +1,55 @@
+name: Clima medido por município
+
+on:
+  workflow_run:
+    workflows: ["Coleta CIIAGRO (dados diários)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      inicio:
+        description: "Data inicial (AAAA-MM-DD). Vazio = últimos 10 dias"
+        required: false
+        default: ""
+      fim:
+        description: "Data final (AAAA-MM-DD)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-do-site
+  cancel-in-progress: false
+
+jobs:
+  observado:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+        with:
+          ref: main
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Clima medido por município
+        run: python scripts/observado_municipios.py ${{ github.event.inputs.inicio }} ${{ github.event.inputs.fim }}
+      - name: Como foi a semana passada (segunda-feira ou à mão)
+        run: |
+          if [ "$(TZ=America/Sao_Paulo date +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
+            python scripts/semana_passada.py || echo "Ainda não há semana completa para comparar."
+          else
+            echo "Hoje não é segunda-feira: comparação da semana fica para segunda."
+          fi
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dados/observado/municipios dados/tempo
+          git diff --cached --quiet && echo "nada novo" && exit 0
+          git commit -m "Clima medido por município $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
