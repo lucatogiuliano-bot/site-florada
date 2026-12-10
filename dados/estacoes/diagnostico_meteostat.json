@@ -1,0 +1,1880 @@
+{
+ "gerado_em": "2026-12-10",
+ "raio_km": 60,
+ "colunas_diarias": [
+  "year",
+  "month",
+  "day",
+  "temp",
+  "temp_source",
+  "tmin",
+  "tmin_source",
+  "tmax",
+  "tmax_source",
+  "rhum",
+  "rhum_source",
+  "wspd",
+  "wspd_source",
+  "pres",
+  "pres_source",
+  "cldc",
+  "cldc_source"
+ ],
+ "estacoes": [
+  {
+   "id": "83676",
+   "nome": "Catanduva",
+   "lat": -21.1333,
+   "lon": -48.9667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83676",
+    "icao": null
+   },
+   "municipio_mais_perto": "Catanduva",
+   "km": 0.3,
+   "inventario_diario": {
+    "start": "1938-01-01",
+    "end": "2003-06-06"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83857",
+   "nome": "Sorocaba",
+   "lat": -23.4833,
+   "lon": -47.45,
+   "identificadores": {
+    "national": null,
+    "wmo": "83857",
+    "icao": null
+   },
+   "municipio_mais_perto": "Sorocaba",
+   "km": 2.1,
+   "inventario_diario": {
+    "start": "1961-07-01",
+    "end": "1997-12-31"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83851",
+   "nome": "Sorocaba",
+   "lat": -23.4833,
+   "lon": -47.4667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83851",
+    "icao": null
+   },
+   "municipio_mais_perto": "Sorocaba",
+   "km": 2.9,
+   "inventario_diario": {
+    "start": "1944-03-01",
+    "end": "1957-12-30"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83669",
+   "nome": "Sao Simao",
+   "lat": -21.4833,
+   "lon": -47.55,
+   "identificadores": {
+    "national": null,
+    "wmo": "83669",
+    "icao": null
+   },
+   "municipio_mais_perto": "São Simão",
+   "km": 3.1,
+   "inventario_diario": {
+    "start": "1936-11-01",
+    "end": "1996-12-22"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86818",
+   "nome": "Franca / Frutal",
+   "lat": -20.5844,
+   "lon": -47.3825,
+   "identificadores": {
+    "national": null,
+    "wmo": "86818",
+    "icao": null
+   },
+   "municipio_mais_perto": "Franca",
+   "km": 3.3,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-03-01"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86841",
+   "nome": "Ariranha / Palmares Paulista",
+   "lat": -21.1328,
+   "lon": -48.8403,
+   "identificadores": {
+    "national": null,
+    "wmo": "86841",
+    "icao": null
+   },
+   "municipio_mais_perto": "Palmares Paulista",
+   "km": 3.4,
+   "inventario_diario": {
+    "start": "2016-07-30",
+    "end": "2020-04-04"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83773",
+   "nome": "Avare",
+   "lat": -23.1,
+   "lon": -48.9167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83773",
+    "icao": null
+   },
+   "municipio_mais_perto": "Avaré",
+   "km": 3.6,
+   "inventario_diario": {
+    "start": "1939-07-01",
+    "end": "2000-08-28"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83521",
+   "nome": "Itaituba / Ituiutaba",
+   "lat": -18.9667,
+   "lon": -49.5167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83521",
+    "icao": null
+   },
+   "municipio_mais_perto": "Ituiutaba",
+   "km": 4.1,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83774",
+   "nome": "Itapeva",
+   "lat": -23.95,
+   "lon": -48.8833,
+   "identificadores": {
+    "national": null,
+    "wmo": "83774",
+    "icao": null
+   },
+   "municipio_mais_perto": "Itapeva",
+   "km": 4.2,
+   "inventario_diario": {
+    "start": "1945-01-01",
+    "end": "1970-04-30"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86815",
+   "nome": "Votuporanga",
+   "lat": -20.4236,
+   "lon": -49.9653,
+   "identificadores": {
+    "national": null,
+    "wmo": "86815",
+    "icao": null
+   },
+   "municipio_mais_perto": "Votuporanga",
+   "km": 4.5,
+   "inventario_diario": {
+    "start": "2016-09-23",
+    "end": "2022-02-23"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83623",
+   "nome": "Votuporanga",
+   "lat": -20.4167,
+   "lon": -49.9833,
+   "identificadores": {
+    "national": null,
+    "wmo": "83623",
+    "icao": null
+   },
+   "municipio_mais_perto": "Votuporanga",
+   "km": 4.6,
+   "inventario_diario": {
+    "start": "1965-01-01",
+    "end": "2003-06-06"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86775",
+   "nome": "Ituiutaba",
+   "lat": -18.9528,
+   "lon": -49.5253,
+   "identificadores": {
+    "national": null,
+    "wmo": "86775",
+    "icao": null
+   },
+   "municipio_mais_perto": "Ituiutaba",
+   "km": 4.9,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-02-26"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86907",
+   "nome": "Sorocaba / Sítio Grande",
+   "lat": -23.4256,
+   "lon": -47.5853,
+   "identificadores": {
+    "national": null,
+    "wmo": "86907",
+    "icao": null
+   },
+   "municipio_mais_perto": "Iperó",
+   "km": 5.0,
+   "inventario_diario": {
+    "start": "2016-09-23",
+    "end": "2022-02-23"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83630",
+   "nome": "Franca",
+   "lat": -20.55,
+   "lon": -47.4333,
+   "identificadores": {
+    "national": null,
+    "wmo": "83630",
+    "icao": null
+   },
+   "municipio_mais_perto": "Franca",
+   "km": 5.5,
+   "inventario_diario": {
+    "start": "1966-01-01",
+    "end": "1999-02-13"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "SBAQ0",
+   "nome": "Araraquara",
+   "lat": -21.812,
+   "lon": -48.133,
+   "identificadores": {
+    "national": null,
+    "wmo": null,
+    "icao": "SBAQ"
+   },
+   "municipio_mais_perto": "Araraquara",
+   "km": 5.5,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86840",
+   "nome": "Lins / Guaiçara",
+   "lat": -21.6656,
+   "lon": -49.7344,
+   "identificadores": {
+    "national": null,
+    "wmo": "86840",
+    "icao": null
+   },
+   "municipio_mais_perto": "Lins",
+   "km": 5.6,
+   "inventario_diario": {
+    "start": "2016-09-23",
+    "end": "2019-10-03"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83609",
+   "nome": "Santa Fe Do Sul / Santa Fé do Sul",
+   "lat": -20.2,
+   "lon": -50.9167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83609",
+    "icao": null
+   },
+   "municipio_mais_perto": "Santa Fé do Sul",
+   "km": 5.8,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "86904",
+   "nome": "Avare / Avaré",
+   "lat": -23.0997,
+   "lon": -48.9456,
+   "identificadores": {
+    "national": null,
+    "wmo": "86904",
+    "icao": null
+   },
+   "municipio_mais_perto": "Avaré",
+   "km": 5.9,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2019-12-03"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83671",
+   "nome": "Pirassununga",
+   "lat": -21.9833,
+   "lon": -47.3333,
+   "identificadores": {
+    "national": null,
+    "wmo": "83671",
+    "icao": "SBYS"
+   },
+   "municipio_mais_perto": "Pirassununga",
+   "km": 6.0,
+   "inventario_diario": {
+    "start": "1943-05-01",
+    "end": "2023-10-06"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "SBML0",
+   "nome": "Marilia / Marília",
+   "lat": -22.1966,
+   "lon": -49.9264,
+   "identificadores": {
+    "national": null,
+    "wmo": null,
+    "icao": "SBML"
+   },
+   "municipio_mais_perto": "Marília",
+   "km": 6.2,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83574",
+   "nome": "Frutal",
+   "lat": -20.0333,
+   "lon": -48.9333,
+   "identificadores": {
+    "national": null,
+    "wmo": "83574",
+    "icao": null
+   },
+   "municipio_mais_perto": "Frutal",
+   "km": 7.0,
+   "inventario_diario": {
+    "start": "1995-04-01",
+    "end": "2000-12-31"
+   },
+   "http": 404
+  },
+  {
+   "id": "86845",
+   "nome": "Sao Carlos / Jararaca",
+   "lat": -21.98,
+   "lon": -47.8836,
+   "identificadores": {
+    "national": null,
+    "wmo": "86845",
+    "icao": null
+   },
+   "municipio_mais_perto": "São Carlos",
+   "km": 7.0,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-02-24"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83674",
+   "nome": "Lins",
+   "lat": -21.6667,
+   "lon": -49.75,
+   "identificadores": {
+    "national": null,
+    "wmo": "83674",
+    "icao": "SBLN"
+   },
+   "municipio_mais_perto": "Lins",
+   "km": 7.2,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "86905",
+   "nome": "Itapeva",
+   "lat": -23.9814,
+   "lon": -48.8853,
+   "identificadores": {
+    "national": null,
+    "wmo": "86905",
+    "icao": null
+   },
+   "municipio_mais_perto": "Itapeva",
+   "km": 7.6,
+   "inventario_diario": {
+    "start": "2016-07-25",
+    "end": "2022-02-13"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86843",
+   "nome": "Ibitinga",
+   "lat": -21.8556,
+   "lon": -48.8,
+   "identificadores": {
+    "national": null,
+    "wmo": "86843",
+    "icao": null
+   },
+   "municipio_mais_perto": "Ibitinga",
+   "km": 8.5,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2021-08-01"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83722",
+   "nome": "Bauru",
+   "lat": -22.3167,
+   "lon": -49.0667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83722",
+    "icao": "SBBU"
+   },
+   "municipio_mais_perto": "Bauru",
+   "km": 9.3,
+   "inventario_diario": {
+    "start": "1936-01-01",
+    "end": "2024-02-26"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86865",
+   "nome": "Bauru / Piratininga",
+   "lat": -22.3167,
+   "lon": -49.0667,
+   "identificadores": {
+    "national": null,
+    "wmo": "86865",
+    "icao": null
+   },
+   "municipio_mais_perto": "Bauru",
+   "km": 9.3,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-01-13"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86839",
+   "nome": "Jose Bonifacio / Planalto",
+   "lat": -21.0856,
+   "lon": -49.9203,
+   "identificadores": {
+    "national": null,
+    "wmo": "86839",
+    "icao": null
+   },
+   "municipio_mais_perto": "Planalto",
+   "km": 9.5,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2021-11-29"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83726",
+   "nome": "Sao Carlos",
+   "lat": -22.0167,
+   "lon": -47.8833,
+   "identificadores": {
+    "national": null,
+    "wmo": "83726",
+    "icao": "SBSA"
+   },
+   "municipio_mais_perto": "São Carlos",
+   "km": 11.0,
+   "inventario_diario": {
+    "start": "1970-01-01",
+    "end": "1996-02-29"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83629",
+   "nome": "Usina Junqueira / Delta",
+   "lat": -20.0,
+   "lon": -47.7667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83629",
+    "icao": null
+   },
+   "municipio_mais_perto": "Igarapava",
+   "km": 11.3,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83631",
+   "nome": "S. Sebastiao Do Paraiso / Morro Alto",
+   "lat": -20.9167,
+   "lon": -47.1167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83631",
+    "icao": null
+   },
+   "municipio_mais_perto": "São Sebastião do Paraíso",
+   "km": 11.5,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2019-12-03"
+   },
+   "http": 404
+  },
+  {
+   "id": "86867",
+   "nome": "Barra Bonita",
+   "lat": -22.4708,
+   "lon": -48.5569,
+   "identificadores": {
+    "national": null,
+    "wmo": "86867",
+    "icao": null
+   },
+   "municipio_mais_perto": "Mineiros do Tietê",
+   "km": 12.7,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2020-04-03"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83625",
+   "nome": "Barreto",
+   "lat": -20.6333,
+   "lon": -48.5667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83625",
+    "icao": null
+   },
+   "municipio_mais_perto": "Colina",
+   "km": 12.8,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "86868",
+   "nome": "Piracicaba / Pinheirinho",
+   "lat": -22.7028,
+   "lon": -47.4564,
+   "identificadores": {
+    "national": null,
+    "wmo": "86868",
+    "icao": null
+   },
+   "municipio_mais_perto": "Iracemápolis",
+   "km": 14.0,
+   "inventario_diario": {
+    "start": "2016-09-23",
+    "end": "2020-04-13"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86776",
+   "nome": "Uberlandia / Uberlândia",
+   "lat": -18.9167,
+   "lon": -48.25,
+   "identificadores": {
+    "national": null,
+    "wmo": "86776",
+    "icao": null
+   },
+   "municipio_mais_perto": "Uberlândia",
+   "km": 15.0,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-03-01"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83652",
+   "nome": "Ribeirao Preto (aero) / Palmeiras",
+   "lat": -21.1333,
+   "lon": -47.7667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83652",
+    "icao": null
+   },
+   "municipio_mais_perto": "Brodowski",
+   "km": 17.2,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83668",
+   "nome": "Ribeirao Preto",
+   "lat": -21.1833,
+   "lon": -47.7167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83668",
+    "icao": null
+   },
+   "municipio_mais_perto": "Brodowski",
+   "km": 17.5,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "86795",
+   "nome": "Sacramento",
+   "lat": -19.8753,
+   "lon": -47.4342,
+   "identificadores": {
+    "national": null,
+    "wmo": "86795",
+    "icao": null
+   },
+   "municipio_mais_perto": "Sacramento",
+   "km": 17.8,
+   "inventario_diario": {
+    "start": "2016-09-13",
+    "end": "2022-02-28"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83729",
+   "nome": "Campinas",
+   "lat": -22.9,
+   "lon": -47.0833,
+   "identificadores": {
+    "national": null,
+    "wmo": "83729",
+    "icao": null
+   },
+   "municipio_mais_perto": "Paulínia",
+   "km": 18.0,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83679",
+   "nome": "Palmeiras",
+   "lat": -21.13,
+   "lon": -47.78,
+   "identificadores": {
+    "national": null,
+    "wmo": "83679",
+    "icao": "SBRP"
+   },
+   "municipio_mais_perto": "Brodowski",
+   "km": 18.2,
+   "inventario_diario": {
+    "start": "2006-05-15",
+    "end": "2022-04-25"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86906",
+   "nome": "Sao Miguel Arcanjo / São Miguel Arcanjo",
+   "lat": -23.8517,
+   "lon": -48.1644,
+   "identificadores": {
+    "national": null,
+    "wmo": "86906",
+    "icao": null
+   },
+   "municipio_mais_perto": "São Miguel Arcanjo",
+   "km": 18.7,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2019-12-03"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86842",
+   "nome": "Pradopolis / Pradópolis",
+   "lat": -21.3383,
+   "lon": -48.1139,
+   "identificadores": {
+    "national": null,
+    "wmo": "86842",
+    "icao": null
+   },
+   "municipio_mais_perto": "Guatapará",
+   "km": 18.9,
+   "inventario_diario": {
+    "start": "2016-07-08",
+    "end": "2022-02-28"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "SBUL0",
+   "nome": "Uberlandia / Uberlândia",
+   "lat": -18.8833,
+   "lon": -48.2333,
+   "identificadores": {
+    "national": null,
+    "wmo": null,
+    "icao": "SBUL"
+   },
+   "municipio_mais_perto": "Uberlândia",
+   "km": 19.1,
+   "inventario_diario": {
+    "start": "2007-07-03",
+    "end": "2022-04-24"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83577",
+   "nome": "Uberaba",
+   "lat": -19.75,
+   "lon": -47.9167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83577",
+    "icao": null
+   },
+   "municipio_mais_perto": "Uberaba",
+   "km": 19.9,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83525",
+   "nome": "Uberlandia (aero) / Uberlândia",
+   "lat": -18.8833,
+   "lon": -48.2167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83525",
+    "icao": null
+   },
+   "municipio_mais_perto": "Uberlândia",
+   "km": 20.1,
+   "inventario_diario": {
+    "start": "1941-09-12",
+    "end": "2008-12-31"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83824",
+   "nome": "Itu",
+   "lat": -23.2667,
+   "lon": -47.2833,
+   "identificadores": {
+    "national": null,
+    "wmo": "83824",
+    "icao": null
+   },
+   "municipio_mais_perto": "Cabreúva",
+   "km": 21.1,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "86819",
+   "nome": "Passos / Manuel Andrade",
+   "lat": -20.7453,
+   "lon": -46.6339,
+   "identificadores": {
+    "national": null,
+    "wmo": "86819",
+    "icao": null
+   },
+   "municipio_mais_perto": "Fortaleza de Minas",
+   "km": 21.3,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-02-28"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86794",
+   "nome": "Conceicao Das Alagoas / Prata",
+   "lat": -19.9858,
+   "lon": -48.1525,
+   "identificadores": {
+    "national": null,
+    "wmo": "86794",
+    "icao": null
+   },
+   "municipio_mais_perto": "Conceição das Alagoas",
+   "km": 22.0,
+   "inventario_diario": {
+    "start": "2016-07-13",
+    "end": "2022-02-28"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83576",
+   "nome": "Uberaba",
+   "lat": -19.7833,
+   "lon": -47.9667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83576",
+    "icao": "SBUR"
+   },
+   "municipio_mais_perto": "Uberaba",
+   "km": 22.6,
+   "inventario_diario": {
+    "start": "1990-02-09",
+    "end": "2022-04-24"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83058",
+   "nome": "Sao Roque / S. Paulo",
+   "lat": -23.5167,
+   "lon": -47.1167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83058",
+    "icao": "SBRQ"
+   },
+   "municipio_mais_perto": "Cabreúva",
+   "km": 24.2,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83732",
+   "nome": "Ouro Fino",
+   "lat": -22.2833,
+   "lon": -46.55,
+   "identificadores": {
+    "national": null,
+    "wmo": "83732",
+    "icao": null
+   },
+   "municipio_mais_perto": "Espírito Santo do Pinhal",
+   "km": 27.0,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83721",
+   "nome": "Campinas Aeroporto",
+   "lat": -23.0,
+   "lon": -47.1333,
+   "identificadores": {
+    "national": null,
+    "wmo": "83721",
+    "icao": "SBKP"
+   },
+   "municipio_mais_perto": "Paulínia",
+   "km": 28.0,
+   "inventario_diario": {
+    "start": "1951-01-20",
+    "end": "2025-08-24"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83681",
+   "nome": "Pocos De Caldas",
+   "lat": -21.85,
+   "lon": -46.5667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83681",
+    "icao": "SBPC"
+   },
+   "municipio_mais_perto": "São João da Boa Vista",
+   "km": 28.2,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86793",
+   "nome": "Capina Verde / Campina Verde",
+   "lat": -19.5347,
+   "lon": -49.5286,
+   "identificadores": {
+    "national": null,
+    "wmo": "86793",
+    "icao": null
+   },
+   "municipio_mais_perto": "Campina Verde",
+   "km": 30.1,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-02-28"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83644",
+   "nome": "Pocos De Caldas (aero) / Rabelo",
+   "lat": -21.8333,
+   "lon": -46.55,
+   "identificadores": {
+    "national": null,
+    "wmo": "83644",
+    "icao": null
+   },
+   "municipio_mais_perto": "São João da Boa Vista",
+   "km": 30.6,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83514",
+   "nome": "Capinopolis",
+   "lat": -18.6833,
+   "lon": -49.5667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83514",
+    "icao": null
+   },
+   "municipio_mais_perto": "Canápolis",
+   "km": 32.1,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "86866",
+   "nome": "Ourinhos",
+   "lat": -22.9486,
+   "lon": -49.8942,
+   "identificadores": {
+    "national": null,
+    "wmo": "86866",
+    "icao": null
+   },
+   "municipio_mais_perto": "São Pedro do Turvo",
+   "km": 32.5,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2020-08-13"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "SBAU0",
+   "nome": "Aracatuba / Araçatuba",
+   "lat": -21.1413,
+   "lon": -50.4247,
+   "identificadores": {
+    "national": null,
+    "wmo": null,
+    "icao": "SBAU"
+   },
+   "municipio_mais_perto": "Santo Antônio do Aracanguá",
+   "km": 32.7,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86838",
+   "nome": "Valparaiso / Valparaíso",
+   "lat": -21.3192,
+   "lon": -50.9303,
+   "identificadores": {
+    "national": null,
+    "wmo": "86838",
+    "icao": null
+   },
+   "municipio_mais_perto": "Mirandópolis",
+   "km": 33.6,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-02-28"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83617",
+   "nome": "Urubupunga",
+   "lat": -20.8,
+   "lon": -51.5667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83617",
+    "icao": "SBUP"
+   },
+   "municipio_mais_perto": "Murutinga do Sul",
+   "km": 35.2,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83075",
+   "nome": "Guarulhos / Cumbica",
+   "lat": -23.4333,
+   "lon": -46.4667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83075",
+    "icao": null
+   },
+   "municipio_mais_perto": "Atibaia",
+   "km": 36.6,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83778",
+   "nome": "Sao Paulo / Cumbica",
+   "lat": -23.4333,
+   "lon": -46.4667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83778",
+    "icao": null
+   },
+   "municipio_mais_perto": "Atibaia",
+   "km": 36.6,
+   "inventario_diario": {
+    "start": "1951-01-01",
+    "end": "2023-10-06"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "SBGR0",
+   "nome": "Sao Paulo / Cumbica",
+   "lat": -23.4333,
+   "lon": -46.4667,
+   "identificadores": {
+    "national": null,
+    "wmo": null,
+    "icao": "SBGR"
+   },
+   "municipio_mais_perto": "Atibaia",
+   "km": 36.6,
+   "inventario_diario": {
+    "start": "2005-01-01",
+    "end": "2022-04-24"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83523",
+   "nome": "Itumniara / Itumbiara",
+   "lat": -18.4167,
+   "lon": -49.2167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83523",
+    "icao": null
+   },
+   "municipio_mais_perto": "Canápolis",
+   "km": 38.4,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83672",
+   "nome": "Aracatuba",
+   "lat": -21.2,
+   "lon": -50.4333,
+   "identificadores": {
+    "national": null,
+    "wmo": "83672",
+    "icao": null
+   },
+   "municipio_mais_perto": "Santo Antônio do Aracanguá",
+   "km": 38.5,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86864",
+   "nome": "Rancharia",
+   "lat": -22.3725,
+   "lon": -50.9742,
+   "identificadores": {
+    "national": null,
+    "wmo": "86864",
+    "icao": null
+   },
+   "municipio_mais_perto": "Quatá",
+   "km": 38.6,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2021-10-12"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86774",
+   "nome": "Itumbiara",
+   "lat": -18.4097,
+   "lon": -49.1919,
+   "identificadores": {
+    "national": null,
+    "wmo": "86774",
+    "icao": null
+   },
+   "municipio_mais_perto": "Canápolis",
+   "km": 39.6,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-02-14"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86910",
+   "nome": "Sao Paulo / Chora Menino",
+   "lat": -23.4964,
+   "lon": -46.62,
+   "identificadores": {
+    "national": null,
+    "wmo": "86910",
+    "icao": null
+   },
+   "municipio_mais_perto": "Atibaia",
+   "km": 41.6,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2021-08-16"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83781",
+   "nome": "Sao Paulo",
+   "lat": -23.5,
+   "lon": -46.6167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83781",
+    "icao": null
+   },
+   "municipio_mais_perto": "Atibaia",
+   "km": 42.0,
+   "inventario_diario": {
+    "start": "1936-08-01",
+    "end": "1997-12-05"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86846",
+   "nome": "Caldas",
+   "lat": -21.9178,
+   "lon": -46.3828,
+   "identificadores": {
+    "national": null,
+    "wmo": "86846",
+    "icao": null
+   },
+   "municipio_mais_perto": "São João da Boa Vista",
+   "km": 43.8,
+   "inventario_diario": {
+    "start": "2016-07-08",
+    "end": "2022-02-24"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83779",
+   "nome": "Marte Civ / Mil",
+   "lat": -23.5167,
+   "lon": -46.6333,
+   "identificadores": {
+    "national": null,
+    "wmo": "83779",
+    "icao": "SBMT"
+   },
+   "municipio_mais_perto": "Atibaia",
+   "km": 44.0,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83814",
+   "nome": "Jaguariaiva",
+   "lat": -24.25,
+   "lon": -49.7,
+   "identificadores": {
+    "national": null,
+    "wmo": "83814",
+    "icao": null
+   },
+   "municipio_mais_perto": "Itararé",
+   "km": 44.4,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83618",
+   "nome": "Tres Lagoas",
+   "lat": -20.7833,
+   "lon": -51.7,
+   "identificadores": {
+    "national": null,
+    "wmo": "83618",
+    "icao": null
+   },
+   "municipio_mais_perto": "Murutinga do Sul",
+   "km": 47.7,
+   "inventario_diario": {
+    "start": "1977-08-09",
+    "end": "1995-11-23"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86813",
+   "nome": "Tres Lagoas / Três Lagoas",
+   "lat": -20.7833,
+   "lon": -51.7,
+   "identificadores": {
+    "national": null,
+    "wmo": "86813",
+    "icao": null
+   },
+   "municipio_mais_perto": "Murutinga do Sul",
+   "km": 47.7,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2022-02-27"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86796",
+   "nome": "Araxa / Araxá",
+   "lat": -19.6,
+   "lon": -46.9333,
+   "identificadores": {
+    "national": null,
+    "wmo": "86796",
+    "icao": null
+   },
+   "municipio_mais_perto": "Sacramento",
+   "km": 48.6,
+   "inventario_diario": {
+    "start": "2016-07-31",
+    "end": "2022-02-28"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "SBAX0",
+   "nome": "Araxá / Araxa",
+   "lat": -19.5632,
+   "lon": -46.9604,
+   "identificadores": {
+    "national": null,
+    "wmo": null,
+    "icao": "SBAX"
+   },
+   "municipio_mais_perto": "Sacramento",
+   "km": 49.7,
+   "inventario_diario": {
+    "start": "2020-01-15",
+    "end": "2022-04-24"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83565",
+   "nome": "Paranaiba",
+   "lat": -19.7,
+   "lon": -51.1833,
+   "identificadores": {
+    "national": null,
+    "wmo": "83565",
+    "icao": null
+   },
+   "municipio_mais_perto": "Santa Clara d'Oeste",
+   "km": 49.9,
+   "inventario_diario": {
+    "start": "1990-11-27",
+    "end": "1996-05-01"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86792",
+   "nome": "Paranaiba / Paranaíba",
+   "lat": -19.6953,
+   "lon": -51.1814,
+   "identificadores": {
+    "national": null,
+    "wmo": "86792",
+    "icao": null
+   },
+   "municipio_mais_perto": "Santa Clara d'Oeste",
+   "km": 50.2,
+   "inventario_diario": {
+    "start": "2016-07-07",
+    "end": "2021-12-13"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83769",
+   "nome": "Jacarezinho",
+   "lat": -23.15,
+   "lon": -49.9667,
+   "identificadores": {
+    "national": null,
+    "wmo": "83769",
+    "icao": null
+   },
+   "municipio_mais_perto": "Sarutaiá",
+   "km": 51.0,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  },
+  {
+   "id": "83579",
+   "nome": "Araxa",
+   "lat": -19.5667,
+   "lon": -46.9333,
+   "identificadores": {
+    "national": null,
+    "wmo": "83579",
+    "icao": null
+   },
+   "municipio_mais_perto": "Sacramento",
+   "km": 51.3,
+   "inventario_diario": {
+    "start": "1941-01-01",
+    "end": "2013-04-29"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86903",
+   "nome": "Joaquim Tavora / Sítio Ziso Priolli",
+   "lat": -23.5053,
+   "lon": -49.9464,
+   "identificadores": {
+    "national": null,
+    "wmo": "86903",
+    "icao": null
+   },
+   "municipio_mais_perto": "Itaporanga",
+   "km": 53.1,
+   "inventario_diario": {
+    "start": "2016-09-23",
+    "end": "2021-10-22"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "86870",
+   "nome": "Monte Verde",
+   "lat": -22.8617,
+   "lon": -46.0431,
+   "identificadores": {
+    "national": null,
+    "wmo": "86870",
+    "icao": null
+   },
+   "municipio_mais_perto": "Bragança Paulista",
+   "km": 53.2,
+   "inventario_diario": {
+    "start": "2016-09-23",
+    "end": "2022-03-01"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83683",
+   "nome": "Machado",
+   "lat": -21.6667,
+   "lon": -45.9167,
+   "identificadores": {
+    "national": null,
+    "wmo": "83683",
+    "icao": null
+   },
+   "municipio_mais_perto": "Alterosa",
+   "km": 54.9,
+   "inventario_diario": {
+    "start": "1941-01-01",
+    "end": "1996-05-30"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83780",
+   "nome": "Sao Paulo/Congonhas Aeroporto",
+   "lat": -23.6167,
+   "lon": -46.65,
+   "identificadores": {
+    "national": null,
+    "wmo": "83780",
+    "icao": "SBSP"
+   },
+   "municipio_mais_perto": "Atibaia",
+   "km": 55.3,
+   "inventario_diario": {
+    "start": "1940-04-01",
+    "end": "2025-08-24"
+   },
+   "http": 200,
+   "ultimo_dia": null,
+   "dias_com_chuva_ultimos_30": 0,
+   "dias_com_tmax_ultimos_30": 0,
+   "fontes_chuva_ultimos_30": {},
+   "fontes_tmax_ultimos_30": {}
+  },
+  {
+   "id": "83033",
+   "nome": "Machado",
+   "lat": -21.6667,
+   "lon": -45.8333,
+   "identificadores": {
+    "national": null,
+    "wmo": "83033",
+    "icao": null
+   },
+   "municipio_mais_perto": "Alterosa",
+   "km": 59.2,
+   "inventario_diario": {
+    "start": null,
+    "end": null
+   },
+   "http": 404
+  }
+ ]
+}
