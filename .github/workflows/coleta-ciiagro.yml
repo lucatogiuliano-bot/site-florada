@@ -1,0 +1,44 @@
+name: Coleta CIIAGRO (dados diários)
+
+on:
+  schedule:
+    - cron: "15 12 * * *"      # 9h15 de Brasília, todo dia
+  workflow_dispatch:
+    inputs:
+      inicio:
+        description: "Data inicial (AAAA-MM-DD). Vazio = últimas 3 datas"
+        required: false
+        default: ""
+      fim:
+        description: "Data final (AAAA-MM-DD)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-do-site
+  cancel-in-progress: false
+
+jobs:
+  coleta:
+    runs-on: ubuntu-latest
+    timeout-minutes: 60
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: Coletar
+        run: python scripts/coletor_ciiagro.py ${{ github.event.inputs.inicio }} ${{ github.event.inputs.fim }}
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dados/observado/ciiagro
+          git diff --cached --quiet && echo "nada novo" && exit 0
+          git commit -m "Dados CIIAGRO $(date -u +%Y-%m-%d)"
+          git pull --rebase
+          git push
