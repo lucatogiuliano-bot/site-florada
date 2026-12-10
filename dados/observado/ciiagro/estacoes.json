@@ -1,0 +1,1600 @@
+{
+ "form": "https://ciiagro.org.br/diario/",
+ "estacoes": {
+  "5": {
+   "n": "Adamantina",
+   "cod": "3500105",
+   "lat": -21.5766,
+   "lon": -51.0568,
+   "coord": "sede do município"
+  },
+  "383": {
+   "n": "Adolfo",
+   "cod": "3500204",
+   "lat": -21.2887,
+   "lon": -49.6533,
+   "coord": "sede do município"
+  },
+  "227": {
+   "n": "Águas de Lindóia",
+   "cod": "3500501",
+   "lat": -22.4748,
+   "lon": -46.6037,
+   "coord": "sede do município"
+  },
+  "334": {
+   "n": "Altair",
+   "cod": "3500907",
+   "lat": -20.5333,
+   "lon": -49.0939,
+   "coord": "sede do município"
+  },
+  "225": {
+   "n": "Altinópolis",
+   "cod": "3501004",
+   "lat": -21.018,
+   "lon": -47.3862,
+   "coord": "sede do município"
+  },
+  "228": {
+   "n": "Americana",
+   "cod": "3501608",
+   "lat": -22.7232,
+   "lon": -47.2891,
+   "coord": "sede do município"
+  },
+  "9": {
+   "n": "Amparo",
+   "cod": "3501905",
+   "lat": -22.6991,
+   "lon": -46.7987,
+   "coord": "sede do município"
+  },
+  "197": {
+   "n": "Analândia",
+   "cod": "3502002",
+   "lat": -22.1211,
+   "lon": -47.678,
+   "coord": "sede do município"
+  },
+  "98": {
+   "n": "Andradina",
+   "cod": "3502101",
+   "lat": -20.8355,
+   "lon": -51.3297,
+   "coord": "sede do município"
+  },
+  "251": {
+   "n": "Anhembi",
+   "cod": "3502309",
+   "lat": -22.8,
+   "lon": -48.1747,
+   "coord": "sede do município"
+  },
+  "158": {
+   "n": "Aparecida d´Oeste",
+   "cod": "3502606",
+   "lat": -20.4788,
+   "lon": -50.922,
+   "coord": "sede do município"
+  },
+  "117": {
+   "n": "Apiaí",
+   "cod": "3502705",
+   "lat": -24.4215,
+   "lon": -48.8174,
+   "coord": "sede do município"
+  },
+  "10": {
+   "n": "Araçatuba",
+   "cod": "3502804",
+   "lat": -21.1138,
+   "lon": -50.5746,
+   "coord": "sede do município"
+  },
+  "359": {
+   "n": "Arandu",
+   "cod": "3503109",
+   "lat": -23.1777,
+   "lon": -49.064,
+   "coord": "sede do município"
+  },
+  "315": {
+   "n": "Araraquara",
+   "cod": "3503208",
+   "lat": -21.7916,
+   "lon": -48.1813,
+   "coord": "sede do município"
+  },
+  "254": {
+   "n": "Araras",
+   "cod": "3503307",
+   "lat": -22.3462,
+   "lon": -47.3239,
+   "coord": "sede do município"
+  },
+  "316": {
+   "n": "Arealva",
+   "cod": "3503406",
+   "lat": -22.0763,
+   "lon": -48.9819,
+   "coord": "sede do município"
+  },
+  "201": {
+   "n": "Artur Nogueira",
+   "cod": "3503802",
+   "lat": -22.5612,
+   "lon": -47.1321,
+   "coord": "sede do município"
+  },
+  "374": {
+   "n": "Arujá",
+   "cod": "3503901",
+   "lat": -23.386,
+   "lon": -46.3191,
+   "coord": "sede do município"
+  },
+  "11": {
+   "n": "Assis",
+   "cod": "3504008",
+   "lat": -22.6017,
+   "lon": -50.4207,
+   "coord": "sede do município"
+  },
+  "7": {
+   "n": "Atibaia",
+   "cod": "3504107",
+   "lat": -23.1232,
+   "lon": -46.5868,
+   "coord": "sede do município"
+  },
+  "12": {
+   "n": "Auriflama",
+   "cod": "3504206",
+   "lat": -20.6441,
+   "lon": -50.58,
+   "coord": "sede do município"
+  },
+  "322": {
+   "n": "Bariri",
+   "cod": "3505203",
+   "lat": -22.0668,
+   "lon": -48.7188,
+   "coord": "sede do município"
+  },
+  "293": {
+   "n": "Barra do Chapéu",
+   "cod": "3505351",
+   "lat": -24.4438,
+   "lon": -49.0853,
+   "coord": "sede do município"
+  },
+  "294": {
+   "n": "Barra do Turvo",
+   "cod": "3505401",
+   "lat": -24.8887,
+   "lon": -48.427,
+   "coord": "sede do município"
+  },
+  "6": {
+   "n": "Barra do Una"
+  },
+  "189": {
+   "n": "Barretos",
+   "cod": "3505500",
+   "lat": -20.5141,
+   "lon": -48.6519,
+   "coord": "sede do município"
+  },
+  "226": {
+   "n": "Batatais",
+   "cod": "3505906",
+   "lat": -20.8678,
+   "lon": -47.5748,
+   "coord": "sede do município"
+  },
+  "92": {
+   "n": "Bauru - Água Parada",
+   "cod": "3506003",
+   "lat": -22.254,
+   "lon": -49.1262,
+   "coord": "sede do município"
+  },
+  "73": {
+   "n": "Bebedouro",
+   "cod": "3506102",
+   "lat": -20.9404,
+   "lon": -48.5107,
+   "coord": "sede do município"
+  },
+  "373": {
+   "n": "Biritiba Mirim",
+   "cod": "3506607",
+   "lat": -23.6242,
+   "lon": -46.0213,
+   "coord": "sede do município"
+  },
+  "317": {
+   "n": "Boa Esperança do Sul",
+   "cod": "3506706",
+   "lat": -21.935,
+   "lon": -48.4636,
+   "coord": "sede do município"
+  },
+  "106": {
+   "n": "Bofete",
+   "cod": "3506904",
+   "lat": -23.1289,
+   "lon": -48.2858,
+   "coord": "sede do município"
+  },
+  "13": {
+   "n": "Bom Jesus dos Perdões",
+   "cod": "3507100",
+   "lat": -23.1725,
+   "lon": -46.479,
+   "coord": "sede do município"
+  },
+  "99": {
+   "n": "Borborema",
+   "cod": "3507407",
+   "lat": -21.6108,
+   "lon": -49.072,
+   "coord": "sede do município"
+  },
+  "263": {
+   "n": "Botucatu",
+   "cod": "3507506",
+   "lat": -22.8634,
+   "lon": -48.4682,
+   "coord": "sede do município"
+  },
+  "14": {
+   "n": "Bragança Paulista",
+   "cod": "3507605",
+   "lat": -22.9383,
+   "lon": -46.5559,
+   "coord": "sede do município"
+  },
+  "135": {
+   "n": "Brodowski",
+   "cod": "3507803",
+   "lat": -21.0495,
+   "lon": -47.6278,
+   "coord": "sede do município"
+  },
+  "313": {
+   "n": "Brotas",
+   "cod": "3507902",
+   "lat": -22.2733,
+   "lon": -48.0812,
+   "coord": "sede do município"
+  },
+  "312": {
+   "n": "Cabrália Paulista",
+   "cod": "3508306",
+   "lat": -22.4894,
+   "lon": -49.373,
+   "coord": "sede do município"
+  },
+  "218": {
+   "n": "Cabreúva",
+   "cod": "3508405",
+   "lat": -23.3013,
+   "lon": -47.0802,
+   "coord": "sede do município"
+  },
+  "241": {
+   "n": "Caconde",
+   "cod": "3508702",
+   "lat": -21.5395,
+   "lon": -46.617,
+   "coord": "sede do município"
+  },
+  "120": {
+   "n": "Cajati",
+   "cod": "3509254",
+   "lat": -24.772,
+   "lon": -48.195,
+   "coord": "sede do município"
+  },
+  "8": {
+   "n": "Cajuru",
+   "cod": "3509403",
+   "lat": -21.2759,
+   "lon": -47.3103,
+   "coord": "sede do município"
+  },
+  "3": {
+   "n": "Campinas",
+   "cod": "3509502",
+   "lat": -22.8837,
+   "lon": -47.0437,
+   "coord": "sede do município"
+  },
+  "381": {
+   "n": "Campinas - Campo Grande",
+   "cod": "3509502",
+   "lat": -22.8837,
+   "lon": -47.0437,
+   "coord": "sede do município"
+  },
+  "323": {
+   "n": "Campinas - P Taquaral",
+   "cod": "3509502",
+   "lat": -22.8837,
+   "lon": -47.0437,
+   "coord": "sede do município"
+  },
+  "119": {
+   "n": "Campo Limpo Paulista",
+   "cod": "3509601",
+   "lat": -23.2179,
+   "lon": -46.7601,
+   "coord": "sede do município"
+  },
+  "310": {
+   "n": "Campos Novos Paulista",
+   "cod": "3509809",
+   "lat": -22.6109,
+   "lon": -50.0103,
+   "coord": "sede do município"
+  },
+  "15": {
+   "n": "Cananéia",
+   "cod": "3509908",
+   "lat": -25.0183,
+   "lon": -48.0084,
+   "coord": "sede do município"
+  },
+  "16": {
+   "n": "Cândido Mota",
+   "cod": "3510005",
+   "lat": -22.8087,
+   "lon": -50.4216,
+   "coord": "sede do município"
+  },
+  "17": {
+   "n": "Capão Bonito",
+   "cod": "3510203",
+   "lat": -24.0392,
+   "lon": -48.2899,
+   "coord": "sede do município"
+  },
+  "194": {
+   "n": "Capivari",
+   "cod": "3510401",
+   "lat": -22.9807,
+   "lon": -47.478,
+   "coord": "sede do município"
+  },
+  "187": {
+   "n": "Caraguatatuba-Massaguaçú",
+   "cod": "3510500",
+   "lat": -23.6396,
+   "lon": -45.488,
+   "coord": "sede do município"
+  },
+  "170": {
+   "n": "Cardoso",
+   "cod": "3510708",
+   "lat": -20.0672,
+   "lon": -49.9476,
+   "coord": "sede do município"
+  },
+  "125": {
+   "n": "Casa Branca",
+   "cod": "3510807",
+   "lat": -21.8005,
+   "lon": -47.0881,
+   "coord": "sede do município"
+  },
+  "123": {
+   "n": "Cássia dos Coqueiros",
+   "cod": "3510906",
+   "lat": -21.2633,
+   "lon": -47.1441,
+   "coord": "sede do município"
+  },
+  "256": {
+   "n": "Charqueada",
+   "cod": "3511706",
+   "lat": -22.5302,
+   "lon": -47.7462,
+   "coord": "sede do município"
+  },
+  "19": {
+   "n": "Colina",
+   "cod": "3512001",
+   "lat": -20.7462,
+   "lon": -48.5888,
+   "coord": "sede do município"
+  },
+  "191": {
+   "n": "Colômbia",
+   "cod": "3512100",
+   "lat": -20.2669,
+   "lon": -48.7217,
+   "coord": "sede do município"
+  },
+  "40": {
+   "n": "Cordeirópolis",
+   "cod": "3512407",
+   "lat": -22.4796,
+   "lon": -47.4147,
+   "coord": "sede do município"
+  },
+  "215": {
+   "n": "Corumbataí",
+   "cod": "3512704",
+   "lat": -22.2364,
+   "lon": -47.611,
+   "coord": "sede do município"
+  },
+  "200": {
+   "n": "Cosmópolis",
+   "cod": "3512803",
+   "lat": -22.6516,
+   "lon": -47.1864,
+   "coord": "sede do município"
+  },
+  "20": {
+   "n": "Descalvado",
+   "cod": "3513702",
+   "lat": -21.8812,
+   "lon": -47.6546,
+   "coord": "sede do município"
+  },
+  "152": {
+   "n": "Dirce Reis",
+   "cod": "3513850",
+   "lat": -20.4484,
+   "lon": -50.6281,
+   "coord": "sede do município"
+  },
+  "136": {
+   "n": "Divinolândia",
+   "cod": "3513900",
+   "lat": -21.6617,
+   "lon": -46.6974,
+   "coord": "sede do município"
+  },
+  "232": {
+   "n": "Dois Córregos",
+   "cod": "3514106",
+   "lat": -22.3958,
+   "lon": -48.3405,
+   "coord": "sede do município"
+  },
+  "21": {
+   "n": "Dracena",
+   "cod": "3514403",
+   "lat": -21.5567,
+   "lon": -51.584,
+   "coord": "sede do município"
+  },
+  "295": {
+   "n": "Eldorado",
+   "cod": "3514809",
+   "lat": -24.4949,
+   "lon": -48.2335,
+   "coord": "sede do município"
+  },
+  "261": {
+   "n": "Elias Fausto",
+   "cod": "3514908",
+   "lat": -23.0706,
+   "lon": -47.3707,
+   "coord": "sede do município"
+  },
+  "22": {
+   "n": "Espírito Santo do Pinhal",
+   "cod": "3515186",
+   "lat": -22.1925,
+   "lon": -46.7933,
+   "coord": "sede do município"
+  },
+  "156": {
+   "n": "Estrela d´Oeste",
+   "cod": "3515202",
+   "lat": -20.2657,
+   "lon": -50.4115,
+   "coord": "sede do município"
+  },
+  "23": {
+   "n": "Extrema",
+   "cod": "3125101",
+   "lat": -22.8252,
+   "lon": -46.2897,
+   "coord": "sede do município"
+  },
+  "24": {
+   "n": "Fernandópolis",
+   "cod": "3515509",
+   "lat": -20.2717,
+   "lon": -50.283,
+   "coord": "sede do município"
+  },
+  "185": {
+   "n": "Franca",
+   "cod": "3516200",
+   "lat": -20.5552,
+   "lon": -47.3811,
+   "coord": "sede do município"
+  },
+  "179": {
+   "n": "General Salgado",
+   "cod": "3516903",
+   "lat": -20.6383,
+   "lon": -50.4158,
+   "coord": "sede do município"
+  },
+  "97": {
+   "n": "Guaíra",
+   "cod": "3517406",
+   "lat": -20.314,
+   "lon": -48.3642,
+   "coord": "sede do município"
+  },
+  "308": {
+   "n": "Guapiara",
+   "cod": "3517604",
+   "lat": -24.2125,
+   "lon": -48.5558,
+   "coord": "sede do município"
+  },
+  "190": {
+   "n": "Guaraci",
+   "cod": "3517901",
+   "lat": -20.3747,
+   "lon": -49.0028,
+   "coord": "sede do município"
+  },
+  "105": {
+   "n": "Herculândia",
+   "cod": "3519006",
+   "lat": -21.9623,
+   "lon": -50.3731,
+   "coord": "sede do município"
+  },
+  "204": {
+   "n": "Holambra",
+   "cod": "3519055",
+   "lat": -22.6303,
+   "lon": -47.065,
+   "coord": "sede do município"
+  },
+  "231": {
+   "n": "Hortolândia",
+   "cod": "3519071",
+   "lat": -22.8784,
+   "lon": -47.2077,
+   "coord": "sede do município"
+  },
+  "318": {
+   "n": "Ibitinga",
+   "cod": "3519600",
+   "lat": -21.7929,
+   "lon": -48.8479,
+   "coord": "sede do município"
+  },
+  "337": {
+   "n": "Ibiúna",
+   "cod": "3519709",
+   "lat": -23.8023,
+   "lon": -47.2152,
+   "coord": "sede do município"
+  },
+  "104": {
+   "n": "Iepê",
+   "cod": "3519907",
+   "lat": -22.6486,
+   "lon": -51.0572,
+   "coord": "sede do município"
+  },
+  "182": {
+   "n": "Igarapava",
+   "cod": "3520103",
+   "lat": -20.0637,
+   "lon": -47.6825,
+   "coord": "sede do município"
+  },
+  "296": {
+   "n": "Iguape",
+   "cod": "3520301",
+   "lat": -24.5495,
+   "lon": -47.4742,
+   "coord": "sede do município"
+  },
+  "26": {
+   "n": "Indaiatuba",
+   "cod": "3520509",
+   "lat": -23.1061,
+   "lon": -47.2025,
+   "coord": "sede do município"
+  },
+  "171": {
+   "n": "Indiaporã",
+   "cod": "3520707",
+   "lat": -19.9479,
+   "lon": -50.2637,
+   "coord": "sede do município"
+  },
+  "27": {
+   "n": "Ipaussu",
+   "cod": "3520905",
+   "lat": -23.0651,
+   "lon": -49.6081,
+   "coord": "sede do município"
+  },
+  "209": {
+   "n": "Ipeúna",
+   "cod": "3521101",
+   "lat": -22.4239,
+   "lon": -47.716,
+   "coord": "sede do município"
+  },
+  "118": {
+   "n": "Iporanga",
+   "cod": "3521200",
+   "lat": -24.5126,
+   "lon": -48.5462,
+   "coord": "sede do município"
+  },
+  "214": {
+   "n": "Iracemápolis",
+   "cod": "3521408",
+   "lat": -22.5937,
+   "lon": -47.5242,
+   "coord": "sede do município"
+  },
+  "28": {
+   "n": "Itaberá",
+   "cod": "3521705",
+   "lat": -23.8713,
+   "lon": -49.1425,
+   "coord": "sede do município"
+  },
+  "358": {
+   "n": "Itaí",
+   "cod": "3521804",
+   "lat": -23.4714,
+   "lon": -49.0542,
+   "coord": "sede do município"
+  },
+  "116": {
+   "n": "Itaóca",
+   "cod": "3522158",
+   "lat": -24.6179,
+   "lon": -48.839,
+   "coord": "sede do município"
+  },
+  "29": {
+   "n": "Itapetininga",
+   "cod": "3522307",
+   "lat": -23.6454,
+   "lon": -48.1232,
+   "coord": "sede do município"
+  },
+  "206": {
+   "n": "Itapira",
+   "cod": "3522604",
+   "lat": -22.4319,
+   "lon": -46.7721,
+   "coord": "sede do município"
+  },
+  "298": {
+   "n": "Itapirapuã Paulista",
+   "cod": "3522653",
+   "lat": -24.569,
+   "lon": -49.2229,
+   "coord": "sede do município"
+  },
+  "188": {
+   "n": "Itararé",
+   "cod": "3523206",
+   "lat": -24.0805,
+   "lon": -49.3036,
+   "coord": "sede do município"
+  },
+  "31": {
+   "n": "Itariri",
+   "cod": "3523305",
+   "lat": -24.2927,
+   "lon": -47.1281,
+   "coord": "sede do município"
+  },
+  "32": {
+   "n": "Itatiba",
+   "cod": "3523404",
+   "lat": -23.0067,
+   "lon": -46.8143,
+   "coord": "sede do município"
+  },
+  "246": {
+   "n": "Itirapina",
+   "cod": "3523602",
+   "lat": -22.2946,
+   "lon": -47.834,
+   "coord": "sede do município"
+  },
+  "229": {
+   "n": "Itu",
+   "cod": "3523909",
+   "lat": -23.3071,
+   "lon": -47.2846,
+   "coord": "sede do município"
+  },
+  "247": {
+   "n": "Itupeva",
+   "cod": "3524006",
+   "lat": -23.1465,
+   "lon": -47.0684,
+   "coord": "sede do município"
+  },
+  "184": {
+   "n": "Ituverava",
+   "cod": "3524105",
+   "lat": -20.3295,
+   "lon": -47.8096,
+   "coord": "sede do município"
+  },
+  "30": {
+   "n": "Jaborandi",
+   "cod": "3524204",
+   "lat": -20.65,
+   "lon": -48.416,
+   "coord": "sede do município"
+  },
+  "33": {
+   "n": "Jacupiranga",
+   "cod": "3524600",
+   "lat": -24.7773,
+   "lon": -48.0538,
+   "coord": "sede do município"
+  },
+  "34": {
+   "n": "Jaguariúna",
+   "cod": "3524709",
+   "lat": -22.692,
+   "lon": -47.0128,
+   "coord": "sede do município"
+  },
+  "35": {
+   "n": "Jales",
+   "cod": "3524808",
+   "lat": -20.2858,
+   "lon": -50.5541,
+   "coord": "sede do município"
+  },
+  "248": {
+   "n": "Jarinu",
+   "cod": "3525201",
+   "lat": -23.112,
+   "lon": -46.7213,
+   "coord": "sede do município"
+  },
+  "111": {
+   "n": "Jaú",
+   "cod": "3525300",
+   "lat": -22.296,
+   "lon": -48.556,
+   "coord": "sede do município"
+  },
+  "235": {
+   "n": "Jeriquara",
+   "cod": "3525409",
+   "lat": -20.3401,
+   "lon": -47.5742,
+   "coord": "sede do município"
+  },
+  "37": {
+   "n": "Jundiaí",
+   "cod": "3525904",
+   "lat": -23.1946,
+   "lon": -46.913,
+   "coord": "sede do município"
+  },
+  "38": {
+   "n": "Jundiaí - ETEC",
+   "cod": "3525904",
+   "lat": -23.1946,
+   "lon": -46.913,
+   "coord": "sede do município"
+  },
+  "107": {
+   "n": "Juquiá",
+   "cod": "3526100",
+   "lat": -24.2136,
+   "lon": -47.6522,
+   "coord": "sede do município"
+  },
+  "39": {
+   "n": "Juquitiba",
+   "cod": "3526209",
+   "lat": -23.9552,
+   "lon": -47.0246,
+   "coord": "sede do município"
+  },
+  "364": {
+   "n": "Laranjal Paulista",
+   "cod": "3526407",
+   "lat": -23.0122,
+   "lon": -47.8657,
+   "coord": "sede do município"
+  },
+  "240": {
+   "n": "Limeira",
+   "cod": "3526902",
+   "lat": -22.5985,
+   "lon": -47.3637,
+   "coord": "sede do município"
+  },
+  "41": {
+   "n": "Manduri",
+   "cod": "3528601",
+   "lat": -23.047,
+   "lon": -49.3036,
+   "coord": "sede do município"
+  },
+  "42": {
+   "n": "Marília",
+   "cod": "3529005",
+   "lat": -22.1777,
+   "lon": -49.983,
+   "coord": "sede do município"
+  },
+  "233": {
+   "n": "Miguelópolis",
+   "cod": "3529708",
+   "lat": -20.1847,
+   "lon": -48.1055,
+   "coord": "sede do município"
+  },
+  "43": {
+   "n": "Miracatu",
+   "cod": "3529906",
+   "lat": -24.195,
+   "lon": -47.3946,
+   "coord": "sede do município"
+  },
+  "168": {
+   "n": "Mirante do Paranapanema",
+   "cod": "3530201",
+   "lat": -22.3492,
+   "lon": -51.9979,
+   "coord": "sede do município"
+  },
+  "44": {
+   "n": "Mirassol",
+   "cod": "3530300",
+   "lat": -20.8277,
+   "lon": -49.5043,
+   "coord": "sede do município"
+  },
+  "45": {
+   "n": "Mococa",
+   "cod": "3530508",
+   "lat": -21.4495,
+   "lon": -47.033,
+   "coord": "sede do município"
+  },
+  "370": {
+   "n": "Mogi das Cruzes - Biritiba",
+   "cod": "3530607",
+   "lat": -23.5695,
+   "lon": -46.1861,
+   "coord": "sede do município"
+  },
+  "371": {
+   "n": "Mogi das Cruzes - COBAL",
+   "cod": "3530607",
+   "lat": -23.5695,
+   "lon": -46.1861,
+   "coord": "sede do município"
+  },
+  "369": {
+   "n": "Mogi das Cruzes - Cocuera",
+   "cod": "3530607",
+   "lat": -23.5695,
+   "lon": -46.1861,
+   "coord": "sede do município"
+  },
+  "372": {
+   "n": "Mogi das Cruzes - Jundiapeba",
+   "cod": "3530607",
+   "lat": -23.5695,
+   "lon": -46.1861,
+   "coord": "sede do município"
+  },
+  "198": {
+   "n": "Mogi Guaçu",
+   "cod": "3530706",
+   "lat": -22.2321,
+   "lon": -47.029,
+   "coord": "sede do município"
+  },
+  "257": {
+   "n": "Mombuca",
+   "cod": "3530904",
+   "lat": -22.9427,
+   "lon": -47.602,
+   "coord": "sede do município"
+  },
+  "46": {
+   "n": "Monte Alegre do Sul",
+   "cod": "3531209",
+   "lat": -22.7043,
+   "lon": -46.6677,
+   "coord": "sede do município"
+  },
+  "47": {
+   "n": "Monte Aprazível",
+   "cod": "3531407",
+   "lat": -20.7375,
+   "lon": -49.7658,
+   "coord": "sede do município"
+  },
+  "48": {
+   "n": "Monte Azul Paulista",
+   "cod": "3531506",
+   "lat": -20.9089,
+   "lon": -48.6813,
+   "coord": "sede do município"
+  },
+  "230": {
+   "n": "Monte Mor",
+   "cod": "3531803",
+   "lat": -22.9532,
+   "lon": -47.3073,
+   "coord": "sede do município"
+  },
+  "207": {
+   "n": "Morungaba",
+   "cod": "3532009",
+   "lat": -22.8939,
+   "lon": -46.7825,
+   "coord": "sede do município"
+  },
+  "4": {
+   "n": "Nazaré Paulista",
+   "cod": "3532405",
+   "lat": -23.1914,
+   "lon": -46.3665,
+   "coord": "sede do município"
+  },
+  "151": {
+   "n": "Nhandeara",
+   "cod": "3532603",
+   "lat": -20.6731,
+   "lon": -50.0468,
+   "coord": "sede do município"
+  },
+  "177": {
+   "n": "Nova Granada",
+   "cod": "3533007",
+   "lat": -20.476,
+   "lon": -49.3311,
+   "coord": "sede do município"
+  },
+  "50": {
+   "n": "Nova Odessa",
+   "cod": "3533403",
+   "lat": -22.7841,
+   "lon": -47.2851,
+   "coord": "sede do município"
+  },
+  "234": {
+   "n": "Nuporanga",
+   "cod": "3533601",
+   "lat": -20.7048,
+   "lon": -47.7291,
+   "coord": "sede do município"
+  },
+  "162": {
+   "n": "Ourinhos",
+   "cod": "3534708",
+   "lat": -22.9527,
+   "lon": -49.8524,
+   "coord": "sede do município"
+  },
+  "51": {
+   "n": "Palmital",
+   "cod": "3535309",
+   "lat": -22.8288,
+   "lon": -50.2209,
+   "coord": "sede do município"
+  },
+  "311": {
+   "n": "Paraguaçu Paulista",
+   "cod": "3535507",
+   "lat": -22.4591,
+   "lon": -50.6265,
+   "coord": "sede do município"
+  },
+  "52": {
+   "n": "Paranapanema",
+   "cod": "3535804",
+   "lat": -23.4385,
+   "lon": -48.7953,
+   "coord": "sede do município"
+  },
+  "100": {
+   "n": "Pardinho",
+   "cod": "3536109",
+   "lat": -23.1022,
+   "lon": -48.4018,
+   "coord": "sede do município"
+  },
+  "54": {
+   "n": "Pariquera-Açu",
+   "cod": "3536208",
+   "lat": -24.6782,
+   "lon": -47.8501,
+   "coord": "sede do município"
+  },
+  "299": {
+   "n": "Pariquera-Açu 2",
+   "cod": "3536208",
+   "lat": -24.6782,
+   "lon": -47.8501,
+   "coord": "sede do município"
+  },
+  "224": {
+   "n": "Patrocínio Paulista",
+   "cod": "3536307",
+   "lat": -20.7042,
+   "lon": -47.2894,
+   "coord": "sede do município"
+  },
+  "199": {
+   "n": "Paulínia",
+   "cod": "3536505",
+   "lat": -22.7484,
+   "lon": -47.1451,
+   "coord": "sede do município"
+  },
+  "55": {
+   "n": "Paulo de Faria",
+   "cod": "3536604",
+   "lat": -20.0666,
+   "lon": -49.4634,
+   "coord": "sede do município"
+  },
+  "319": {
+   "n": "Pederneiras",
+   "cod": "3536703",
+   "lat": -22.3014,
+   "lon": -48.8611,
+   "coord": "sede do município"
+  },
+  "141": {
+   "n": "Pedra Bela",
+   "cod": "3536802",
+   "lat": -22.7758,
+   "lon": -46.4418,
+   "coord": "sede do município"
+  },
+  "167": {
+   "n": "Pedregulho",
+   "cod": "3537008",
+   "lat": -20.2056,
+   "lon": -47.4391,
+   "coord": "sede do município"
+  },
+  "203": {
+   "n": "Pedreira",
+   "cod": "3537107",
+   "lat": -22.7547,
+   "lon": -46.8886,
+   "coord": "sede do município"
+  },
+  "163": {
+   "n": "Pedrinhas Paulista",
+   "cod": "3537156",
+   "lat": -22.8169,
+   "lon": -50.8024,
+   "coord": "sede do município"
+  },
+  "300": {
+   "n": "Pedro de Toledo",
+   "cod": "3537206",
+   "lat": -24.1637,
+   "lon": -47.1634,
+   "coord": "sede do município"
+  },
+  "363": {
+   "n": "Pereiras",
+   "cod": "3537503",
+   "lat": -23.1205,
+   "lon": -47.9788,
+   "coord": "sede do município"
+  },
+  "56": {
+   "n": "Peruíbe",
+   "cod": "3537602",
+   "lat": -24.2793,
+   "lon": -47.013,
+   "coord": "sede do município"
+  },
+  "108": {
+   "n": "Pindamonhangaba",
+   "cod": "3538006",
+   "lat": -22.88,
+   "lon": -45.4593,
+   "coord": "sede do município"
+  },
+  "57": {
+   "n": "Pindorama",
+   "cod": "3538105",
+   "lat": -21.2098,
+   "lon": -48.9116,
+   "coord": "sede do município"
+  },
+  "58": {
+   "n": "Piracaia",
+   "cod": "3538600",
+   "lat": -23.0469,
+   "lon": -46.3022,
+   "coord": "sede do município"
+  },
+  "59": {
+   "n": "Piracicaba",
+   "cod": "3538709",
+   "lat": -22.7265,
+   "lon": -47.7839,
+   "coord": "sede do município"
+  },
+  "60": {
+   "n": "Piraju",
+   "cod": "3538808",
+   "lat": -23.1869,
+   "lon": -49.3661,
+   "coord": "sede do município"
+  },
+  "101": {
+   "n": "Piratininga",
+   "cod": "3539400",
+   "lat": -22.4249,
+   "lon": -49.1918,
+   "coord": "sede do município"
+  },
+  "361": {
+   "n": "Porto Feliz",
+   "cod": "3540606",
+   "lat": -23.2303,
+   "lon": -47.5169,
+   "coord": "sede do município"
+  },
+  "169": {
+   "n": "Presidente Epitácio",
+   "cod": "3541307",
+   "lat": -21.9104,
+   "lon": -52.1746,
+   "coord": "sede do município"
+  },
+  "61": {
+   "n": "Presidente Prudente",
+   "cod": "3541406",
+   "lat": -21.993,
+   "lon": -51.343,
+   "coord": "sede do município"
+  },
+  "62": {
+   "n": "Promissão",
+   "cod": "3541604",
+   "lat": -21.5244,
+   "lon": -49.8703,
+   "coord": "sede do município"
+  },
+  "309": {
+   "n": "Rancharia",
+   "cod": "3542206",
+   "lat": -22.2825,
+   "lon": -50.9283,
+   "coord": "sede do município"
+  },
+  "63": {
+   "n": "Registro",
+   "cod": "3542602",
+   "lat": -24.504,
+   "lon": -47.8207,
+   "coord": "sede do município"
+  },
+  "109": {
+   "n": "Registro Unesp"
+  },
+  "64": {
+   "n": "Ribeira",
+   "cod": "3542800",
+   "lat": -24.6073,
+   "lon": -49.0366,
+   "coord": "sede do município"
+  },
+  "65": {
+   "n": "Ribeirão Preto",
+   "cod": "3543402",
+   "lat": -21.2108,
+   "lon": -47.8213,
+   "coord": "sede do município"
+  },
+  "262": {
+   "n": "Rio Claro",
+   "cod": "3543907",
+   "lat": -22.3739,
+   "lon": -47.5799,
+   "coord": "sede do município"
+  },
+  "220": {
+   "n": "Rio das Pedras",
+   "cod": "3544004",
+   "lat": -22.8503,
+   "lon": -47.5984,
+   "coord": "sede do município"
+  },
+  "166": {
+   "n": "Riversul",
+   "cod": "3543501",
+   "lat": -23.8469,
+   "lon": -49.4478,
+   "coord": "sede do município"
+  },
+  "368": {
+   "n": "Salesópolis - CA",
+   "cod": "3545001",
+   "lat": -23.5802,
+   "lon": -45.8426,
+   "coord": "sede do município"
+  },
+  "367": {
+   "n": "Salesópolis - NS Remédios",
+   "cod": "3545001",
+   "lat": -23.5802,
+   "lon": -45.8426,
+   "coord": "sede do município"
+  },
+  "221": {
+   "n": "Saltinho",
+   "cod": "3545159",
+   "lat": -22.8712,
+   "lon": -47.7318,
+   "coord": "sede do município"
+  },
+  "222": {
+   "n": "Salto",
+   "cod": "3545209",
+   "lat": -23.1805,
+   "lon": -47.3026,
+   "coord": "sede do município"
+  },
+  "202": {
+   "n": "Santa Bárbara d´Oeste",
+   "cod": "3545803",
+   "lat": -22.8006,
+   "lon": -47.4281,
+   "coord": "sede do município"
+  },
+  "103": {
+   "n": "Santa Cruz do Rio Pardo",
+   "cod": "3546405",
+   "lat": -22.8093,
+   "lon": -49.5689,
+   "coord": "sede do município"
+  },
+  "67": {
+   "n": "Santa Fé do Sul",
+   "cod": "3546603",
+   "lat": -20.2418,
+   "lon": -50.9502,
+   "coord": "sede do município"
+  },
+  "216": {
+   "n": "Santa Maria da Serra",
+   "cod": "3547007",
+   "lat": -22.5646,
+   "lon": -48.1543,
+   "coord": "sede do município"
+  },
+  "159": {
+   "n": "Santa Salete",
+   "cod": "3547650",
+   "lat": -20.2587,
+   "lon": -50.7201,
+   "coord": "sede do município"
+  },
+  "69": {
+   "n": "São João da Boa Vista",
+   "cod": "3549102",
+   "lat": -21.978,
+   "lon": -46.8022,
+   "coord": "sede do município"
+  },
+  "183": {
+   "n": "São Joaquim da Barra",
+   "cod": "3549409",
+   "lat": -20.5505,
+   "lon": -47.9385,
+   "coord": "sede do município"
+  },
+  "70": {
+   "n": "São José do Rio Pardo",
+   "cod": "3549706",
+   "lat": -21.6037,
+   "lon": -46.8795,
+   "coord": "sede do município"
+  },
+  "102": {
+   "n": "São Manuel",
+   "cod": "3550100",
+   "lat": -22.6822,
+   "lon": -48.5404,
+   "coord": "sede do município"
+  },
+  "307": {
+   "n": "São Miguel Arcanjo",
+   "cod": "3550209",
+   "lat": -23.9139,
+   "lon": -47.9934,
+   "coord": "sede do município"
+  },
+  "74": {
+   "n": "São Pedro",
+   "cod": "3550407",
+   "lat": -22.5582,
+   "lon": -47.9247,
+   "coord": "sede do município"
+  },
+  "112": {
+   "n": "São Roque",
+   "cod": "3550605",
+   "lat": -23.549,
+   "lon": -47.1096,
+   "coord": "sede do município"
+  },
+  "76": {
+   "n": "São Sebastião - Maresias",
+   "cod": "3550704",
+   "lat": -23.7544,
+   "lon": -45.6068,
+   "coord": "sede do município"
+  },
+  "140": {
+   "n": "São Sebastião da Grama",
+   "cod": "3550803",
+   "lat": -21.7541,
+   "lon": -46.753,
+   "coord": "sede do município"
+  },
+  "77": {
+   "n": "São Simão",
+   "cod": "3550902",
+   "lat": -21.4615,
+   "lon": -47.5683,
+   "coord": "sede do município"
+  },
+  "357": {
+   "n": "Sarapuí",
+   "cod": "3551108",
+   "lat": -23.6643,
+   "lon": -47.7858,
+   "coord": "sede do município"
+  },
+  "78": {
+   "n": "Sarutaiá",
+   "cod": "3551207",
+   "lat": -23.2575,
+   "lon": -49.4818,
+   "coord": "sede do município"
+  },
+  "212": {
+   "n": "Serra Negra",
+   "cod": "3551603",
+   "lat": -22.5891,
+   "lon": -46.6873,
+   "coord": "sede do município"
+  },
+  "79": {
+   "n": "Sertãozinho",
+   "cod": "3551702",
+   "lat": -21.1229,
+   "lon": -48.0089,
+   "coord": "sede do município"
+  },
+  "80": {
+   "n": "Sete Barras",
+   "cod": "3551801",
+   "lat": -24.2739,
+   "lon": -47.9341,
+   "coord": "sede do município"
+  },
+  "208": {
+   "n": "Socorro",
+   "cod": "3552106",
+   "lat": -22.6111,
+   "lon": -46.5244,
+   "coord": "sede do município"
+  },
+  "353": {
+   "n": "Sorocaba",
+   "cod": "3552205",
+   "lat": -23.4645,
+   "lon": -47.4468,
+   "coord": "sede do município"
+  },
+  "81": {
+   "n": "Sumaré",
+   "cod": "3552403",
+   "lat": -22.8419,
+   "lon": -47.263,
+   "coord": "sede do município"
+  },
+  "365": {
+   "n": "Suzano - Sete Cruzes",
+   "cod": "3552502",
+   "lat": -23.6084,
+   "lon": -46.3104,
+   "coord": "sede do município"
+  },
+  "366": {
+   "n": "Suzano - Tijuco Preto",
+   "cod": "3552502",
+   "lat": -23.6084,
+   "lon": -46.3104,
+   "coord": "sede do município"
+  },
+  "321": {
+   "n": "Tabatinga",
+   "cod": "3552700",
+   "lat": -21.7125,
+   "lon": -48.629,
+   "coord": "sede do município"
+  },
+  "124": {
+   "n": "Tambau",
+   "cod": "3553302",
+   "lat": -21.6018,
+   "lon": -47.239,
+   "coord": "sede do município"
+  },
+  "82": {
+   "n": "Tapiraí",
+   "cod": "3553500",
+   "lat": -24.0087,
+   "lon": -47.6193,
+   "coord": "sede do município"
+  },
+  "83": {
+   "n": "Taquarituba",
+   "cod": "3553807",
+   "lat": -23.5302,
+   "lon": -49.2346,
+   "coord": "sede do município"
+  },
+  "164": {
+   "n": "Tarumã",
+   "cod": "3553955",
+   "lat": -22.7635,
+   "lon": -50.6014,
+   "coord": "sede do município"
+  },
+  "113": {
+   "n": "Tatuí",
+   "cod": "3554003",
+   "lat": -23.3621,
+   "lon": -47.8695,
+   "coord": "sede do município"
+  },
+  "165": {
+   "n": "Tejupá",
+   "cod": "3554201",
+   "lat": -23.3425,
+   "lon": -49.3066,
+   "coord": "sede do município"
+  },
+  "36": {
+   "n": "Teodoro Sampaio",
+   "cod": "3554300",
+   "lat": -22.4166,
+   "lon": -52.3741,
+   "coord": "sede do município"
+  },
+  "49": {
+   "n": "Terra Roxa",
+   "cod": "3554409",
+   "lat": -20.7788,
+   "lon": -48.3458,
+   "coord": "sede do município"
+  },
+  "114": {
+   "n": "Tietê",
+   "cod": "3554508",
+   "lat": -23.0494,
+   "lon": -47.7077,
+   "coord": "sede do município"
+  },
+  "239": {
+   "n": "Torrinha",
+   "cod": "3554706",
+   "lat": -22.4446,
+   "lon": -48.1644,
+   "coord": "sede do município"
+  },
+  "249": {
+   "n": "Tuiuti",
+   "cod": "3554953",
+   "lat": -22.8303,
+   "lon": -46.6876,
+   "coord": "sede do município"
+  },
+  "85": {
+   "n": "Tupã",
+   "cod": "3555000",
+   "lat": -21.9473,
+   "lon": -50.5346,
+   "coord": "sede do município"
+  },
+  "86": {
+   "n": "Tupi Paulista",
+   "cod": "3555109",
+   "lat": -21.3904,
+   "lon": -51.5872,
+   "coord": "sede do município"
+  },
+  "186": {
+   "n": "Ubatuba - Rio Escuro",
+   "cod": "3555406",
+   "lat": -23.3811,
+   "lon": -45.0239,
+   "coord": "sede do município"
+  },
+  "205": {
+   "n": "Valinhos",
+   "cod": "3556206",
+   "lat": -22.9751,
+   "lon": -46.9813,
+   "coord": "sede do município"
+  },
+  "88": {
+   "n": "Valparaíso",
+   "cod": "3556305",
+   "lat": -21.203,
+   "lon": -50.9238,
+   "coord": "sede do município"
+  },
+  "89": {
+   "n": "Vargem",
+   "cod": "3556354",
+   "lat": -22.8902,
+   "lon": -46.4145,
+   "coord": "sede do município"
+  },
+  "90": {
+   "n": "Vargem Grande do Sul",
+   "cod": "3556404",
+   "lat": -21.8607,
+   "lon": -46.899,
+   "coord": "sede do município"
+  },
+  "195": {
+   "n": "Vinhedo",
+   "cod": "3556701",
+   "lat": -23.0465,
+   "lon": -46.9792,
+   "coord": "sede do município"
+  },
+  "66": {
+   "n": "Viradouro",
+   "cod": "3556800",
+   "lat": -20.8844,
+   "lon": -48.3099,
+   "coord": "sede do município"
+  },
+  "91": {
+   "n": "Votuporanga",
+   "cod": "3557105",
+   "lat": -20.4578,
+   "lon": -49.9891,
+   "coord": "sede do município"
+  }
+ }
+}
