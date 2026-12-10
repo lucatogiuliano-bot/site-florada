@@ -1,0 +1,47 @@
+name: ETo Open-Meteo (ECMWF)
+
+on:
+  schedule:
+    - cron: "45 12 * * *"     # 9h45 de Brasília: últimos 10 dias
+  workflow_dispatch:
+    inputs:
+      modo:
+        description: "vazio = últimos 10 dias; 'baixar' = período; 'diagnostico' = comparação com o Xavier"
+        required: false
+        default: ""
+      arg1:
+        description: "baixar: data inicial (AAAA-MM-DD) | diagnostico: ano (ex.: 2025)"
+        required: false
+        default: ""
+      arg2:
+        description: "baixar: data final (AAAA-MM-DD)"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: eto
+  cancel-in-progress: false
+
+jobs:
+  eto:
+    runs-on: ubuntu-latest
+    timeout-minutes: 300
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - run: pip install requests
+      - name: ETo
+        run: python scripts/eto_openmeteo.py ${{ github.event.inputs.modo }} ${{ github.event.inputs.arg1 }} ${{ github.event.inputs.arg2 }}
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dados/observado/eto
+          git diff --cached --quiet && echo "nada novo" && exit 0
+          git commit -m "ETo Open-Meteo $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 20; done
