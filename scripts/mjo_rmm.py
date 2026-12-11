@@ -103,24 +103,71 @@ def na_janela(d):
     return (d.month, d.day) >= (6, 21) and (d.month, d.day) <= (10, 31)
 
 
+# Efeito de cada fase (MJO ativa) na chuva do cinturão, por estação do ano: chuva média do
+# dia e de 5 dias depois, dividida pela normal (Xavier 1996–2025, 340 municípios; Parte 11).
+# Marcado "mais"/"menos" só se a razão for >= 1,12 ou <= 0,90 e pelo menos 11 das 12 regiões
+# forem no mesmo sentido. Fora da janela da liberação nenhum teste passou na correção para
+# múltiplos testes: são tendências fracas, coerentes com a literatura (Alvarez et al., 2016).
+EFEITO = {
+    "verao": {1: (1.17, "mais"), 2: (1.03, ""), 3: (0.86, "menos"), 4: (0.90, "menos"),
+              5: (1.00, ""), 6: (0.93, ""), 7: (0.88, "menos"), 8: (1.15, "mais")},
+    "outono": {1: (1.01, ""), 2: (1.03, ""), 3: (0.89, "menos"), 4: (0.80, "menos"),
+               5: (0.92, ""), 6: (0.97, ""), 7: (1.26, "mais"), 8: (1.12, "")},
+    "inverno": {1: (1.11, ""), 2: (0.61, "menos"), 3: (0.58, "menos"), 4: (0.56, "menos"),
+                5: (0.87, ""), 6: (1.16, "mais"), 7: (1.57, "mais"), 8: (1.66, "mais")},
+    "primavera": {1: (1.08, ""), 2: (0.98, ""), 3: (1.03, ""), 4: (0.99, ""),
+                  5: (0.93, ""), 6: (0.74, "menos"), 7: (1.09, ""), 8: (1.22, "mais")},
+}
+NOME_EST = {"verao": "no verão (dez–fev)", "outono": "no outono (mar–mai)",
+            "inverno": "no inverno (jun–ago)", "primavera": "na primavera (set–nov)"}
+
+
+def estacao(d):
+    return {12: "verao", 1: "verao", 2: "verao", 3: "outono", 4: "outono", 5: "outono",
+            6: "inverno", 7: "inverno", 8: "inverno"}.get(d.month, "primavera")
+
+
+def frase_clima(d, fase):
+    """Influência da fase na chuva (e no frio) do cinturão na estação do ano de d."""
+    est = estacao(d)
+    razao, sentido = EFEITO[est][fase]
+    if not sentido:
+        txt = f" {NOME_EST[est].capitalize()}, esta fase não mostrou efeito claro na chuva do cinturão."
+    else:
+        pct = round(abs(razao - 1) * 100 / 5) * 5
+        lado = "acima" if sentido == "mais" else "abaixo"
+        txt = (f" {NOME_EST[est].capitalize()}, de 1996 a 2025, dias com a MJO nesta fase vieram "
+               f"com chuva cerca de {pct} % {lado} do normal no cinturão, no mesmo dia e nos 5 dias "
+               "seguintes. É uma tendência fraca: ajuda a entender a previsão, mas não muda os números.")
+        if est == "inverno":
+            txt += " No inverno a chuva normal é pouca, então mesmo uma porcentagem grande são poucos milímetros."
+    if fase == 6 and 5 <= d.month <= 9:
+        txt += (" De maio a setembro, a fase 6 também veio com madrugadas um pouco mais frias "
+                "(cerca de 0,5 °C abaixo do normal); para geada não houve relação.")
+    return txt
+
+
 def frase_dia(d, fase, amp):
     if amp < 1:
         return ("A MJO está fraca (amplitude abaixo de 1). Quando ela está fraca, "
-                "não se espera influência dela na chuva do cinturão.")
+                "não se espera influência dela no tempo do cinturão.")
     base = f"A MJO está na fase {fase}, com a chuva forte dela {ONDE[fase]}."
-    if not na_janela(d):
-        return (base + " Fora do período de 21/06 a 31/10, ela não mostrou relação clara "
-                "com a chuva do cinturão nos testes com o clima de 1996 a 2025.")
-    if fase in FASES_MAIS:
-        return (base + " De 1996 a 2025, nesta época, dias assim foram seguidos, cerca de 5 dias "
+    if na_janela(d) and fase in FASES_MAIS:
+        return (base + " De 21/06 a 31/10, de 1996 a 2025, dias assim foram seguidos, cerca de 5 dias "
                 "depois, de chuva acima do normal no cinturão, e a chance de o pomar de sequeiro "
                 "liberar a florada nos 15 dias seguintes quase dobrou. É uma tendência: muda a "
                 "chance, não garante a chuva.")
-    if fase in FASES_MENOS:
-        return (base + " De 1996 a 2025, nesta época, dias assim foram seguidos de chuva abaixo "
+    if na_janela(d) and fase in FASES_MENOS:
+        return (base + " De 21/06 a 31/10, de 1996 a 2025, dias assim foram seguidos de chuva abaixo "
                 "do normal no cinturão, e a chance de liberar a florada nos 15 dias seguintes caiu "
                 "pela metade. É uma tendência, ainda em confirmação: não impede a chuva.")
-    return base + " Esta fase não mostrou efeito claro na chuva do cinturão nesta época."
+    return base + frase_clima(d, fase)
+
+
+def tabela_efeito():
+    """Para o quadro 'Entenda a MJO': efeito de cada fase na chuva, por estação."""
+    return {NOME_EST[e]: {str(f): {"chuva_sobre_normal": r, "tendencia": s or "sem efeito claro"}
+                          for f, (r, s) in fases.items()} for e, fases in EFEITO.items()}
 
 
 def resumo_mes(serie, ano, mes):
@@ -149,8 +196,20 @@ def resumo_mes(serie, ano, mes):
     txt = (f"Em {nome}, a MJO esteve ativa em {len(ativos)} de {n} dias: "
            f"{c['fases_7_8']} nas fases 7 e 8 e {c['fases_2_3']} nas fases 2 e 3.")
     if not tem_sinal:
-        txt += (" Nesta época do ano a MJO não mostrou relação clara com a chuva do cinturão, "
-                "então ela fica só como informação.")
+        est = estacao(dt.date(ano, mes, 1))
+        mais = [f for f, (_, s) in EFEITO[est].items() if s == "mais"]
+        menos = [f for f, (_, s) in EFEITO[est].items() if s == "menos"]
+        dm = sum(1 for f in ativos if f in mais)
+        dn = sum(1 for f in ativos if f in menos)
+        def lista(fs):
+            if len(fs) == 1:
+                return f"a fase {fs[0]}"
+            return "as fases " + " e ".join(", ".join(map(str, fs)).rsplit(", ", 1))
+        verbo = "costuma" if len(mais) == 1 else "costumam"
+        txt += (f" {NOME_EST[est].capitalize()}, {lista(mais)} {verbo} vir com um pouco mais "
+                f"de chuva no cinturão e {lista(menos)}, com um pouco menos; o mês teve {dm} dias "
+                f"no primeiro grupo e {dn} no segundo. Nesta época a relação com a chuva do mês é "
+                "fraca, então isto fica como informação.")
     elif tend == "equilibrado":
         txt += " Os dias se equilibraram, então a MJO não puxou o mês para nenhum lado."
     else:
@@ -189,6 +248,7 @@ def main():
                  "janela_21jun_31out": na_janela(hoje), "frase": frase_dia(hoje, fase, amp)},
         "ultimos_90_dias": [[d.isoformat(), *serie[d]] for d in sorted(serie) if d >= ini],
         "mes_passado": resumo_mes(serie, mes_ant.year, mes_ant.month),
+        "efeito_por_estacao": tabela_efeito(),
     }
     os.makedirs(SAIDA, exist_ok=True)
     with open(os.path.join(SAIDA, "mjo.json"), "w", encoding="utf-8") as f:
