@@ -18,6 +18,7 @@ import datetime as dt
 import json
 import os
 import sys
+import urllib.error
 import urllib.request
 
 RAIZ = os.path.dirname(os.path.dirname(os.path.abspath(__file__)))
@@ -59,12 +60,31 @@ def ler_texto(txt):
     return serie
 
 
+CABECALHO = {"User-Agent": "site-florada/1.0 (+https://github.com/lucatogiuliano-bot/site-florada; "
+                           "leitura diaria do indice RMM)"}
+
+
+def abrir(url):
+    """Lê a URL com verificação TLS normal. Se o servidor não enviar o certificado
+    intermediário (caso da UNIFEI), busca esse intermediário no endereço AIA do próprio
+    certificado (pacote aia) e verifica a cadeia completa. A verificação nunca é desligada."""
+    req = urllib.request.Request(url, headers=CABECALHO)
+    try:
+        with urllib.request.urlopen(req, timeout=60) as r:
+            return r.read()
+    except urllib.error.URLError as e:
+        if "CERTIFICATE_VERIFY_FAILED" not in str(e):
+            raise
+    from aia import AIASession  # instalado no workflow: pip install aia
+    ctx = AIASession().ssl_context_from_url(url)
+    with urllib.request.urlopen(req, timeout=60, context=ctx) as r:
+        return r.read()
+
+
 def baixar():
     for nome, url in FONTES:
         try:
-            req = urllib.request.Request(url, headers={"User-Agent": "site-florada (GitHub Actions)"})
-            with urllib.request.urlopen(req, timeout=60) as r:
-                serie = ler_texto(r.read().decode("utf-8", "replace"))
+            serie = ler_texto(abrir(url).decode("utf-8", "replace"))
         except Exception as e:  # noqa: BLE001
             print(f"{nome}: falhou ({e})")
             continue
