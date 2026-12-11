@@ -1,0 +1,2192 @@
+{
+ "regra": "protocolo v86, seção R55",
+ "periodo": "1996–2025 (Xavier, 340 municípios), tendência linear retirada",
+ "leitura": "efeito_indice_alto = diferença entre os anos no terço mais alto e no terço mais baixo do índice; POS diz o que é índice alto",
+ "niveis": {
+  "confirmado": "q ≤ 0,10 e 11 ou 12 regiões no mesmo sentido",
+  "tendencia fraca": "p < 0,05 e 11 ou 12 regiões no mesmo sentido",
+  "indicio": "p < 0,10 e 11 ou 12 regiões no mesmo sentido",
+  "sem relacao clara": "o resto"
+ },
+ "POS": {
+  "oni": "El Niño (ONI positivo)",
+  "mei": "El Niño (MEI positivo)",
+  "soi": "Oscilação Sul positiva (La Niña)",
+  "nino12": "Pacífico leste quente (Niño 1+2)",
+  "pdo": "PDO positiva",
+  "tpi": "Tripolo do Pacífico positivo",
+  "aao": "AAO positiva",
+  "iod": "Dipolo do Índico positivo",
+  "siod": "Dipolo subtropical do Índico positivo",
+  "wtio": "oeste do Índico quente",
+  "tsa": "Atlântico Sul tropical quente (TSA)",
+  "sat": "Atlântico Sul quente (SAT)",
+  "sasdi": "dipolo subtropical do Atlântico Sul positivo",
+  "saodi": "dipolo do Atlântico Sul positivo",
+  "amo": "AMO positiva (sem tendência)",
+  "tna": "Atlântico Norte tropical quente (TNA)"
+ },
+ "NOME": {
+  "oni": "El Niño – ONI",
+  "mei": "El Niño – MEI",
+  "soi": "Oscilação Sul – SOI",
+  "nino12": "Niño 1+2",
+  "pdo": "PDO",
+  "tpi": "Tripolo do Pacífico – TPI",
+  "aao": "AAO",
+  "iod": "Dipolo do Índico – IOD",
+  "siod": "Dipolo subtropical do Índico – SIOD",
+  "wtio": "Índico oeste – WTIO",
+  "tsa": "Atlântico Sul tropical – TSA",
+  "sat": "Atlântico Sul – SAT",
+  "sasdi": "Dipolo subtropical do Atlântico Sul – SASDI",
+  "saodi": "Dipolo do Atlântico Sul – SAODI",
+  "amo": "AMO",
+  "tna": "Atlântico Norte tropical – TNA"
+ },
+ "efeitos": {
+  "mei": {
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.64,
+     "p": 0.0,
+     "q": 0.04,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,9 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.41,
+     "p": 0.028,
+     "q": 0.202,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "mais chuva (cerca de 33 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.32,
+     "p": 0.08,
+     "q": 0.354,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,8 °C)"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.54,
+     "p": 0.003,
+     "q": 0.069,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.25,
+     "p": 0.198,
+     "q": 0.532,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.22,
+     "p": 0.246,
+     "q": 0.583,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.45,
+     "p": 0.014,
+     "q": 0.14,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,6 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.24,
+     "p": 0.189,
+     "q": 0.522,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.2,
+     "p": 0.297,
+     "q": 0.626,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.44,
+     "p": 0.016,
+     "q": 0.155,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "mais chuva (cerca de 34 %)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.32,
+     "p": 0.08,
+     "q": 0.354,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,4 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.11,
+     "p": 0.554,
+     "q": 0.791,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ]
+  },
+  "soi": {
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": -0.65,
+     "p": 0.0,
+     "q": 0.042,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais frias (cerca de 1,2 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.46,
+     "p": 0.009,
+     "q": 0.115,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais frias (cerca de 1,2 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.29,
+     "p": 0.112,
+     "q": 0.413,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": -0.52,
+     "p": 0.003,
+     "q": 0.07,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais frias (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.27,
+     "p": 0.153,
+     "q": 0.477,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.17,
+     "p": 0.359,
+     "q": 0.667,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.48,
+     "p": 0.007,
+     "q": 0.101,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais frias (cerca de 0,4 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.3,
+     "p": 0.114,
+     "q": 0.414,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.16,
+     "p": 0.415,
+     "q": 0.702,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.41,
+     "p": 0.024,
+     "q": 0.187,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais frias (cerca de 0,6 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.29,
+     "p": 0.117,
+     "q": 0.419,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.1,
+     "p": 0.58,
+     "q": 0.805,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "wtio": {
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.61,
+     "p": 0.001,
+     "q": 0.049,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 1,0 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.46,
+     "p": 0.012,
+     "q": 0.13,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,8 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.38,
+     "p": 0.035,
+     "q": 0.228,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "mais chuva (cerca de 24 %)"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.57,
+     "p": 0.002,
+     "q": 0.057,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.28,
+     "p": 0.147,
+     "q": 0.468,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.19,
+     "p": 0.328,
+     "q": 0.648,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.49,
+     "p": 0.006,
+     "q": 0.096,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.37,
+     "p": 0.042,
+     "q": 0.248,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,6 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.08,
+     "p": 0.689,
+     "q": 0.858,
+     "regioes_mesmo_sentido": 8,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.26,
+     "p": 0.165,
+     "q": 0.496,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.25,
+     "p": 0.177,
+     "q": 0.515,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.23,
+     "p": 0.221,
+     "q": 0.554,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "oni": {
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.6,
+     "p": 0.001,
+     "q": 0.049,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 1,0 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.47,
+     "p": 0.009,
+     "q": 0.116,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "mais chuva (cerca de 29 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.28,
+     "p": 0.137,
+     "q": 0.454,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.52,
+     "p": 0.002,
+     "q": 0.057,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,8 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.26,
+     "p": 0.165,
+     "q": 0.496,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.24,
+     "p": 0.213,
+     "q": 0.547,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.52,
+     "p": 0.004,
+     "q": 0.074,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.27,
+     "p": 0.141,
+     "q": 0.458,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.2,
+     "p": 0.281,
+     "q": 0.612,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.35,
+     "p": 0.058,
+     "q": 0.3,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "mais chuva (cerca de 42 %)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.31,
+     "p": 0.088,
+     "q": 0.367,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,4 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.17,
+     "p": 0.38,
+     "q": 0.681,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "nino12": {
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.59,
+     "p": 0.002,
+     "q": 0.057,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.4,
+     "p": 0.028,
+     "q": 0.202,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,8 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.16,
+     "p": 0.41,
+     "q": 0.701,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.44,
+     "p": 0.017,
+     "q": 0.158,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,3 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.29,
+     "p": 0.126,
+     "q": 0.435,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.15,
+     "p": 0.427,
+     "q": 0.712,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.37,
+     "p": 0.048,
+     "q": 0.272,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "mais chuva (cerca de 43 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.1,
+     "p": 0.588,
+     "q": 0.811,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.08,
+     "p": 0.653,
+     "q": 0.841,
+     "regioes_mesmo_sentido": 9,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.34,
+     "p": 0.071,
+     "q": 0.338,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,6 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.23,
+     "p": 0.223,
+     "q": 0.555,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.17,
+     "p": 0.375,
+     "q": 0.68,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "tpi": {
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.57,
+     "p": 0.002,
+     "q": 0.057,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,9 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.44,
+     "p": 0.014,
+     "q": 0.143,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "mais chuva (cerca de 27 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.25,
+     "p": 0.182,
+     "q": 0.518,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.53,
+     "p": 0.003,
+     "q": 0.068,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,6 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.27,
+     "p": 0.157,
+     "q": 0.483,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.26,
+     "p": 0.183,
+     "q": 0.521,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.44,
+     "p": 0.019,
+     "q": 0.169,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,8 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.29,
+     "p": 0.11,
+     "q": 0.409,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.16,
+     "p": 0.39,
+     "q": 0.687,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.29,
+     "p": 0.117,
+     "q": 0.419,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.28,
+     "p": 0.142,
+     "q": 0.46,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.12,
+     "p": 0.527,
+     "q": 0.779,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "sasdi": {
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.56,
+     "p": 0.002,
+     "q": 0.061,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,4 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.32,
+     "p": 0.1,
+     "q": 0.388,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.07,
+     "p": 0.736,
+     "q": 0.882,
+     "regioes_mesmo_sentido": 8,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.46,
+     "p": 0.012,
+     "q": 0.13,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "menos chuva (cerca de 46 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.45,
+     "p": 0.017,
+     "q": 0.157,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,6 °C)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.17,
+     "p": 0.367,
+     "q": 0.673,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.43,
+     "p": 0.016,
+     "q": 0.155,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,4 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.28,
+     "p": 0.124,
+     "q": 0.43,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.2,
+     "p": 0.289,
+     "q": 0.619,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "SON": [
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.17,
+     "p": 0.369,
+     "q": 0.675,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.15,
+     "p": 0.432,
+     "q": 0.717,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.09,
+     "p": 0.619,
+     "q": 0.825,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "iod": {
+   "SON": [
+    {
+     "var": "tmax",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.54,
+     "p": 0.003,
+     "q": 0.068,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,9 °C)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.39,
+     "p": 0.032,
+     "q": 0.218,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,6 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.13,
+     "p": 0.495,
+     "q": 0.761,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.31,
+     "p": 0.101,
+     "q": 0.389,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.21,
+     "p": 0.276,
+     "q": 0.608,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.11,
+     "p": 0.581,
+     "q": 0.806,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.25,
+     "p": 0.199,
+     "q": 0.533,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.22,
+     "p": 0.241,
+     "q": 0.576,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.18,
+     "p": 0.33,
+     "q": 0.65,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.13,
+     "p": 0.504,
+     "q": 0.767,
+     "regioes_mesmo_sentido": 9,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.12,
+     "p": 0.527,
+     "q": 0.779,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.11,
+     "p": 0.571,
+     "q": 0.8,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "tsa": {
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": -0.53,
+     "p": 0.003,
+     "q": 0.069,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "menos chuva (cerca de 43 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.46,
+     "p": 0.009,
+     "q": 0.111,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.1,
+     "p": 0.592,
+     "q": 0.812,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": 0.53,
+     "p": 0.004,
+     "q": 0.076,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,4 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.25,
+     "p": 0.188,
+     "q": 0.521,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.17,
+     "p": 0.377,
+     "q": 0.68,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.26,
+     "p": 0.162,
+     "q": 0.492,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.22,
+     "p": 0.251,
+     "q": 0.586,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.14,
+     "p": 0.453,
+     "q": 0.733,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.22,
+     "p": 0.246,
+     "q": 0.582,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.12,
+     "p": 0.541,
+     "q": 0.785,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.1,
+     "p": 0.611,
+     "q": 0.822,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "sat": {
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "confirmado",
+     "nivel_texto": "confirmado: nos últimos 30 anos isso se repetiu",
+     "rho": -0.52,
+     "p": 0.004,
+     "q": 0.074,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "menos chuva (cerca de 35 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.43,
+     "p": 0.02,
+     "q": 0.173,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.2,
+     "p": 0.276,
+     "q": 0.608,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.43,
+     "p": 0.017,
+     "q": 0.16,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais frias (cerca de 0,4 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.44,
+     "p": 0.018,
+     "q": 0.162,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais frias (cerca de 0,8 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.14,
+     "p": 0.462,
+     "q": 0.74,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.38,
+     "p": 0.041,
+     "q": 0.247,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,3 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.23,
+     "p": 0.226,
+     "q": 0.559,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.15,
+     "p": 0.454,
+     "q": 0.733,
+     "regioes_mesmo_sentido": 9,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.22,
+     "p": 0.248,
+     "q": 0.583,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.21,
+     "p": 0.253,
+     "q": 0.586,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.1,
+     "p": 0.595,
+     "q": 0.814,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "aao": {
+   "DJF": [
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.46,
+     "p": 0.011,
+     "q": 0.124,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "mais chuva (cerca de 21 %)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.41,
+     "p": 0.026,
+     "q": 0.197,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais frias (cerca de 0,4 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": -0.34,
+     "p": 0.072,
+     "q": 0.34,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais frias (cerca de 0,6 °C)"
+    }
+   ],
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.28,
+     "p": 0.136,
+     "q": 0.451,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.21,
+     "p": 0.255,
+     "q": 0.589,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.13,
+     "p": 0.494,
+     "q": 0.761,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.27,
+     "p": 0.149,
+     "q": 0.471,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.16,
+     "p": 0.41,
+     "q": 0.701,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.03,
+     "p": 0.863,
+     "q": 0.939,
+     "regioes_mesmo_sentido": 7,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.25,
+     "p": 0.187,
+     "q": 0.521,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.16,
+     "p": 0.383,
+     "q": 0.682,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.14,
+     "p": 0.45,
+     "q": 0.73,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "saodi": {
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.45,
+     "p": 0.018,
+     "q": 0.164,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "menos chuva (cerca de 47 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.31,
+     "p": 0.098,
+     "q": 0.385,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,2 °C)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.2,
+     "p": 0.299,
+     "q": 0.628,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": -0.41,
+     "p": 0.023,
+     "q": 0.185,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais frias (cerca de 0,7 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.23,
+     "p": 0.216,
+     "q": 0.55,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.08,
+     "p": 0.686,
+     "q": 0.857,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.32,
+     "p": 0.093,
+     "q": 0.375,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,3 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.24,
+     "p": 0.206,
+     "q": 0.541,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.19,
+     "p": 0.303,
+     "q": 0.63,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.2,
+     "p": 0.288,
+     "q": 0.618,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.11,
+     "p": 0.558,
+     "q": 0.794,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.02,
+     "p": 0.926,
+     "q": 0.967,
+     "regioes_mesmo_sentido": 8,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "pdo": {
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.4,
+     "p": 0.035,
+     "q": 0.228,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,4 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": -0.35,
+     "p": 0.063,
+     "q": 0.312,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "menos chuva (cerca de 15 %)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.32,
+     "p": 0.084,
+     "q": 0.36,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,7 °C)"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.29,
+     "p": 0.113,
+     "q": 0.414,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.28,
+     "p": 0.139,
+     "q": 0.456,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.1,
+     "p": 0.604,
+     "q": 0.818,
+     "regioes_mesmo_sentido": 9,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.25,
+     "p": 0.179,
+     "q": 0.516,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.14,
+     "p": 0.463,
+     "q": 0.74,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.02,
+     "p": 0.93,
+     "q": 0.969,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.25,
+     "p": 0.183,
+     "q": 0.52,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.2,
+     "p": 0.28,
+     "q": 0.611,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.19,
+     "p": 0.325,
+     "q": 0.645,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ]
+  },
+  "amo": {
+   "JJA": [
+    {
+     "var": "tmax",
+     "nivel": "tendencia fraca",
+     "nivel_texto": "tendência fraca",
+     "rho": 0.37,
+     "p": 0.043,
+     "q": 0.254,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais quentes (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.18,
+     "p": 0.315,
+     "q": 0.638,
+     "regioes_mesmo_sentido": 9,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.18,
+     "p": 0.358,
+     "q": 0.666,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.31,
+     "p": 0.095,
+     "q": 0.379,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,6 °C)"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.29,
+     "p": 0.116,
+     "q": 0.418,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.14,
+     "p": 0.463,
+     "q": 0.74,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "DJF": [
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.25,
+     "p": 0.194,
+     "q": 0.527,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.2,
+     "p": 0.307,
+     "q": 0.632,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.17,
+     "p": 0.384,
+     "q": 0.682,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "SON": [
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.2,
+     "p": 0.274,
+     "q": 0.607,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.16,
+     "p": 0.405,
+     "q": 0.698,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.12,
+     "p": 0.511,
+     "q": 0.77,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    }
+   ]
+  },
+  "tna": {
+   "DJF": [
+    {
+     "var": "tmin",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": 0.35,
+     "p": 0.056,
+     "q": 0.296,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação",
+     "efeito_indice_alto": "noites mais quentes (cerca de 0,4 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.27,
+     "p": 0.159,
+     "q": 0.488,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.11,
+     "p": 0.56,
+     "q": 0.795,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.21,
+     "p": 0.261,
+     "q": 0.593,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.2,
+     "p": 0.287,
+     "q": 0.618,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.14,
+     "p": 0.455,
+     "q": 0.734,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.19,
+     "p": 0.332,
+     "q": 0.651,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.11,
+     "p": 0.588,
+     "q": 0.811,
+     "regioes_mesmo_sentido": 6,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.08,
+     "p": 0.683,
+     "q": 0.857,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "SON": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.14,
+     "p": 0.464,
+     "q": 0.74,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.12,
+     "p": 0.502,
+     "q": 0.766,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.06,
+     "p": 0.728,
+     "q": 0.879,
+     "regioes_mesmo_sentido": 9,
+     "defasagem": "índice da estação anterior"
+    }
+   ]
+  },
+  "siod": {
+   "DJF": [
+    {
+     "var": "tmax",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": -0.36,
+     "p": 0.058,
+     "q": 0.3,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "tardes mais frias (cerca de 0,5 °C)"
+    },
+    {
+     "var": "tmin",
+     "nivel": "indicio",
+     "nivel_texto": "indício: sinal no limite, só como informação",
+     "rho": -0.34,
+     "p": 0.076,
+     "q": 0.346,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior",
+     "efeito_indice_alto": "noites mais frias (cerca de 0,2 °C)"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.28,
+     "p": 0.136,
+     "q": 0.453,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "SON": [
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.27,
+     "p": 0.14,
+     "q": 0.458,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.25,
+     "p": 0.179,
+     "q": 0.516,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.04,
+     "p": 0.825,
+     "q": 0.926,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    }
+   ],
+   "JJA": [
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.18,
+     "p": 0.347,
+     "q": 0.662,
+     "regioes_mesmo_sentido": 10,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.14,
+     "p": 0.449,
+     "q": 0.73,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "mesma estação"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.05,
+     "p": 0.784,
+     "q": 0.907,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "mesma estação"
+    }
+   ],
+   "MAM": [
+    {
+     "var": "tmax",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.14,
+     "p": 0.439,
+     "q": 0.723,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "chuva",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": 0.13,
+     "p": 0.484,
+     "q": 0.756,
+     "regioes_mesmo_sentido": 11,
+     "defasagem": "índice da estação anterior"
+    },
+    {
+     "var": "tmin",
+     "nivel": "sem relacao clara",
+     "nivel_texto": "sem relação clara",
+     "rho": -0.13,
+     "p": 0.495,
+     "q": 0.761,
+     "regioes_mesmo_sentido": 12,
+     "defasagem": "índice da estação anterior"
+    }
+   ]
+  }
+ }
+}
