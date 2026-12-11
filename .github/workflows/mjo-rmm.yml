@@ -1,0 +1,33 @@
+name: MJO (índice RMM diário)
+
+on:
+  schedule:
+    - cron: "30 13 * * *"     # 10h30 de Brasília, todo dia
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: mjo
+  cancel-in-progress: false
+
+jobs:
+  mjo:
+    runs-on: ubuntu-latest
+    timeout-minutes: 10
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar o RMM e gerar as frases
+        run: python scripts/mjo_rmm.py
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dados/indices
+          git diff --cached --quiet && echo "nada novo" && exit 0
+          git commit -m "MJO $(date -u +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 20; done
