@@ -1,0 +1,18 @@
+{
+ "meses": [
+  {
+   "ano": 2026,
+   "mes": 11,
+   "dias_no_arquivo": 30,
+   "dias_ativos": 30,
+   "fases_7_8": 0,
+   "fases_2_3": 26,
+   "fases_4_5": 4,
+   "saldo_7_8_menos_2_3": -0.87,
+   "tendencia": "menos chuva",
+   "epoca_com_sinal": false,
+   "frase": "Em novembro, a MJO esteve ativa em 30 de 30 dias: 0 nas fases 7 e 8 e 26 nas fases 2 e 3. Nesta época do ano a MJO não mostrou relação clara com a chuva do cinturão, então ela fica só como informação.",
+   "combinou": null
+  }
+ ]
+}
