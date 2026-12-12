@@ -6,6 +6,26 @@ const REGIOES_CINTURAO = {
   SJO: 'São José do Rio Preto', MAT: 'Matão', DUA: 'Duartina', BRO: 'Brotas',
   PFE: 'Porto Ferreira', LIM: 'Limeira', AVA: 'Avaré', ITG: 'Itapetininga'
 };
+// Área de laranja irrigada por região, em hectares (Fundecitrus, Inventário de árvores 2026, Tabela 79).
+// O Fundecitrus publica só por região, não por município. "nao" inclui a área sem informação sobre irrigação.
+const IRRIGACAO_REGIAO = {
+  TMG: { irr: 33463, nao: 2349 },  BEB: { irr: 45862, nao: 6309 },  ALT: { irr: 3270, nao: 9545 },
+  VOT: { irr: 19620, nao: 2893 },  SJO: { irr: 17459, nao: 3661 },  MAT: { irr: 26614, nao: 11193 },
+  DUA: { irr: 12958, nao: 45642 }, BRO: { irr: 3744, nao: 6680 },   PFE: { irr: 16399, nao: 20941 },
+  LIM: { irr: 8765, nao: 18034 },  AVA: { irr: 12654, nao: 46305 }, ITG: { irr: 233, nao: 25667 }
+};
+
+// Irrigação da região do município: porcentagem e hectares (null fora do cinturão)
+function irrigacaoDaRegiao(cint) {
+  const r = IRRIGACAO_REGIAO[cint];
+  if (!r) return null;
+  const total = r.irr + r.nao;
+  return { pct: Math.round(100 * r.irr / total), irrigada: r.irr, total, regiao: REGIOES_CINTURAO[cint] };
+}
+
+// 45862 → '45,9 mil'
+function milHectares(ha) { return (ha / 1000).toFixed(1).replace('.', ',') + ' mil'; }
+
 const PRIMEIRO_ANO_HISTORICO = 1961;
 const ULTIMO_ANO_XAVIER = 2025;
 const PRIMEIRO_ANO_CLIMA_CINTURAO = 1996;

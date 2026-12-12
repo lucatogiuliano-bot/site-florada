@@ -116,4 +116,7 @@ code { background: var(--cinza-fundo); padding: 1px 5px; border-radius: 4px; fon
 .tabela-sim th, .tabela-sim td { padding: 8px 10px; border-bottom: 1px solid #E1E6E3; text-align: center; font-size: 16px; }
 .tabela-sim thead th { color: var(--verde); background: var(--cinza-fundo); }
 .tabela-sim tbody th { text-align: left; font-weight: 600; white-space: nowrap; }
-.tabela-sim td.minha { background: #E6F1EA; outline: 2px solid var(--verde); outline-offset: -2px; }
+.tabela-sim td.minha { background: #E6F1EA; outline: 2px solid var(--verde); outline-offset: -2px; }/* Município */
+.info-municipio p { margin: 6px 0; }
+.etiqueta.neutra { background: var(--cinza-fundo); color: var(--texto-2); }
+input[type=text] { width: 100%; }
