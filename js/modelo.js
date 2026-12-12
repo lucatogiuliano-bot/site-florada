@@ -145,8 +145,8 @@ const FAIXAS_PREVISAO = {
 };
 // Data de referência sem modelo (data fixa de calibração do protocolo, seção R43)
 const DATA_REFERENCIA = {
-  irrigado: { dia: '08-05', texto: 'mediana das floradas irrigadas da calibração' },
-  sequeiro: { dia: '09-19', texto: 'mediana das floradas de sequeiro da calibração' }
+  irrigado: { dia: '08-05', texto: 'mediana das floradas dos pomares irrigados usados para ajustar o modelo' },
+  sequeiro: { dia: '09-19', texto: 'mediana das floradas dos pomares de sequeiro usados para ajustar o modelo' }
 };
 // Ajuste das variedades (protocolo, seção R44): dias somados à data prevista
 const AJUSTE_VARIEDADE = {

@@ -70,7 +70,12 @@ async function montarExplicacao(dados, opcoes, r, observada) {
     const arm = armazenamentoDiario(dados.chuva, etc, p.cad);
     const pctFim = Math.round(100 * arm[iFimInducao] / p.cad);
     const chuvaEspera = dados.chuva.slice(iFimInducao, iLib + 1).reduce((a, b) => a + b, 0);
-    if (espera <= 0) {
+    if (r.porChuvas) {
+      frases.push(`No fim da indução (21/06), o solo estava com <b>${pctFim}%</b> da água disponível e o inverno seguiu seco. ` +
+                  `A florada foi liberada pelas primeiras chuvas depois da seca: <b>${mm(r.chuva5)} em 5 dias</b>, até ${formatarCurto(r.liberacao)}, ` +
+                  `${plural(espera, 'dia', 'dias')} depois de 21/06.` +
+                  (r.limite ? ` O solo só voltou a encher em ${formatarCurto(r.limite.liberacao)}; se a planta esperasse por isso, a florada iria para ${formatarCurto(r.limite.florada)}.` : ''));
+    } else if (espera <= 0) {
       frases.push(`O solo estava cheio no fim da indução (21/06), e a florada foi liberada logo em seguida, em ${formatarCurto(r.liberacao)}.`);
     } else {
       frases.push(`No fim da indução (21/06), o solo estava com <b>${pctFim}%</b> da água disponível. A florada esperou <b>${plural(espera, 'dia', 'dias')}</b> ` +
@@ -163,7 +168,7 @@ function montarLinhaDoTempoTexto(dados, p, iFimInducao, iLib, iIniSoma, iFlor, d
   const espera = iLib - iFimInducao;
   const partes = [`23/03 indução (90 dias)`, `${d(iFimInducao)} fim da indução`];
   if (espera > 0) partes.push(`${plural(espera, 'dia', 'dias')} à espera de água`);
-  partes.push(`${d(iLib)} liberação`, `14 dias`, `${d(iIniSoma)} começa a soma`, `200 GD em ${plural(diasSoma, 'dia', 'dias')}`, `<b>${d(iFlor)} florada</b>`);
+  partes.push(`${d(iLib)} liberação`, `14 dias`, `${d(iIniSoma)} começa a soma de calor`, `200 graus-dia em ${plural(diasSoma, 'dia', 'dias')}`, `<b>${d(iFlor)} florada</b>`);
   return partes.join(' → ');
 }
 

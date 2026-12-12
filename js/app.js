@@ -83,29 +83,26 @@ function textoIrrigacao(m) {
 }
 
 // Ano normal do sequeiro pelas primeiras chuvas (R57), quando existe para o município
-// No cinturão, o ano normal do sequeiro já usa a regra das primeiras chuvas nos invernos secos (R57);
-// mostra entre parênteses a data só pelo consenso (solo cheio) quando ela é diferente.
+// Faixa do ano normal do sequeiro (8 em cada 10 anos), quando existe
 function textoSequeiroChuvas(m) {
   const d = doy => formatarCurto(diaDoAnoParaData(2001, doy));
-  if (m.s_normal_cons !== undefined) {
-    const faixa = m.s_p10 && m.s_p90 ? `; 8 em cada 10 anos entre ${d(m.s_p10)} e ${d(m.s_p90)}` : '';
-    return m.s_normal_cons && m.s_normal_cons - m.s_normal >= 3
-      ? ` (com a regra das primeiras chuvas nos invernos secos${faixa}; só pelo solo encher, seria ${d(m.s_normal_cons)})` : faixa ? ` (${faixa.slice(2)})` : '';
-  }
-  return m.i_normal && m.s_normal && m.s_normal - m.i_normal >= DIAS_INVERNO_SECO
-    ? ' (data em que a chuva volta a encher o solo; a florada de sequeiro costuma vir antes)' : '';
+  return m.s_p10 && m.s_p90 ? ` (8 em cada 10 anos entre ${d(m.s_p10)} e ${d(m.s_p90)})` : '';
 }
 
 // Por que o sequeiro fica tão depois do irrigado neste município
 function textoDiferencaSequeiro(m) {
-  const sCons = m.s_normal_cons ?? m.s_normal;   // diferença pelo solo encher (critério do inverno seco)
-  if (!m.i_normal || !sCons) return '';
-  const dif = sCons - m.i_normal;
-  if (dif < 30) return '';
-  const quando = dif >= 60 ? 'só na primavera, com as chuvas de setembro e outubro' : 'no fim do inverno';
-  return `<p class="detalhe">No sequeiro, a florada só é liberada quando a chuva volta e enche o solo depois do inverno seco. ` +
-         `Aqui, isso costuma acontecer ${quando}; por isso o ano normal do sequeiro fica ${dif} dias depois do irrigado. ` +
-         (dif >= DIAS_INVERNO_SECO ? `Na prática, a planta costuma florir antes, com as primeiras chuvas de 20 mm ou mais; por isso, nos invernos secos, o site usa essa regra como estimativa${m.s_normal_cons !== undefined ? ', e o ano normal do sequeiro acima já foi calculado assim' : ''} (seção R57 do protocolo). ` : '') +
+  if (!m.i_normal || !m.s_normal) return '';
+  const dif = m.s_normal - m.i_normal;
+  const sCons = m.s_normal_cons ?? m.s_normal;
+  const seco = sCons - m.i_normal >= DIAS_INVERNO_SECO;   // inverno seco: o solo só enche na primavera
+  if (dif < 15 && !seco) return '';
+  const hibrido = m.s_normal_cons !== undefined;   // ano normal já pela regra das primeiras chuvas (cinturão)
+  const texto = seco && hibrido
+    ? `Aqui o inverno costuma ser seco. Em pomar de sequeiro, a laranjeira floresce com as primeiras chuvas depois da seca (pelo menos 20 mm em 5 dias, como mostraram Soares-Colletti, Alvares e Sentelhas, 2016, para os pomares de São Paulo), e o ano normal do sequeiro foi calculado assim`
+    : seco
+    ? `Aqui o inverno costuma ser seco, e no sequeiro a florada depende da volta da chuva, que costuma vir só na primavera (a planta pode florir com as primeiras chuvas, antes de o solo encher)`
+    : `No sequeiro, a florada espera a chuva encher o solo depois do inverno`;
+  return `<p class="detalhe">${texto}; por isso o sequeiro fica ${dif} dias depois do irrigado. ` +
          `No irrigado, a água não falta e a florada é liberada logo depois da indução, em 21/06.</p>`;
 }
 
@@ -288,8 +285,8 @@ function referenciaPara(opcoes, ano) {
 }
 
 // Junta faixas, ajuste da variedade e referência numa previsão pronta
-function resultadoPrevisto(floradaModelo, liberacao, aguaLiberacao, opcoes, ano) {
-  const f = FAIXAS_PREVISAO[opcoes.tipoFaixa];
+function resultadoPrevisto(floradaModelo, liberacao, aguaLiberacao, opcoes, ano, faixa) {
+  const f = faixa || FAIXAS_PREVISAO[opcoes.tipoFaixa];
   const ajuste = opcoes.variedade.dias;
   const florada = somarDias(floradaModelo, ajuste);          // ajuste da variedade (0 nas laranjas)
   return {
@@ -357,7 +354,8 @@ function calcularPrevisao(dados, opcoes) {
       let soma = 0, iFlor = null;
       for (let i = iChuva + p.defasagem; i < gd.length; i++) { soma += gd[i]; if (soma >= p.somaGD) { iFlor = i; break; } }
       const chuva5 = dados.chuva.slice(iChuva - 4, iChuva + 1).reduce((s, v) => s + v, 0);
-      estimativaChuvas = { liberacao: dados.datas[iChuva], florada: iFlor !== null ? somarDias(dados.datas[iFlor], opcoes.variedade.dias) : null, chuva5 };
+      estimativaChuvas = { liberacao: dados.datas[iChuva], floradaModelo: iFlor !== null ? dados.datas[iFlor] : null, chuva5,
+                           agua: { chuva: dados.chuva[iChuva], irrigacao: 0, chuva5 } };
     }
   }
 
@@ -368,7 +366,17 @@ function calcularPrevisao(dados, opcoes) {
     aguaLiberacao = { chuva: dados.chuva[i], irrigacao: dados.irrigacao[i], teorica: opcoes.modo === 'irrigado-teorico' };
   }
 
-  if (!r.borda) return { ...resultadoPrevisto(r.florada, r.liberacao, aguaLiberacao, opcoes, ano), estimativaChuvas };
+  // Inverno seco no sequeiro: o solo só encheu 45 dias ou mais depois de 21/06 (ou não encheu). A previsão passa a ser
+  // a das primeiras chuvas, e a data do solo cheio fica como o limite mais tarde.
+  const est = estimativaChuvas;
+  const seco = opcoes.modo === 'sequeiro' && (r.liberacao === null || diasEntre(ano + '-06-21', r.liberacao) >= DIAS_INVERNO_SECO);
+  if (seco && est && est.floradaModelo && (r.borda || est.floradaModelo < r.florada)) {
+    const res = resultadoPrevisto(est.floradaModelo, est.liberacao, est.agua, opcoes, ano, FAIXA_PRIMEIRAS_CHUVAS);
+    res.porChuvas = true; res.chuva5 = est.chuva5;
+    res.limite = r.borda ? null : { liberacao: r.liberacao, florada: somarDias(r.florada, opcoes.variedade.dias) };
+    return res;
+  }
+  if (!r.borda) return resultadoPrevisto(r.florada, r.liberacao, aguaLiberacao, opcoes, ano);
   if (ultimoDia >= ano + '-12-31') {
     return { situacao: 'borda', liberacao: r.liberacao, florada: r.florada, aguaLiberacao };
   }
@@ -420,7 +428,7 @@ function montarResultado(r, opcoes) {
   if (r.situacao === 'borda') {
     return `${r.liberacao ? textoAgua : ''}
             <p>${r.liberacao ? 'O modelo não chegou à florada dentro do ano.' : 'Até 31/12 não houve chuva (ou irrigação) que liberasse a florada.'}</p>
-            <p class="detalhe">Pela regra do protocolo, a data fica na borda de <b>${formatarData(r.florada)}</b>. É um ano em que o modelo não consegue prever a florada; use com cuidado.</p>
+            <p class="detalhe">Nesses casos o site marca a data de 31/10 (<b>${formatarData(r.florada)}</b>) só como referência. É um ano em que o modelo não consegue prever a florada; use com cuidado.</p>
             ${dadosUsados}`;
   }
 
@@ -442,7 +450,7 @@ function montarResultado(r, opcoes) {
     html += `<p class="detalhe">Ajuste da ${opcoes.variedade.nome}: +${r.ajuste} dias sobre a data do modelo
              (${formatarCurto(r.floradaModelo)}).${opcoes.variedade.aviso ? ' ' + opcoes.variedade.aviso : ''}</p>`;
   }
-  html += montarComparacao(r, opcoes);
+  if (!seco || r.porChuvas) html += montarComparacao(r, opcoes);
   if (opcoes.modo === 'sequeiro' && !seco) {
     html += `<p class="detalhe">No sequeiro, o modelo costuma prever um pouco tarde: a florada tende a vir antes da data prevista.</p>`;
   }
@@ -455,8 +463,11 @@ function montarResultado(r, opcoes) {
 // Critério: liberação 45 dias ou mais depois de 21/06 neste ano, ou, sem a data da liberação,
 // ano normal do sequeiro 45 dias ou mais depois do irrigado no município.
 const DIAS_INVERNO_SECO = 45;
+// Faixa da previsão pelas primeiras chuvas: erros nas 41 floradas de sequeiro acompanhadas (dias antes, dias depois)
+const FAIXA_PRIMEIRAS_CHUVAS = { provavel: [14, 6], ampla: [25, 12] };
 function sequeiroInvernoSeco(r, opcoes) {
   if (opcoes.tipoFaixa !== 'sequeiro') return false;
+  if (r.porChuvas) return true;
   if (r.liberacao) return diasEntre(r.liberacao.slice(0, 4) + '-06-21', r.liberacao) >= DIAS_INVERNO_SECO;
   const m = opcoes.municipio && opcoes.municipio.m;
   const sCons = m && (m.s_normal_cons ?? m.s_normal);
@@ -465,24 +476,23 @@ function sequeiroInvernoSeco(r, opcoes) {
 
 // Sequeiro com inverno seco: estimativa pelas primeiras chuvas (R57) como destaque e a data do consenso como limite mais tarde
 function destaqueInvernoSeco(r, opcoes) {
-  const est = r.estimativaChuvas;
-  const limite = `Com o inverno seco, o modelo de consenso só libera a florada quando a chuva volta a encher o solo, o que aqui aconteceu em
-       ${r.liberacao ? formatarData(r.liberacao) : 'outubro'}; por ele, a florada sairia em <b>${formatarData(r.florada)}</b>, que fica como o limite mais tarde.`;
-  const regra = `Nos pomares de sequeiro, a planta costuma florir antes, com as primeiras chuvas. A estimativa usa a regra publicada para São Paulo
-       (20 mm de chuva em 5 dias; Soares-Colletti et al., 2016) seguida da soma de calor do modelo. Nos testes com floradas observadas de sequeiro, ela errou em média 13 dias;
-       com inverno seco, ainda há poucos casos observados, então trate como estimativa.`;
-  if (est && est.florada && est.florada < r.florada) {
-    return `<p class="rotulo">Florada de sequeiro provável pelas primeiras chuvas (estimativa)</p>
-       <p class="data-grande">${formatarData(est.florada)}</p>
-       <p class="detalhe">Primeiras chuvas: ${Math.round(est.chuva5)} mm em 5 dias até ${formatarData(est.liberacao)}.</p>
-       <p class="aviso"><b>Inverno seco: fora do domínio validado do modelo de consenso.</b> ${limite} ${regra}</p>`;
+  if (r.porChuvas) {
+    const limite = r.limite
+      ? ` Se a florada esperar o solo encher, o que aqui aconteceu em ${formatarData(r.limite.liberacao)}, ela fica para <b>${formatarData(r.limite.florada)}</b>; essa é a data mais tarde esperada.`
+      : ` Neste ano o solo nem chegou a encher até o fim do ano.`;
+    return `<p class="rotulo">Florada de sequeiro prevista (inverno seco)</p>
+       <p class="data-grande">${formatarData(r.florada)}</p>
+       <p class="aviso">Neste ano o inverno foi seco. Em pomar de sequeiro, a laranjeira costuma florir com as primeiras chuvas depois da seca,
+       sem esperar o solo encher. Por isso a previsão parte da primeira chuva de 20 mm em 5 dias, como mostraram Soares-Colletti, Alvares e Sentelhas (2016)
+       para os pomares de São Paulo, e soma o calor que a planta precisa até a florada. Em anos assim a incerteza é maior.${limite}</p>`;
   }
   const m = opcoes.municipio && opcoes.municipio.m;
-  const normal = m && m.s_normal_cons !== undefined ? [m.s_normal] : null;   // ano normal já pela regra híbrida (cinturão)
-  return `<p class="rotulo">Florada de sequeiro com inverno seco: limite mais tarde pelo modelo</p>
+  const normal = m && m.s_normal_cons !== undefined ? m.s_normal : null;
+  return `<p class="rotulo">Florada de sequeiro com inverno seco</p>
        <p class="faixa-grande">até ${formatarData(r.florada)}</p>
-       <p class="aviso"><b>Fora do domínio validado do modelo.</b> ${limite} ${regra}${normal
-         ? ` Num ano normal em ${m.n}, a florada pelas primeiras chuvas fica em <b>${formatarCurto(diaDoAnoParaData(2001, normal[0]))}</b>.` : ''}</p>`;
+       <p class="aviso">O inverno foi seco e, para este ano, o site não tem o clima dia a dia para calcular a florada pelas primeiras chuvas depois da seca.
+       A data acima é a mais tarde esperada: é quando a chuva voltou a encher o solo. Em pomar de sequeiro, a laranjeira costuma florir antes,
+       com as primeiras chuvas (Soares-Colletti, Alvares e Sentelhas, 2016)${normal ? `; num ano normal em ${m.n}, isso acontece por volta de <b>${formatarCurto(diaDoAnoParaData(2001, normal))}</b>` : ''}.</p>`;
 }
 
 // Lembra qual previsão vale para a maioria dos pomares da região
@@ -558,6 +568,7 @@ function montarLinhaDoTempo(r) {
 
 function descreverAgua(a) {
   if (a.teorica) return 'irrigação sem registro: considera-se que a água não falta depois da indução';
+  if (a.chuva5) return `primeiras chuvas depois da seca: ${Math.round(a.chuva5)} mm em 5 dias`;
   const partes = [];
   if (a.chuva > 0) partes.push(a.chuva.toFixed(1).replace('.', ',') + ' mm de chuva');
   if (a.irrigacao > 0) partes.push(a.irrigacao.toFixed(1).replace('.', ',') + ' mm de irrigação');
