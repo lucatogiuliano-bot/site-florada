@@ -1,0 +1,40 @@
+name: Balanço do sequeiro e liberação
+
+on:
+  workflow_run:
+    workflows: ["Clima medido por município", "ETo Open-Meteo (ECMWF)"]
+    types: [completed]
+  workflow_dispatch:
+    inputs:
+      data:
+        description: "Data de referência (AAAA-MM-DD). Vazio = hoje"
+        required: false
+        default: ""
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-do-site
+  cancel-in-progress: false
+
+jobs:
+  balanco:
+    if: ${{ github.event_name == 'workflow_dispatch' || github.event.workflow_run.conclusion == 'success' }}
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Balanço do sequeiro e estado da liberação
+        run: python scripts/balanco_sequeiro.py ${{ github.event.inputs.data }}
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dados/liberacao
+          git diff --cached --quiet && echo "nada novo" && exit 0
+          git commit -m "Liberação da florada $(TZ=America/Sao_Paulo date +%Y-%m-%d)"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 20; done
