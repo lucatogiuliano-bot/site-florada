@@ -2,22 +2,17 @@
  "fonte": "UNIFEI, ferramenta de teleconexões (cópia do RMM do BoM)",
  "url": "https://meteorologia.unifei.edu.br/teleconexoes/cache/mjo.txt",
  "credito": "Índice RMM (Wheeler e Hendon, 2004). © Bureau of Meteorology, Commonwealth of Australia. Tendências calculadas pelo site com o clima de 1996–2025.",
- "gerado_em": "2026-12-11T00:33Z",
+ "gerado_em": "2026-12-12T06:39Z",
  "regra": "protocolo v85, seção R54",
  "hoje": {
-  "data": "2026-12-08",
+  "data": "2026-12-09",
   "fase": 3,
-  "amplitude": 1.54,
+  "amplitude": 1.79,
   "ativa": true,
   "janela_21jun_31out": false,
   "frase": "A MJO está na fase 3, com a chuva forte dela sobre o leste do Oceano Índico. No verão (dez–fev), de 1996 a 2025, dias com a MJO nesta fase vieram com chuva cerca de 15 % abaixo do normal no cinturão, no mesmo dia e nos 5 dias seguintes. É uma tendência fraca: ajuda a entender a previsão, mas não muda os números."
  },
  "ultimos_90_dias": [
-  [
-   "2026-09-10",
-   8,
-   0.46
-  ],
   [
    "2026-09-11",
    1,
@@ -462,6 +457,11 @@
    "2026-12-08",
    3,
    1.54
+  ],
+  [
+   "2026-12-09",
+   3,
+   1.79
   ]
  ],
  "mes_passado": {
