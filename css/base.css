@@ -125,4 +125,7 @@ input[type=text] { width: 100%; }
 .explicacao { border-left: 4px solid var(--verde); background: var(--cinza-fundo); padding: 12px 16px; border-radius: 0 10px 10px 0; margin: 14px 0; }
 .explicacao h3 { margin: 0 0 8px; font-size: 1.05rem; }
 .explicacao p { margin: 6px 0; }
-.linha-tempo { font-size: .92rem; line-height: 1.6; color: var(--texto-2); margin-bottom: 10px; }
+.linha-tempo-texto { font-size: .92rem; line-height: 1.6; color: var(--texto-2); margin-bottom: 10px; }
+
+/* Sequeiro em inverno seco (protocolo R45.4) */
+.faixa-grande { font-family: inherit; font-size: 2.2rem; font-weight: 700; line-height: 1.1; margin: 4px 0 10px; }

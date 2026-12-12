@@ -151,7 +151,7 @@ async function montarExplicacao(dados, opcoes, r, observada) {
   const blocoObs = montarComparacaoObservada({ dados, p, gd, iFimInducao, iLib }, opcoes, r, observada);
   return `<div class="explicacao">
             <h3>O que explica esta florada</h3>
-            <p class="linha-tempo">${linha}</p>
+            <p class="linha-tempo-texto">${linha}</p>
             ${frases.map(f => `<p>${f}</p>`).join('')}
             <p class="nota">Leitura feita pelo modelo com os dados informados. O modelo enxerga água e calor; não enxerga poda, adubação, carga de frutos, doenças ou diferença entre talhões.</p>
           </div>${blocoObs}`;
