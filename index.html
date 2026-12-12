@@ -109,6 +109,12 @@
       <input type="number" id="cad-valor" min="10" max="300" step="1" placeholder="mm" style="margin-top:8px;max-width:160px"></span></label>
   </fieldset>
 
+  <div class="campo">
+    <label for="florada-observada">Data da plena florada que você observou (opcional)</label>
+    <input type="date" id="florada-observada" style="max-width:220px">
+    <p class="nota">Se o ano já passou e você anotou a plena florada do talhão (metade das flores abertas), informe aqui. O site compara com a previsão e mostra o que pode explicar a diferença.</p>
+  </div>
+
   <button id="botao-prever" class="botao">Prever a florada</button>
 </section>
 
@@ -126,6 +132,7 @@
   <script src="js/leitura.js"></script>
   <script src="js/simulacao.js"></script>
   <script src="js/municipio.js"></script>
+  <script src="js/explicacao.js"></script>
   <script src="js/app.js"></script>
 </body>
 </html>

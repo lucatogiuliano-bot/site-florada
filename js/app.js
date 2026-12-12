@@ -136,7 +136,8 @@ function lerOpcoes() {
     cad, escolhaCad, avisoCad, fonte,
     ano: Number(campoAno.value),
     municipio: municipioEscolhido,
-    variedade: AJUSTE_VARIEDADE[campoVariedade.value]
+    variedade: AJUSTE_VARIEDADE[campoVariedade.value],
+    observada: document.getElementById('florada-observada').value || null   // 'AAAA-MM-DD' ou null
   };
 }
 
@@ -181,6 +182,11 @@ async function aoClicarPrever() {
     }
 
     let html = montarResultado(r, opcoes);
+    // Explicação com os dados do produtor (planilha do clima ou registro da irrigação) e comparação com a florada observada
+    const dadosProprios = dados && (opcoes.fonte === 'planilha' || opcoes.modo === 'irrigado-registro');
+    html += dadosProprios
+      ? await montarExplicacao(dados, opcoes, r, opcoes.observada)
+      : montarComparacaoObservada(null, opcoes, r, opcoes.observada);
     if (dados && opcoes.modo === 'irrigado-registro' && r.situacao === 'prevista') {
       const p = { ...PARAMETROS_CONSENSO, cad: opcoes.cad };
       const gd = dados.tmax.map((t, i) => grausDiaOmetto(t, dados.tmin[i], p.tb, p.TB));
@@ -362,7 +368,8 @@ function montarResultado(r, opcoes) {
 
 // Lembra qual previsão vale para a maioria dos pomares da região
 function avisoIrrigacaoRegiao(opcoes) {
-  if (!opcoes.municipio) return '';
+  // só quando o produtor não informou os próprios dados (com a planilha dele, ele já sabe como é o pomar)
+  if (!opcoes.municipio || opcoes.fonte === 'planilha' || opcoes.modo === 'irrigado-registro') return '';
   const m = opcoes.municipio.m;
   const irr = irrigacaoDaRegiao(m.cint);
   if (!irr) return '';
