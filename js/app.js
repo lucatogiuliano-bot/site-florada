@@ -311,8 +311,20 @@ async function previsaoDoHistorico(opcoes) {
   if (serie[versao + 'b'].includes(i)) {
     return { situacao: 'borda', liberacao: null, florada: ano + '-10-31', doHistorico: true };
   }
-  const r = resultadoPrevisto(diaDoAnoParaData(ano, serie[versao][i]), null, null, opcoes, ano);
+  // Sequeiro em inverno seco: o histórico de SP e MG já traz a florada pelas primeiras chuvas (listas sh e s100h)
+  const hibrido = versao !== 'i' && Array.isArray(serie[versao + 'h']);
+  const porChuvas = hibrido && serie[versao + 'h'].includes(i);
+  const r = resultadoPrevisto(diaDoAnoParaData(ano, serie[versao][i]), null, null, opcoes, ano,
+                              porChuvas ? FAIXA_PRIMEIRAS_CHUVAS : undefined);
   r.doHistorico = true;
+  r.historicoHibrido = hibrido;
+  if (porChuvas) {
+    r.porChuvas = true;
+    // data mais tarde esperada: quando a chuva voltou a encher o solo (lista sc ou s100c)
+    const semSoloCheio = serie[versao + 'cb'].includes(i);
+    r.limite = semSoloCheio ? null
+      : { liberacao: null, florada: somarDias(diaDoAnoParaData(ano, serie[versao + 'c'][i]), opcoes.variedade.dias) };
+  }
   return r;
 }
 
@@ -468,6 +480,7 @@ const FAIXA_PRIMEIRAS_CHUVAS = { provavel: [14, 6], ampla: [25, 12] };
 function sequeiroInvernoSeco(r, opcoes) {
   if (opcoes.tipoFaixa !== 'sequeiro') return false;
   if (r.porChuvas) return true;
+  if (r.historicoHibrido) return false;   // histórico com a regra das primeiras chuvas: este ano não precisou dela
   if (r.liberacao) return diasEntre(r.liberacao.slice(0, 4) + '-06-21', r.liberacao) >= DIAS_INVERNO_SECO;
   const m = opcoes.municipio && opcoes.municipio.m;
   const sCons = m && (m.s_normal_cons ?? m.s_normal);
@@ -478,7 +491,7 @@ function sequeiroInvernoSeco(r, opcoes) {
 function destaqueInvernoSeco(r, opcoes) {
   if (r.porChuvas) {
     const limite = r.limite
-      ? ` Se a florada esperar o solo encher, o que aqui aconteceu em ${formatarData(r.limite.liberacao)}, ela fica para <b>${formatarData(r.limite.florada)}</b>; essa é a data mais tarde esperada.`
+      ? ` Se a florada esperar o solo encher${r.limite.liberacao ? `, o que aqui aconteceu em ${formatarData(r.limite.liberacao)}` : ''}, ela fica para <b>${formatarData(r.limite.florada)}</b>; essa é a data mais tarde esperada.`
       : ` Neste ano o solo nem chegou a encher até o fim do ano.`;
     return `<p class="rotulo">Florada de sequeiro prevista (inverno seco)</p>
        <p class="data-grande">${formatarData(r.florada)}</p>
