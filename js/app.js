@@ -64,7 +64,7 @@ function mostrarMunicipio() {
                                   : 'sem valor para este solo; o site usa a CAD do modelo (100 mm).'}</p>
     ${textoIrrigacao(m)}
     <p><b>Ano normal (1996–2025):</b> irrigado ${normal(m.i_normal, 0)}; sequeiro ${normal(m.s_normal, m.s_bordas)}${
-      m.i_normal && m.s_normal && m.s_normal - m.i_normal >= DIAS_INVERNO_SECO ? ' (data em que a chuva volta a encher o solo; a florada de sequeiro costuma vir antes)' : ''}.</p>
+      m.i_normal && m.s_normal && m.s_normal - m.i_normal >= DIAS_INVERNO_SECO ? textoSequeiroChuvas() : ''}.</p>
     ${textoDiferencaSequeiro(m)}
     <p class="nota">Solo: mapa de solos do IBGE (BDiA). Água disponível: Araújo Filho et al. (2022). Ano normal: mediana das floradas do modelo com o clima do Xavier.${m.cint ? ' Área irrigada: Fundecitrus, Inventário de árvores 2026, por região (o Fundecitrus não publica por município; a área sem informação conta como não irrigada).' : ''}</p>`;
   textoCadMunicipio.textContent = cad
@@ -83,6 +83,14 @@ function textoIrrigacao(m) {
          `(${milHectares(irr.irrigada)} de ${milHectares(irr.total)} hectares). ${maioria}</p>`;
 }
 
+// Ano normal do sequeiro pelas primeiras chuvas (R57), quando existe para o município
+function textoSequeiroChuvas() {
+  const v = municipioEscolhido && SEQUEIRO_CHUVAS[municipioEscolhido.codigo];
+  const d = doy => formatarCurto(diaDoAnoParaData(2001, doy));
+  return v ? ` pelo solo encher; pelas primeiras chuvas, <b>${d(v[0])}</b> (8 em cada 10 anos entre ${d(v[1])} e ${d(v[2])})`
+           : ' (data em que a chuva volta a encher o solo; a florada de sequeiro costuma vir antes)';
+}
+
 // Por que o sequeiro fica tão depois do irrigado neste município
 function textoDiferencaSequeiro(m) {
   if (!m.i_normal || !m.s_normal) return '';
@@ -91,7 +99,7 @@ function textoDiferencaSequeiro(m) {
   const quando = dif >= 60 ? 'só na primavera, com as chuvas de setembro e outubro' : 'no fim do inverno';
   return `<p class="detalhe">No sequeiro, a florada só é liberada quando a chuva volta e enche o solo depois do inverno seco. ` +
          `Aqui, isso costuma acontecer ${quando}; por isso o ano normal do sequeiro fica ${dif} dias depois do irrigado. ` +
-         (dif >= DIAS_INVERNO_SECO ? `Na prática, a planta costuma florir antes, com as primeiras chuvas; em inverno seco, a data do sequeiro está fora do domínio validado do modelo. ` : '') +
+         (dif >= DIAS_INVERNO_SECO ? `Na prática, a planta costuma florir antes, com as primeiras chuvas de 20 mm ou mais; por isso o site mostra também a data por essa regra, que é uma estimativa (em inverno seco, a data do solo cheio fica fora do domínio validado do modelo). ` : '') +
          `No irrigado, a água não falta e a florada é liberada logo depois da indução, em 21/06.</p>`;
 }
 
@@ -112,6 +120,54 @@ document.querySelectorAll('input[name="irrigacao"]').forEach(r => r.addEventList
 atualizarCampoIrrigacao();
 
 botaoPrever.addEventListener('click', aoClicarPrever);
+
+// Planilhas do produtor: lê assim que ele escolhe o arquivo e mostra a prévia
+async function aoEscolherPlanilha(tipo, campo, caixa) {
+  const arquivo = campo.files[0];
+  PLANILHA[tipo] = null;
+  if (!arquivo) { caixa.innerHTML = ''; return; }
+  caixa.innerHTML = '<p class="detalhe">Lendo a planilha…</p>';
+  try {
+    await prepararPlanilha(arquivo, tipo);
+    caixa.innerHTML = montarPrevia(tipo);
+  } catch (erro) {
+    PLANILHA[tipo] = null;
+    caixa.innerHTML = `<p class="aviso">Não consegui ler a planilha: ${erro.message}</p>`;
+  }
+}
+const previaClima = document.getElementById('previa-clima');
+const previaIrrigacao = document.getElementById('previa-irrigacao');
+campoArquivo.addEventListener('change', () => aoEscolherPlanilha('clima', campoArquivo, previaClima));
+arquivoIrrigacao.addEventListener('change', () => aoEscolherPlanilha('irrigacao', arquivoIrrigacao, previaIrrigacao));
+
+// Trocas feitas pelo produtor na prévia (coluna, unidade, área) e o botão de baixar
+document.addEventListener('change', evento => {
+  const alvo = evento.target;
+  if (alvo.classList.contains('troca-coluna')) {
+    const tipo = alvo.dataset.tipo;
+    const caixa = tipo === 'clima' ? previaClima : previaIrrigacao;
+    try { trocarColuna(tipo, alvo.dataset.var, alvo.value); caixa.innerHTML = montarPrevia(tipo); }
+    catch (erro) { caixa.insertAdjacentHTML('beforeend', `<p class="aviso">${erro.message}</p>`); }
+  } else if (alvo.id === 'unidade-irrigacao') {
+    PLANILHA.irrigacao.unidadeIrrigacao = alvo.value;
+    document.getElementById('campo-area').hidden = alvo.value !== 'm3';
+  } else if (alvo.id === 'area-irrigada') {
+    PLANILHA.irrigacao.areaHa = Number(alvo.value);
+  }
+});
+document.addEventListener('click', evento => {
+  if (evento.target.id !== 'baixar-convertida') return;
+  evento.preventDefault();
+  try {
+    const seletorAno = document.getElementById('ano-planilha');
+    const ano = seletorAno ? seletorAno.value : anosDaPlanilha()[0];
+    const lat = municipioEscolhido ? municipioEscolhido.m.lat : null;
+    const { dados } = dadosDoAno(PLANILHA.clima.juntado, ano, lat, true);
+    const blob = new Blob(['\uFEFF' + csvConvertido(dados)], { type: 'text/csv;charset=utf-8' });
+    const link = document.createElement('a');
+    link.href = URL.createObjectURL(blob); link.download = `clima_${ano}_formato_site.csv`; link.click();
+  } catch (erro) { previaClima.insertAdjacentHTML('beforeend', `<p class="aviso">${erro.message}</p>`); }
+});
 
 // 3. Lê as escolhas da tela
 function lerOpcoes() {
@@ -149,13 +205,15 @@ async function aoClicarPrever() {
   conteudoResultado.innerHTML = '<p class="detalhe">Calculando…</p>';
   try {
     const opcoes = lerOpcoes();
-    let dados = null, r, problemas = [];
+    let dados = null, r, problemas = [], avisosLeitura = [];
 
     if (opcoes.fonte === 'planilha') {
-      const arquivo = campoArquivo.files[0];
-      if (!arquivo) throw new Error('escolha a planilha do clima.');
-      const lido = lerCSV(await arquivo.text());
-      dados = lido.dados; problemas = lido.problemas;
+      if (!PLANILHA.clima) throw new Error('escolha a planilha do clima e confira a prévia.');
+      const seletorAno = document.getElementById('ano-planilha');
+      const ano = seletorAno ? seletorAno.value : anosDaPlanilha()[0];
+      const lat = opcoes.municipio ? opcoes.municipio.m.lat : null;
+      const lido = dadosDoAno(PLANILHA.clima.juntado, ano, lat, true);
+      dados = lido.dados; avisosLeitura = lido.avisos;
       if (dados.datas.length === 0) throw new Error('nenhuma linha da planilha pôde ser lida.');
       opcoes.origemClima = 'sua planilha';
     } else {
@@ -174,11 +232,9 @@ async function aoClicarPrever() {
     }
 
     if (dados) {
-      if (opcoes.modo === 'irrigado-registro' && arquivoIrrigacao.files[0]) {
-        const irr = lerIrrigacaoCSV(await arquivoIrrigacao.files[0].text());
-        const fora = juntarIrrigacao(dados, irr.mapa);
-        if (fora > 0) problemas.push(`${fora} dia(s) da irrigação fora do ano do clima`);
-        if (irr.problemas.length > 0) problemas.push(`linhas da irrigação ${irr.problemas.slice(0, 5).join(', ')}`);
+      if (opcoes.modo === 'irrigado-registro' && PLANILHA.irrigacao) {
+        const fora = juntarIrrigacao(dados, irrigacaoConvertida());
+        if (fora > 0) avisosLeitura.push(`${fora} dia(s) da irrigação fora do ano do clima`);
       }
       r = calcularPrevisao(dados, opcoes);
     }
@@ -193,6 +249,9 @@ async function aoClicarPrever() {
       const p = { ...PARAMETROS_CONSENSO, cad: opcoes.cad };
       const gd = dados.tmax.map((t, i) => grausDiaOmetto(t, dados.tmin[i], p.tb, p.TB));
       html += montarSimulacao(simularCenarios(dados, p, gd, opcoes.variedade.dias), r.florada);
+    }
+    if (avisosLeitura.length > 0) {
+      html += `<p class="nota"><b>Observações da leitura da planilha:</b> ${avisosLeitura.join('; ')}.</p>`;
     }
     if (problemas.length > 0) {
       html += `<p class="aviso">Atenção: ${problemas.length} problema(s) na leitura: ${problemas.slice(0, 5).join('; ')}.</p>`;
@@ -283,6 +342,18 @@ function calcularPrevisao(dados, opcoes) {
   const r = preverFlorada(dados.datas, excesso, gd, p);
   const ultimoDia = dados.datas[dados.datas.length - 1];
 
+  // Sequeiro: estimativa pelas primeiras chuvas (protocolo R57), usada só quando o inverno é seco
+  let estimativaChuvas = null;
+  if (opcoes.modo === 'sequeiro') {
+    const iChuva = liberacaoPrimeirasChuvas(dados.datas, dados.chuva);
+    if (iChuva !== null) {
+      let soma = 0, iFlor = null;
+      for (let i = iChuva + p.defasagem; i < gd.length; i++) { soma += gd[i]; if (soma >= p.somaGD) { iFlor = i; break; } }
+      const chuva5 = dados.chuva.slice(iChuva - 4, iChuva + 1).reduce((s, v) => s + v, 0);
+      estimativaChuvas = { liberacao: dados.datas[iChuva], florada: iFlor !== null ? somarDias(dados.datas[iFlor], opcoes.variedade.dias) : null, chuva5 };
+    }
+  }
+
   // Água que caiu no dia da liberação (chuva e irrigação)
   let aguaLiberacao = null;
   if (r.liberacao !== null) {
@@ -290,7 +361,7 @@ function calcularPrevisao(dados, opcoes) {
     aguaLiberacao = { chuva: dados.chuva[i], irrigacao: dados.irrigacao[i], teorica: opcoes.modo === 'irrigado-teorico' };
   }
 
-  if (!r.borda) return resultadoPrevisto(r.florada, r.liberacao, aguaLiberacao, opcoes, ano);
+  if (!r.borda) return { ...resultadoPrevisto(r.florada, r.liberacao, aguaLiberacao, opcoes, ano), estimativaChuvas };
   if (ultimoDia >= ano + '-12-31') {
     return { situacao: 'borda', liberacao: r.liberacao, florada: r.florada, aguaLiberacao };
   }
@@ -349,11 +420,7 @@ function montarResultado(r, opcoes) {
   // situacao === 'prevista'
   const seco = sequeiroInvernoSeco(r, opcoes);
   const destaque = seco
-    ? `<p class="rotulo">Florada de sequeiro com inverno seco: limite mais tarde pelo modelo</p>
-       <p class="faixa-grande">até ${formatarData(r.florada)}</p>
-       <p class="aviso"><b>Fora do domínio validado do modelo.</b> Com o inverno seco, o modelo só libera a florada quando a chuva volta a encher o solo,
-       o que aqui aconteceu em ${r.liberacao ? formatarData(r.liberacao) : 'outubro'}. Nos pomares de sequeiro, a planta costuma florir antes,
-       com as primeiras chuvas de agosto e setembro, e o modelo ainda não sabe dizer quando. Por isso a data acima vale como o limite mais tarde, e não como a data da florada.</p>`
+    ? destaqueInvernoSeco(r, opcoes)
     : `<p class="rotulo">Florada prevista (plena florada)</p>
        <p class="data-grande">${formatarData(r.florada)}</p>`;
   let html = `${destaque}
@@ -386,6 +453,28 @@ function sequeiroInvernoSeco(r, opcoes) {
   if (r.liberacao) return diasEntre(r.liberacao.slice(0, 4) + '-06-21', r.liberacao) >= DIAS_INVERNO_SECO;
   const m = opcoes.municipio && opcoes.municipio.m;
   return !!(m && m.i_normal && m.s_normal && m.s_normal - m.i_normal >= DIAS_INVERNO_SECO);
+}
+
+// Sequeiro com inverno seco: estimativa pelas primeiras chuvas (R57) como destaque e a data do consenso como limite mais tarde
+function destaqueInvernoSeco(r, opcoes) {
+  const est = r.estimativaChuvas;
+  const limite = `Com o inverno seco, o modelo de consenso só libera a florada quando a chuva volta a encher o solo, o que aqui aconteceu em
+       ${r.liberacao ? formatarData(r.liberacao) : 'outubro'}; por ele, a florada sairia em <b>${formatarData(r.florada)}</b>, que fica como o limite mais tarde.`;
+  const regra = `Nos pomares de sequeiro, a planta costuma florir antes, com as primeiras chuvas. A estimativa usa a regra publicada para São Paulo
+       (20 mm de chuva em 5 dias; Soares-Colletti et al., 2016) seguida da soma de calor do modelo. Nos testes com floradas observadas de sequeiro, ela errou em média 13 dias;
+       com inverno seco, ainda há poucos casos observados, então trate como estimativa.`;
+  if (est && est.florada && est.florada < r.florada) {
+    return `<p class="rotulo">Florada de sequeiro provável pelas primeiras chuvas (estimativa)</p>
+       <p class="data-grande">${formatarData(est.florada)}</p>
+       <p class="detalhe">Primeiras chuvas: ${Math.round(est.chuva5)} mm em 5 dias até ${formatarData(est.liberacao)}.</p>
+       <p class="aviso"><b>Inverno seco: fora do domínio validado do modelo de consenso.</b> ${limite} ${regra}</p>`;
+  }
+  const m = opcoes.municipio && opcoes.municipio.m;
+  const normal = m && opcoes.municipio && SEQUEIRO_CHUVAS[opcoes.municipio.codigo];
+  return `<p class="rotulo">Florada de sequeiro com inverno seco: limite mais tarde pelo modelo</p>
+       <p class="faixa-grande">até ${formatarData(r.florada)}</p>
+       <p class="aviso"><b>Fora do domínio validado do modelo.</b> ${limite} ${regra}${normal
+         ? ` Num ano normal em ${m.n}, a florada pelas primeiras chuvas fica em <b>${formatarCurto(diaDoAnoParaData(2001, normal[0]))}</b>.` : ''}</p>`;
 }
 
 // Lembra qual previsão vale para a maioria dos pomares da região
