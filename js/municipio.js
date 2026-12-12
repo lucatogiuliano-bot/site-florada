@@ -26,10 +26,6 @@ function irrigacaoDaRegiao(cint) {
 // 45862 → '45,9 mil'
 function milHectares(ha) { return (ha / 1000).toFixed(1).replace('.', ',') + ' mil'; }
 
-// Ano normal do sequeiro pelas primeiras chuvas (protocolo R57), municípios do cinturão: código → [mediana, p10, p90] em dia do ano
-let SEQUEIRO_CHUVAS = {};
-fetch('dados/sequeiro_chuvas.json').then(r => r.ok ? r.json() : null).then(j => { if (j) SEQUEIRO_CHUVAS = j.municipios; }).catch(() => {});
-
 // Regra das primeiras chuvas (Soares-Colletti et al., 2016): primeiro dia, a partir de 21/06, em que a chuva
 // dos últimos 5 dias soma 20 mm ou mais. Devolve o índice do dia ou null.
 function liberacaoPrimeirasChuvas(datas, chuva) {
