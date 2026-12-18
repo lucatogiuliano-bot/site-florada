@@ -156,6 +156,11 @@ const AJUSTE_VARIEDADE = {
   'folha-murcha': { nome: 'Folha Murcha', dias: 0 },
   'lima':         { nome: 'Lima',         dias: 0 },
   'bahia':        { nome: 'Bahia',        dias: 0 },
+  // Sem floradas observadas para conferir: usam a mesma data da Pera, com aviso
+  'hamlin':       { nome: 'Hamlin',       dias: 0, aviso: 'A Hamlin usa a mesma data da Pera: ainda não temos floradas dela para conferir.' },
+  'westin':       { nome: 'Westin',       dias: 0, aviso: 'A Westin usa a mesma data da Pera: ainda não temos floradas dela para conferir.' },
+  'rubi':         { nome: 'Rubi',         dias: 0, aviso: 'A Rubi usa a mesma data da Pera: ainda não temos floradas dela para conferir.' },
+  'valencia-americana': { nome: 'Valência Americana', dias: 0, aviso: 'A Valência Americana usa a mesma data da Pera: ainda não temos floradas dela para conferir.' },
   'ponkan':       { nome: 'Ponkan',       dias: 28 },
   'murcote':      { nome: 'Murcote',      dias: 25, aviso: 'Ajuste da Murcote ainda com poucos dados.' },
   'cravo':        { nome: 'Cravo',        dias: 0 }

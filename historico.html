@@ -13,7 +13,7 @@
       <a class="marca" href="index.html">
         <svg viewBox="0 0 40 40" aria-hidden="true"><circle cx="20" cy="20" r="20" fill="#1E4B32"/><g fill="#fff"><ellipse cx="20" cy="10.5" rx="5" ry="8" transform="rotate(0 20 20)"/><ellipse cx="20" cy="10.5" rx="5" ry="8" transform="rotate(72 20 20)"/><ellipse cx="20" cy="10.5" rx="5" ry="8" transform="rotate(144 20 20)"/><ellipse cx="20" cy="10.5" rx="5" ry="8" transform="rotate(216 20 20)"/><ellipse cx="20" cy="10.5" rx="5" ry="8" transform="rotate(288 20 20)"/></g><circle cx="20" cy="20" r="4.2" fill="#F2B23A"/><circle cx="20" cy="20" r="1.8" fill="#E2770F"/></svg>
         <span><span class="marca-nome">Previsão da florada</span>
-        <span class="marca-sub">Laranja em São Paulo, Minas Gerais e vizinhos</span></span>
+        <span class="marca-sub">Citros em São Paulo, Minas Gerais e vizinhos</span></span>
       </a>
       <nav aria-label="Páginas do site">
         <a href="index.html">Prever</a>
@@ -30,11 +30,20 @@
   <main class="conteudo">
     <section class="cartao largo">
       <h2>Mapa da florada por município</h2>
-      <p>Escolha o ano e o tipo de pomar. Sem ano escolhido, o mapa mostra o ano normal, a data mais comum entre 1996 e 2025.</p>
+      <p>Escolha o ano, o tipo de pomar e a variedade. Sem ano escolhido, o mapa mostra o ano normal, a data mais comum entre 1996 e 2025.</p>
       <div class="controles-mapa">
+        <div class="campo campo-busca">
+          <label for="busca-municipio">Município</label>
+          <input type="text" id="busca-municipio" list="lista-busca-municipio" placeholder="Digite o nome ou clique no mapa" autocomplete="off">
+          <datalist id="lista-busca-municipio"></datalist>
+        </div>
         <div class="campo">
           <label for="ano-mapa">Ano</label>
           <select id="ano-mapa"><option value="normal" selected>Ano normal (1996–2025)</option></select>
+        </div>
+        <div class="campo">
+          <label for="variedade-mapa">Variedade</label>
+          <select id="variedade-mapa"></select>
         </div>
         <fieldset class="campo">
           <legend>Pomar</legend>
@@ -49,8 +58,12 @@
       <p id="aviso-mapa" class="nota">Carregando o mapa...</p>
       <div id="mapa" class="mapa"></div>
       <div id="legenda-mapa" class="legenda-mapa"></div>
-      <div id="detalhe-mapa" class="bloco" hidden></div>
-      <p class="nota">Plena florada da laranja Pera calculada com o clima de Xavier et al. (2022). No irrigado, a florada depende só do calor depois de 21/06. No sequeiro, ela espera a chuva; nos invernos secos, vale a primeira chuva de pelo menos 20 mm em 5 dias depois da seca, como mostraram Soares-Colletti, Alvares e Sentelhas (2016). Passe o mouse (ou toque) num município para ver a data; clique para ver o ano normal.</p>
+      <p class="nota">Plena florada calculada com o clima de Xavier et al. (2022). No irrigado, a florada depende só do calor depois de 21/06. No sequeiro, ela espera a chuva; nos invernos secos, vale a primeira chuva de pelo menos 20 mm em 5 dias depois da seca, como mostraram Soares-Colletti, Alvares e Sentelhas (2016). Passe o mouse (ou toque) num município para ver a data; clique para ver o histórico dele logo abaixo.</p>
+    </section>
+
+    <section class="cartao largo">
+      <h2>Florada ano a ano no município</h2>
+      <div id="painel-municipio"><p class="nota">Digite o nome do município no alto da página ou clique nele no mapa para ver a florada de 1961 a 2025, a tendência e a tabela ano a ano.</p></div>
     </section>
   </main>
 
@@ -58,7 +71,7 @@
     <div class="conteudo">
       <div>
         <h3>Previsão da florada</h3>
-        <p>Estimativa da plena florada da laranja a partir do clima de cada município, para ajudar a planejar o manejo do pomar. São datas calculadas: cada talhão pode florir alguns dias antes ou depois.</p>
+        <p>Estimativa da plena florada dos citros a partir do clima de cada município, para ajudar a planejar o manejo do pomar. São datas calculadas: cada talhão pode florir alguns dias antes ou depois.</p>
       </div>
       <div>
         <h3>De onde vêm os dados</h3>
@@ -84,6 +97,10 @@
 
   <script>window.CONFIG_MAPA = { modo: 'brasil' };</script>
   <script src="js/lib/leaflet/leaflet.js"></script>
+  <script src="js/modelo.js"></script>
+  <script src="js/municipio.js"></script>
+  <script src="js/estatistica.js"></script>
   <script src="js/mapa.js"></script>
+  <script src="js/historico_municipio.js"></script>
 </body>
 </html>
