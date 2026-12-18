@@ -467,8 +467,14 @@ function montarResultado(r, opcoes) {
     html += `<p class="detalhe">No sequeiro, o modelo costuma prever um pouco tarde: a florada tende a vir antes da data prevista.</p>`;
   }
   html += avisoIrrigacaoRegiao(opcoes);
+  html += AVISO_VARIAS_FLORADAS;
   return html + dadosUsados;
 }
+
+// Um pomar tem várias floradas numa safra; o site prevê a principal (o pico)
+const AVISO_VARIAS_FLORADAS = `<div class="aviso-floradas">
+  <p><b>Uma safra, várias floradas.</b> O pomar de citros não floresce uma vez só: ao longo da safra vêm várias floradas, puxadas por chuva, irrigação ou calor. A data acima é a da <b>florada principal</b>, quando o maior número de flores está aberto, mais ou menos no meio de todas as floradas do ano. Floradas menores podem vir antes ou depois dela.</p>
+</div>`;
 
 // Sequeiro em inverno seco (protocolo R45.4): o modelo libera só quando a chuva volta a encher o solo,
 // mas a planta costuma florir antes, com as primeiras chuvas de agosto e setembro. Fora do domínio validado.

@@ -21,6 +21,7 @@
         <a href="historico.html">Histórico</a>
         <a href="semana.html">Tempo da semana</a>
         <a href="cinturao.html">Cinturão citrícola</a>
+        <a href="clima.html">Clima</a>
         <a href="como-funciona.html">Como funciona</a>
         <a href="#">Dados</a>
       </nav>
@@ -157,6 +158,22 @@
       <div id="conteudo-resultado"></div>
     </section>
 
+    <section class="cartao" id="comparar">
+      <h2>3. Compare com as floradas que você anotou</h2>
+      <p>Se você tem a data da florada principal (a maior florada da safra) de vários anos, mande todas de uma vez. O site compara cada uma com a florada calculada para o município naquele ano, usando o município, a irrigação, a CAD e a variedade escolhidos no item 1.</p>
+      <div class="campo">
+        <label for="arquivo-floradas">Planilha com as datas (Excel ou CSV)</label>
+        <input type="file" id="arquivo-floradas" accept=".csv,.txt,.xlsx,.xls,.ods">
+        <p class="nota">Do jeito que estiver: uma coluna de datas basta, com ou sem talhão e ano ao lado. O site pega toda data de junho a dezembro que achar.</p>
+      </div>
+      <div class="campo">
+        <label for="texto-floradas">Ou cole as datas aqui, uma por linha</label>
+        <textarea id="texto-floradas" rows="4" placeholder="02/09/2019&#10;18/08/2020&#10;10/09/2021"></textarea>
+      </div>
+      <button id="botao-comparar" class="botao botao-secundario" type="button">Comparar com o calculado</button>
+      <div id="saida-comparacao" class="saida-comparacao" hidden></div>
+    </section>
+
     <section class="cartao largo cinturao-resumo">
       <h2>O cinturão num ano normal</h2>
       <p>Cada município pintado pela data da plena florada da Pera no ano normal (1996–2025). No irrigado o cinturão inteiro floresce quase junto; no sequeiro, o norte do cinturão espera mais pela chuva e floresce mais tarde.</p>
@@ -197,6 +214,7 @@
           <li><a href="historico.html">Mapa da florada por município</a></li>
           <li><a href="cinturao.html">Cinturão citrícola</a></li>
           <li><a href="semana.html">Tempo da semana</a></li>
+          <li><a href="clima.html">Clima do município</a></li>
           <li><a href="como-funciona.html">Como a florada acontece</a></li>
         </ul>
       </div>
@@ -211,6 +229,7 @@
   <script src="js/explicacao.js"></script>
   <script src="js/conversor.js"></script>
   <script src="js/app.js"></script>
+  <script src="js/comparar_floradas.js"></script>
   <script>
     document.querySelectorAll('.mini-mapa-caixa').forEach(c => fetch(c.dataset.src).then(r => r.text()).then(s => { c.innerHTML = s; }).catch(() => {}));
   </script>

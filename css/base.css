@@ -426,3 +426,47 @@ select:disabled { opacity: .5; }
 }
 @media (max-width: 520px) { .medidor { grid-template-columns: 120px minmax(0, 1fr); } .medidor .pluviometro { width: 120px; } }
 .campo-curto { width: max-content; max-width: 100%; }
+
+/* Tendências e clima */
+.tend-frase { font-size: 1.15rem; max-width: 40em; }
+.paineis-decada { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 22px 28px; margin-top: 10px; }
+.painel-decada { margin: 0; border-top: 2px solid var(--folha); padding-top: 8px; }
+.painel-decada figcaption b { display: block; font-family: var(--titulo); color: var(--folha); }
+.painel-decada figcaption span { font-size: 13px; color: var(--texto-2); }
+.mini-decadas { width: 100%; height: auto; display: block; margin-top: 4px; }
+.mini-decadas text, .dispersao text { font-family: var(--corpo); }
+.painel-decada p { font-size: 15px; margin: 4px 0 0; }
+.painel-decada p.firme { font-weight: 600; }
+.clima-florada { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 28px; margin-top: 8px; }
+.clima-florada figure { margin: 0; border-top: 2px solid var(--folha); padding-top: 8px; }
+.clima-florada figcaption b { display: block; font-family: var(--titulo); color: var(--folha); }
+.clima-florada figcaption span { font-size: 13px; color: var(--texto-2); }
+.dispersao { width: 100%; height: auto; display: block; }
+#tend-municipio h2 { margin-top: 0; }
+#mapa-tend { height: 620px; }
+@media (max-width: 900px) { .paineis-decada { grid-template-columns: repeat(2, minmax(0, 1fr)); } .clima-florada { grid-template-columns: 1fr; } }
+@media (max-width: 520px) { .paineis-decada { grid-template-columns: 1fr; } #mapa-tend { height: 460px; } }
+
+/* Comparar floradas anotadas */
+textarea { font: inherit; width: 100%; max-width: 520px; padding: 10px 12px; border: 1px solid var(--linha); border-radius: 4px; background: #fff; color: var(--terra); }
+textarea:focus-visible { outline: 3px solid var(--laranja); outline-offset: 1px; }
+.botao-secundario { background: #fff; color: var(--folha); border: 2px solid var(--folha); }
+.botao-secundario:hover { background: var(--ramo-claro); }
+.saida-comparacao { margin-top: 22px; border-top: 1px solid var(--linha); padding-top: 14px; }
+.grafico-comparacao { width: 100%; min-width: 480px; max-width: 700px; height: auto; display: block; }
+.grafico-comparacao text { font-family: var(--corpo); }
+.erro { color: #A3341C; font-weight: 600; }
+.climograma { width: 100%; min-width: 480px; max-width: 760px; height: auto; display: block; }
+.climograma text { font-family: var(--corpo); }
+.ano-tipico { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 28px; align-items: start; }
+.pontos-clima { margin: 0; border-top: 2px solid var(--folha); }
+.pontos-clima dt { font-size: 14px; color: var(--texto-2); margin-top: 10px; }
+.pontos-clima dd { margin: 0; font-family: var(--titulo); font-weight: 700; color: var(--folha); font-size: 1.08rem; }
+.frio-geada { display: grid; grid-template-columns: minmax(0, 420px) minmax(0, 1fr); gap: 24px; align-items: center; }
+.frio-geada .climograma { min-width: 0; }
+#tend-municipio h3 { margin-top: 30px; padding-top: 14px; border-top: 1px solid var(--linha); }
+@media (max-width: 900px) { .ano-tipico, .frio-geada { grid-template-columns: 1fr; } }
+.aviso-floradas { background: var(--ramo-claro); border-left: 4px solid var(--folha); padding: 10px 16px; margin: 16px 0; }
+.aviso-floradas p { margin: 0; }
+.destaque-floradas { background: var(--ramo-claro); border-left: 4px solid var(--folha); padding: 18px 22px; }
+#legenda-tend { max-width: 720px; }
