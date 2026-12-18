@@ -1,0 +1,32 @@
+name: Malha municipal do IBGE
+
+# Roda só quando você aperta "Run workflow" (uma vez basta).
+on:
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: dados-do-site
+  cancel-in-progress: false
+
+jobs:
+  malha:
+    runs-on: ubuntu-latest
+    timeout-minutes: 30
+    steps:
+      - uses: actions/checkout@v4
+      - uses: actions/setup-python@v5
+        with:
+          python-version: "3.12"
+      - name: Baixar e simplificar a malha municipal
+        run: python scripts/malha_ibge.py
+      - name: Salvar no repositório
+        run: |
+          git config user.name "github-actions[bot]"
+          git config user.email "github-actions[bot]@users.noreply.github.com"
+          git add dados/mapas
+          git diff --cached --quiet && echo "nada novo" && exit 0
+          git commit -m "Malha municipal do IBGE para os mapas"
+          for i in 1 2 3; do git pull --rebase && git push && break; sleep 20; done
