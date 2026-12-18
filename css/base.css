@@ -327,3 +327,64 @@ select:disabled { opacity: .5; }
 .calendario-municipio svg { width: 100%; min-width: 560px; height: auto; display: block; }
 .fotos-estadio img { height: auto; }
 .foto-abertura img { max-height: 440px; }
+
+/* Tempo da semana */
+.abertura-semana .conteudo { grid-template-columns: minmax(0, 7fr) minmax(0, 5fr); align-items: end; }
+.abertura-semana #semana-abertura { font-size: 1.15rem; }
+.semana-topo { display: grid; grid-template-columns: minmax(0, 1fr) 190px; gap: 28px; align-items: start; }
+.semana-topo h3 { font-size: 1.6rem; margin: 0 0 6px; }
+.semana-frase { font-size: 1.12rem; max-width: 36em; }
+.pluviometro { width: 190px; height: auto; display: block; }
+.pluviometro text { font-family: var(--corpo); }
+.dias { list-style: none; padding: 0; margin: 18px 0 6px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr));
+        border-top: 2px solid var(--folha); border-bottom: 1px solid var(--linha); }
+.dia { display: flex; flex-direction: column; align-items: center; text-align: center; padding: 18px 4px 10px; gap: 2px; }
+.dia + .dia { border-left: 1px solid var(--linha); }
+.dia.hoje { background: var(--laranja-claro); }
+.dia-nome { font-family: var(--titulo); font-weight: 750; font-size: 1.05rem; color: var(--folha); text-transform: capitalize; }
+.dia-data { font-size: 13px; color: var(--texto-2); }
+.icone-dia { width: 46px; height: 52px; margin: 4px 0; }
+.dia-chuva { font-weight: 600; color: #2F6F98; font-size: 15px; }
+.dia-temp b { font-size: 1.1rem; }
+.dia-temp span { color: var(--texto-2); }
+.dia-desvio { font-size: 12px; min-height: 2.4em; line-height: 1.2; }
+.dia-desvio.quente { color: var(--laranja-texto); }
+.dia-desvio.frio { color: #2F6F98; }
+.significado { margin-top: 18px; }
+.significado h3 { margin-bottom: 4px; }
+.significado dl { margin: 0; display: grid; grid-template-columns: 190px minmax(0, 1fr); gap: 10px 20px; }
+.significado dt { font-family: var(--titulo); font-weight: 700; color: var(--folha); }
+.significado dd { margin: 0; max-width: 40em; }
+.cinturao-semana { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; }
+.mapa-semana { height: 520px; }
+.legenda-terco { display: flex; flex-wrap: wrap; gap: 6px 18px; font-size: 14px; margin-top: 8px; }
+.legenda-terco .quadrado, .quadrado { display: inline-block; width: 12px; height: 12px; border-radius: 2px; vertical-align: -1px; margin-right: 4px; }
+.regioes-semana { list-style: none; padding: 0; margin: 8px 0; }
+.regioes-semana li { display: grid; grid-template-columns: 9.5em minmax(0, 1fr) 7.2em; gap: 10px; align-items: center; padding: 6px 0; border-bottom: 1px solid var(--nevoa); font-size: 15px; }
+.reg-barra { position: relative; height: 14px; background: var(--nevoa); border-radius: 2px; }
+.reg-prev { position: absolute; left: 0; top: 0; bottom: 0; background: #3D7EA6; border-radius: 2px; }
+.reg-normal { position: absolute; top: -4px; bottom: -4px; width: 2px; background: var(--terra); }
+.reg-valor { text-align: right; font-weight: 600; }
+.reg-valor span { display: block; font-weight: 400; font-size: 13px; color: var(--texto-2); }
+.traco-normal { display: inline-block; width: 2px; height: 12px; background: var(--terra); vertical-align: -1px; margin-right: 4px; }
+.placar { display: grid; grid-template-columns: repeat(auto-fit, minmax(170px, 1fr)); border-top: 2px solid var(--folha); border-bottom: 1px solid var(--linha); margin: 6px 0 12px; }
+.placar > div { padding: 10px 14px 12px 0; }
+.resumo-valor.agua { color: #2F6F98; }
+.barras-passada { width: 100%; min-width: 520px; max-width: 760px; height: auto; display: block; }
+.barras-passada text { font-family: var(--corpo); }
+#passada-municipio h3 { margin-top: 22px; }
+@media (max-width: 900px) {
+  .abertura-semana .conteudo, .cinturao-semana { grid-template-columns: 1fr; }
+  .mapa-semana { height: 420px; }
+}
+@media (max-width: 700px) {
+  .semana-topo { grid-template-columns: 1fr; }
+  .pluviometro { margin: 0 auto; }
+  .dias { grid-template-columns: repeat(7, minmax(64px, 1fr)); overflow-x: auto; }
+  .significado dl { grid-template-columns: 1fr; gap: 2px; }
+  .significado dd { margin-bottom: 10px; }
+}
+.dia { position: relative; }
+.dia.passou { opacity: .5; }
+.selo-hoje { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--laranja); color: #fff; font-size: 11px; font-weight: 700; padding: 0 8px; border-radius: 0 0 3px 3px; }
+.dia.hoje { padding-top: 18px; }

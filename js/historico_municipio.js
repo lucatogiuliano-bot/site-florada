@@ -18,7 +18,7 @@ let contadorGrafico = 0;
 // Gráfico da florada ano a ano. series: [{nome, cor, pontos:[{ano, dia, borda, porChuvas}], tendencia, discreta}]
 function graficoFlorada(series, opcoes = {}) {
   const id = 'graf' + (++contadorGrafico);
-  const L = 960, A = 420, e = { esq: 64, dir: 20, cima: 22, baixo: 40 };
+  const L = 960, A = 400, e = { esq: 64, dir: 20, cima: 22, baixo: 40 };
   const anos = [PRIMEIRO_ANO, ULTIMO_ANO];
   const dias = series.flatMap(s => s.pontos.filter(p => p.dia != null).map(p => p.dia));
   if (!dias.length) return '<p class="nota">Sem dados para o gráfico.</p>';
@@ -35,13 +35,12 @@ function graficoFlorada(series, opcoes = {}) {
   for (let k = 0; k < 12; k++) {
     const a = Math.max(inicioMes[k], dMin), b = Math.min(inicioMes[k + 1], dMax);
     if (b <= a) continue;
-    if (k % 2 === 0) svg += `<rect x="${e.esq}" y="${y(a)}" width="${L - e.esq - e.dir}" height="${y(b) - y(a)}" fill="#F5F7F4"/>`;
     if (y(b) - y(a) > 26) svg += `<text x="${e.esq - 10}" y="${(y(a) + y(b)) / 2 + 5}" font-size="14" text-anchor="end" fill="#5A6257">${nomeMes[k].slice(0, 3)}</text>`;
-    if (inicioMes[k] > dMin) svg += `<line x1="${e.esq}" x2="${L - e.dir}" y1="${y(inicioMes[k])}" y2="${y(inicioMes[k])}" stroke="#D3D9D2"/>`;
+    if (inicioMes[k] > dMin) svg += `<line x1="${e.esq}" x2="${L - e.dir}" y1="${y(inicioMes[k])}" y2="${y(inicioMes[k])}" stroke="#E6EAE5"/>`;
   }
-  for (let a = 1965; a <= 2025; a += 5)
-    svg += `<line x1="${x(a)}" x2="${x(a)}" y1="${e.cima}" y2="${A - e.baixo}" stroke="${a % 10 ? '#F0F2EF' : '#E3E7E2'}"/>`
-         + (a % 10 ? '' : `<text x="${x(a)}" y="${A - 14}" font-size="14" text-anchor="middle" fill="#5A6257">${a}</text>`);
+  for (let a = 1970; a <= 2020; a += 10)
+    svg += `<text x="${x(a)}" y="${A - 14}" font-size="14" text-anchor="middle" fill="#5A6257">${a}</text>`;
+  svg += `<line x1="${e.esq}" x2="${L - e.dir}" y1="${A - e.baixo}" y2="${A - e.baixo}" stroke="#C9D0C8"/>`;
   if (temBorda)
     svg += `<rect x="${e.esq}" y="${y(dMax + 2)}" width="${L - e.esq - e.dir}" height="${y(topoBorda) - y(dMax + 2)}" fill="#F1F1EE"/>`
          + `<text x="${e.esq - 10}" y="${y(topoBorda - 4) + 4}" font-size="12" text-anchor="end" fill="#5A6257">sem florada</text>`;
@@ -50,28 +49,24 @@ function graficoFlorada(series, opcoes = {}) {
   series.forEach((s, n) => {
     const validos = s.pontos.filter(p => p.dia != null);
     svg += `<g class="serie" data-serie="${n}">`;
-    svg += `<polyline fill="none" stroke="${s.cor}" stroke-width="1" stroke-opacity=".45" points="${validos.map(p => `${x(p.ano).toFixed(1)},${y(p.dia).toFixed(1)}`).join(' ')}"/>`;
-    if (!s.discreta) {
-      const mm = mediaMovel(s.pontos).filter(p => p.dia != null);
-      svg += `<polyline fill="none" stroke="${s.cor}" stroke-width="3.5" stroke-linejoin="round" stroke-linecap="round" points="${mm.map(p => `${x(p.ano).toFixed(1)},${y(p.dia).toFixed(1)}`).join(' ')}"/>`;
-    }
-    if (s.tendencia) {
-      const f = a => s.tendencia.sen.intercepto + s.tendencia.sen.inclinacao * a;
-      svg += `<line x1="${x(anos[0])}" y1="${y(f(anos[0]))}" x2="${x(anos[1])}" y2="${y(f(anos[1]))}" stroke="${s.cor}" stroke-width="1.8" stroke-dasharray="7 5"/>`;
-    }
     s.pontos.forEach(p => {
       const cx = x(p.ano);
       if (p.borda) {
         const cy = y(topoBorda - 4);
-        svg += `<path d="M${cx - 4} ${cy - 4}L${cx + 4} ${cy + 4}M${cx + 4} ${cy - 4}L${cx - 4} ${cy + 4}" stroke="${s.cor}" stroke-width="2"/>`;
-      } else if (p.dia == null) {
+        svg += `<path d="M${cx - 4} ${cy - 4}L${cx + 4} ${cy + 4}M${cx + 4} ${cy - 4}L${cx - 4} ${cy + 4}" stroke="${s.cor}" stroke-width="1.6" stroke-opacity=".6"/>`;
+      } else if (p.dia == null || s.discreta) {
       } else if (p.porChuvas) {
         const cy = y(p.dia);
-        svg += `<path d="M${cx} ${cy - 6}L${cx + 5.5} ${cy + 4}L${cx - 5.5} ${cy + 4}Z" fill="#fff" stroke="${s.cor}" stroke-width="2"/>`;
+        svg += `<path d="M${cx} ${cy - 4.5}L${cx + 4} ${cy + 3}L${cx - 4} ${cy + 3}Z" fill="#fff" stroke="${s.cor}" stroke-width="1.5" stroke-opacity=".75"/>`;
       } else {
-        svg += `<circle cx="${cx}" cy="${y(p.dia)}" r="${s.discreta ? 3 : 3.8}" fill="${s.cor}"/>`;
+        svg += `<circle cx="${cx}" cy="${y(p.dia)}" r="2.8" fill="${s.cor}" fill-opacity=".45"/>`;
       }
     });
+    {
+      const mm = mediaMovel(s.pontos).filter(p => p.dia != null);
+      svg += `<polyline fill="none" stroke="#fff" stroke-width="7" stroke-linejoin="round" stroke-linecap="round" points="${mm.map(p => `${x(p.ano).toFixed(1)},${y(p.dia).toFixed(1)}`).join(' ')}"/>`;
+      svg += `<polyline fill="none" stroke="${s.cor}" stroke-width="${s.discreta ? 2.4 : 3.5}"${s.discreta ? ' stroke-dasharray="2 5"' : ''} stroke-linejoin="round" stroke-linecap="round" points="${mm.map(p => `${x(p.ano).toFixed(1)},${y(p.dia).toFixed(1)}`).join(' ')}"/>`;
+    }
     svg += '</g>';
   });
   svg += `<line class="mira" x1="0" x2="0" y1="${e.cima}" y2="${A - e.baixo}" stroke="#262A24" stroke-width="1" visibility="hidden"/>`;
@@ -82,8 +77,7 @@ function graficoFlorada(series, opcoes = {}) {
   const temChuvas = series.some(s => s.pontos.some(p => p.porChuvas));
   const legenda = series.map((s, n) => `<button type="button" class="chave" data-serie="${n}" aria-pressed="true"><span class="cor" style="background:${s.cor}"></span>${s.nome}</button>`).join('')
     + (temChuvas ? `<span><svg width="14" height="12" aria-hidden="true"><path d="M7 1L13 11L1 11Z" fill="#fff" stroke="${COR_SEQUEIRO}" stroke-width="2"/></svg> inverno seco: florada pelas primeiras chuvas</span>` : '')
-    + `<span><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5A6257" stroke-width="3.5" stroke-linecap="round"/></svg> média de 10 anos</span>`
-    + `<span><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5A6257" stroke-width="1.8" stroke-dasharray="6 4"/></svg> tendência de 1961 a 2025</span>`;
+    + `<span><svg width="26" height="10" aria-hidden="true"><line x1="0" y1="5" x2="26" y2="5" stroke="#5A6257" stroke-width="3.5" stroke-linecap="round"/></svg> linha: média de 10 anos; pontos: cada ano</span>`;
   return `<div class="grafico-caixa" data-grafico="${id}"><div class="grafico-rolagem">${svg}<div class="dica-grafico" hidden></div></div>
     <div class="legenda-grafico">${legenda}</div>
     <p class="nota dica-uso">Passe o mouse (ou toque) no gráfico para ver as datas de cada ano. Clique nos nomes acima para esconder ou mostrar uma linha.</p></div>`;

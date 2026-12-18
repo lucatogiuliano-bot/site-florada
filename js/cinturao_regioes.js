@@ -90,7 +90,7 @@ function desenharGraficoRegiao() {
     ${graficoFlorada([
       { nome: `Irrigado, ${nome}`, cor: COR_IRRIGADO, pontos: irrReg, tendencia: resumoTendencia(irrReg) },
       { nome: `Sequeiro, ${nome}`, cor: COR_SEQUEIRO, pontos: seqReg, tendencia: resumoTendencia(seqReg) },
-      { nome: 'Sequeiro, cinturão inteiro', cor: '#8A938A', pontos: seqTodos.map(p => ({ ...p, porChuvas: false })), discreta: true },
+      { nome: 'Sequeiro, média do cinturão', cor: '#9AA39A', pontos: seqTodos.map(p => ({ ...p, porChuvas: false })), discreta: true },
     ], { descricao: `Florada ano a ano na região de ${nome}, 1961 a 2025` })}
     ${fraseTendencia('Sequeiro na região', resumoTendencia(seqReg))}
     <p class="nota">Cada ponto é a mediana dos ${daRegiao.length} municípios da região naquele ano. O triângulo marca os anos em que a maioria dos pomares de sequeiro da região floresceu pelas primeiras chuvas.</p>`;

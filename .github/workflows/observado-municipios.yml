@@ -37,13 +37,8 @@ jobs:
       - run: pip install requests
       - name: Clima medido por município
         run: python scripts/observado_municipios.py ${{ github.event.inputs.inicio }} ${{ github.event.inputs.fim }}
-      - name: Como foi a semana passada (segunda-feira ou à mão)
-        run: |
-          if [ "$(TZ=America/Sao_Paulo date +%u)" = "1" ] || [ "${{ github.event_name }}" = "workflow_dispatch" ]; then
-            python scripts/semana_passada.py || echo "Ainda não há semana completa para comparar."
-          else
-            echo "Hoje não é segunda-feira: comparação da semana fica para segunda."
-          fi
+      - name: Como foi a semana passada (todo dia; usa a última semana guardada que já está completa)
+        run: python scripts/semana_passada.py || echo "Ainda não há semana completa para comparar."
       - name: Salvar no repositório
         run: |
           git config user.name "github-actions[bot]"
