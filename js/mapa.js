@@ -63,10 +63,9 @@ function diaParaTexto(dia, ano) {
 }
 
 // Data da florada de um município no ano, tipo e variedade escolhidos: {dia} | {borda:true} | null
-function floradaDe(codigo) {
+function floradaDe(codigo, tipo = estadoMapa.tipo) {
   const m = estadoMapa.municipios[codigo];
   if (!m) return null;
-  const tipo = estadoMapa.tipo;
   if (estadoMapa.ano === 'normal') {
     const v = m[`${tipo}_normal`];
     return v == null ? null : { dia: v + diasVariedade() };

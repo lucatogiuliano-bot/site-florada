@@ -249,3 +249,81 @@ select:disabled { opacity: .5; }
 .provavel { background: var(--laranja-claro); border-left: 4px solid var(--laranja); padding: 12px 16px; margin: 4px 0 16px; }
 .provavel-data { display: block; font-family: var(--titulo); font-stretch: 80%; font-weight: 800; font-size: 2.4rem; line-height: 1.1; color: var(--laranja-texto); }
 .provavel p { margin: 6px 0 0; font-size: 15px; }
+.provavel .comparar { color: var(--texto-2); }
+.selo { display: inline-block; font-size: 14px; font-weight: 600; padding: 1px 8px; border-radius: 3px; }
+.selo-irr { background: var(--ramo-claro); color: var(--folha); }
+.selo-seq { background: var(--laranja-claro); color: var(--laranja-texto); }
+.grafico-rolagem { position: relative; }
+.grafico-florada .captura { cursor: crosshair; }
+.dica-grafico { position: absolute; top: 18px; background: #fff; border: 1px solid var(--linha); box-shadow: 0 2px 6px rgba(20,53,34,.12);
+                padding: 8px 12px; font-size: 14px; line-height: 1.45; pointer-events: none; white-space: nowrap; }
+.dica-ano { font-family: var(--titulo); font-weight: 750; font-size: 1.1rem; color: var(--folha); }
+.dica-grafico .cor, .chave .cor { display: inline-block; width: 10px; height: 10px; border-radius: 50%; margin-right: 6px; }
+.dica-obs { color: var(--texto-2); }
+.chave { font: inherit; font-size: 15px; background: none; border: 1px solid var(--linha); border-radius: 3px; padding: 3px 10px; cursor: pointer; color: var(--terra); }
+.chave[aria-pressed="false"] { opacity: .45; text-decoration: line-through; }
+.chave:focus-visible { outline: 2px solid var(--laranja); outline-offset: 2px; }
+.dica-uso { margin-top: 4px; }
+.grafico-florada { min-width: 680px; }
+
+/* Abertura com foto */
+.abertura-foto .conteudo { grid-template-columns: minmax(0, 7fr) minmax(0, 4fr); align-items: stretch; }
+.foto-abertura { margin: 0; position: relative; }
+.foto-abertura img { display: block; width: 100%; height: 100%; max-height: 520px; object-fit: cover; border-radius: 4px;
+                     box-shadow: 0 1px 0 var(--linha); }
+.foto-abertura figcaption { font-size: 14px; color: var(--texto-2); margin-top: 6px; }
+.abertura-foto .calendario-rolagem { margin-top: 26px; }
+@media (max-width: 900px) {
+  .abertura-foto .conteudo { grid-template-columns: 1fr; }
+  .foto-abertura img { max-height: 300px; }
+}
+
+/* Fundo de papel e ramos desenhados */
+.abertura { background-color: var(--nevoa);
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='160' height='160'%3E%3Cfilter id='g'%3E%3CfeTurbulence type='fractalNoise' baseFrequency='.9' numOctaves='2' stitchTiles='stitch'/%3E%3CfeColorMatrix values='0 0 0 0 .12 0 0 0 0 .29 0 0 0 0 .2 0 0 0 .05 0'/%3E%3C/filter%3E%3Crect width='160' height='160' filter='url(%23g)'/%3E%3C/svg%3E"); }
+.rodape { position: relative; overflow: hidden; }
+.rodape::after { content: ""; position: absolute; right: -20px; bottom: -14px; width: 220px; height: 160px; opacity: .14; pointer-events: none;
+  background: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 220 160'%3E%3Cg fill='none' stroke='%23fff' stroke-width='2' stroke-linecap='round'%3E%3Cpath d='M10 150 C70 120 120 90 210 20'/%3E%3Cpath d='M60 124 C50 96 64 70 92 60 C96 88 84 112 60 124Z'/%3E%3Cpath d='M100 98 C120 74 150 70 170 80 C150 100 126 106 100 98Z'/%3E%3Cpath d='M140 66 C136 40 152 20 176 14 C178 38 164 58 140 66Z'/%3E%3Ccircle cx='190' cy='40' r='9'/%3E%3C/g%3E%3C/svg%3E") no-repeat center / contain; }
+.cartao > h2 { position: relative; }
+
+/* Mapinhas do cinturão */
+.mini-mapas { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; margin: 8px 0 12px; }
+.mini-mapas figure { margin: 0; }
+.mini-mapas figcaption { font-family: var(--titulo); font-weight: 700; color: var(--folha); margin-top: 4px; }
+.mini-mapa { width: 100%; height: auto; display: block; }
+.mini-mapa path:hover { stroke: var(--terra); stroke-width: 1.2; }
+.link-seta { font-weight: 600; color: var(--folha); }
+@media (max-width: 600px) { .mini-mapas { grid-template-columns: 1fr; } }
+
+/* Como funciona */
+.linha-do-ano { list-style: none; padding: 0; margin: 0; counter-reset: passo; }
+.linha-do-ano li { position: relative; padding: 0 0 26px 58px; counter-increment: passo; }
+.linha-do-ano li::before { content: counter(passo); position: absolute; left: 0; top: 0; width: 38px; height: 38px; border-radius: 50%;
+  background: var(--folha); color: #fff; font-family: var(--titulo); font-weight: 750; font-size: 1.15rem; display: grid; place-items: center; }
+.linha-do-ano li::after { content: ""; position: absolute; left: 18px; top: 42px; bottom: 4px; width: 2px; background: var(--ramo-claro); }
+.linha-do-ano li:last-child::after { display: none; }
+.linha-do-ano h3 { margin: 2px 0 6px; font-size: 1.3rem; }
+.quando { display: block; font-size: 14px; color: var(--laranja-texto); font-weight: 600; }
+.estadios { list-style: none; padding: 0; margin: 16px 0 8px; display: grid; grid-template-columns: repeat(7, minmax(0, 1fr)); gap: 10px; }
+.estadio { border-top: 2px solid var(--linha); padding-top: 6px; }
+.estadio-alvo { border-top-color: var(--laranja); background: var(--laranja-claro); }
+.estadio-desenho { width: 100%; max-width: 120px; height: auto; display: block; margin: 0 auto; }
+.estadio-codigo { font-family: var(--titulo); font-weight: 800; font-size: 1.4rem; color: var(--folha); display: block; padding: 0 6px; }
+.estadio-alvo .estadio-codigo { color: var(--laranja-texto); }
+.estadio h3 { font-size: 1rem; margin: 0 6px 4px; }
+.estadio p { font-size: 14px; margin: 0 6px 8px; color: var(--texto-2); }
+@media (max-width: 900px) { .estadios { grid-template-columns: repeat(4, minmax(0, 1fr)); } }
+@media (max-width: 520px) { .estadios { grid-template-columns: repeat(2, minmax(0, 1fr)); } }
+.fotos-estadio { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 16px; margin-top: 18px; }
+.fotos-estadio figure { margin: 0; }
+.fotos-estadio img { width: 100%; aspect-ratio: 3 / 4; object-fit: cover; border-radius: 4px; display: block; }
+.fotos-estadio figcaption { font-size: 14px; color: var(--texto-2); margin-top: 6px; }
+@media (max-width: 700px) { .fotos-estadio { grid-template-columns: 1fr 1fr; } }
+.termos dt { font-family: var(--titulo); font-weight: 700; color: var(--folha); margin-top: 12px; }
+.termos dd { margin: 2px 0 0; }
+
+/* Calendário do município */
+.calendario-municipio { margin: 4px 0 18px; max-width: 760px; }
+.calendario-municipio svg { width: 100%; min-width: 560px; height: auto; display: block; }
+.fotos-estadio img { height: auto; }
+.foto-abertura img { max-height: 440px; }

@@ -38,10 +38,7 @@ function dadosDasRegioes() {
       secos: seq.reduce((a, p) => a + p.fracChuvas, 0) / seq.length,
       tendencia: resumoTendencia(seq),
     };
-  }).map(r => {
-    r.provavel = (r.irrigadoPct == null || r.normalI == null || r.normalS == null) ? null
-      : Math.round((r.irrigadoPct * r.normalI + (100 - r.irrigadoPct) * r.normalS) / 100);
-    return r;
+
   });
 }
 
@@ -60,19 +57,19 @@ function desenharQuadroRegioes() {
   caixa.innerHTML = `
     <div class="tabela"><table class="tabela-regioes">
       <thead><tr><th>Região</th><th class="n">Municípios</th><th class="n">Área irrigada</th>
-        <th class="n">Ano normal, irrigado</th><th class="n">Ano normal, sequeiro</th><th class="n">Data mais provável da região</th>
+        <th class="n">Ano normal, irrigado</th><th class="n">Ano normal, sequeiro</th><th>Pomar que predomina</th>
         <th class="n">Invernos secos</th><th class="n">Tendência do sequeiro (dias por década)</th></tr></thead>
       <tbody>${regs.map(r => `
         <tr data-regiao="${r.cod}" tabindex="0" class="${r.cod === regiaoEscolhida ? 'escolhida' : ''}">
           <td>${r.nome}</td><td class="n">${r.codigos.length}</td>
           <td class="n">${r.irrigadoPct == null ? '–' : r.irrigadoPct + ' %'}</td>
-          <td class="n">${r.normalI == null ? '–' : diaParaTexto(r.normalI, 'normal')}</td>
-          <td class="n">${r.normalS == null ? '–' : diaParaTexto(r.normalS, 'normal')}</td>
-          <td class="n"><b>${r.provavel == null ? '–' : diaParaTexto(r.provavel, 'normal')}</b></td>
+          <td class="n">${r.normalI == null ? '–' : (r.irrigadoPct >= 50 ? '<b>' : '') + diaParaTexto(r.normalI, 'normal') + (r.irrigadoPct >= 50 ? '</b>' : '')}</td>
+          <td class="n">${r.normalS == null ? '–' : (r.irrigadoPct < 50 ? '<b>' : '') + diaParaTexto(r.normalS, 'normal') + (r.irrigadoPct < 50 ? '</b>' : '')}</td>
+          <td>${r.irrigadoPct == null ? '–' : r.irrigadoPct >= 50 ? '<span class="selo selo-irr">Irrigado</span>' : '<span class="selo selo-seq">Sequeiro</span>'}</td>
           <td class="n">${Math.round(100 * r.secos)} %</td>
           <td class="n">${textoTendencia(r.tendencia)}</td></tr>`).join('')}
       </tbody></table></div>
-    <p class="nota">Sequeiro com ${tipoSeq}. Datas: mediana dos municípios da região, 1996–2025. Invernos secos: parte dos anos de 1961 a 2025 em que o sequeiro floresceu pelas primeiras chuvas. Tendência de 1961 a 2025 na mediana da região; * pode ser acaso. Data mais provável: a data do irrigado e a do sequeiro pesadas pela área irrigada da região, para mostrar quando floresce a maior parte dos pomares. Área irrigada: Fundecitrus, inventário de 2026. Clique numa região para ver o gráfico.</p>`;
+    <p class="nota">Sequeiro com ${tipoSeq}. Datas: mediana dos municípios da região, 1996–2025. Invernos secos: parte dos anos de 1961 a 2025 em que o sequeiro floresceu pelas primeiras chuvas. Tendência de 1961 a 2025 na mediana da região; * pode ser acaso. Em negrito, a data do pomar que é maioria na região: irrigado quando mais da metade da área é irrigada. Área irrigada: Fundecitrus, inventário de 2026. Clique numa região para ver o gráfico.</p>`;
   caixa.querySelectorAll('tr[data-regiao]').forEach(tr => {
     const abrir = () => { regiaoEscolhida = tr.dataset.regiao; desenharQuadroRegioes(); desenharGraficoRegiao(); };
     tr.addEventListener('click', abrir);
@@ -93,7 +90,7 @@ function desenharGraficoRegiao() {
     ${graficoFlorada([
       { nome: `Irrigado, ${nome}`, cor: COR_IRRIGADO, pontos: irrReg, tendencia: resumoTendencia(irrReg) },
       { nome: `Sequeiro, ${nome}`, cor: COR_SEQUEIRO, pontos: seqReg, tendencia: resumoTendencia(seqReg) },
-      { nome: 'Sequeiro, cinturão inteiro', cor: '#8A938A', pontos: seqTodos.map(p => ({ ...p, porChuvas: false })) },
+      { nome: 'Sequeiro, cinturão inteiro', cor: '#8A938A', pontos: seqTodos.map(p => ({ ...p, porChuvas: false })), discreta: true },
     ], { descricao: `Florada ano a ano na região de ${nome}, 1961 a 2025` })}
     ${fraseTendencia('Sequeiro na região', resumoTendencia(seqReg))}
     <p class="nota">Cada ponto é a mediana dos ${daRegiao.length} municípios da região naquele ano. O triângulo marca os anos em que a maioria dos pomares de sequeiro da região floresceu pelas primeiras chuvas.</p>`;

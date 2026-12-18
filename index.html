@@ -19,23 +19,21 @@
         <a href="index.html" class="ativo" aria-current="page">Prever</a>
         <a href="#">Safra 2027</a>
         <a href="historico.html">Histórico</a>
-        <a href="#">Florada ano a ano</a>
+        <a href="historico.html#florada-ano-a-ano">Florada ano a ano</a>
         <a href="cinturao.html">Cinturão citrícola</a>
-        <a href="#">Como funciona</a>
+        <a href="como-funciona.html">Como funciona</a>
         <a href="#">Dados</a>
       </nav>
     </div>
   </header>
 
-  <section class="abertura">
+  <section class="abertura abertura-foto">
     <div class="conteudo">
       <div>
-        <h1>Quando a laranjeira vai florir?</h1>
+        <h1>Quando o pomar vai florir?</h1>
         <p>O site calcula a data da plena florada dos citros em cada município a partir do frio e da seca do outono, da volta da chuva e do calor do inverno. Use o clima do município ou os dados da estação da sua fazenda.</p>
-      </div>
-      <div>
         <div class="calendario-rolagem"><svg class="calendario" viewBox="0 0 640 204" role="img" aria-labelledby="cal-titulo">
-          <title id="cal-titulo">Calendário típico da laranjeira no cinturão citrícola: indução de 23 de março a 21 de junho; florada do irrigado entre 28 de julho e 6 de agosto; florada do sequeiro entre 12 de agosto e 7 de novembro.</title>
+          <title id="cal-titulo">Calendário típico do pomar no cinturão citrícola: indução de 23 de março a 21 de junho; florada do irrigado entre 28 de julho e 6 de agosto; florada do sequeiro entre 12 de agosto e 7 de novembro.</title>
           <line x1="20.0" y1="14" x2="20.0" y2="176" stroke="#D3D9D2"/><line x1="71.0" y1="14" x2="71.0" y2="176" stroke="#D3D9D2"/><line x1="117.0" y1="14" x2="117.0" y2="176" stroke="#D3D9D2"/><line x1="167.9" y1="14" x2="167.9" y2="176" stroke="#D3D9D2"/><line x1="217.3" y1="14" x2="217.3" y2="176" stroke="#D3D9D2"/><line x1="268.2" y1="14" x2="268.2" y2="176" stroke="#D3D9D2"/><line x1="317.5" y1="14" x2="317.5" y2="176" stroke="#D3D9D2"/><line x1="368.5" y1="14" x2="368.5" y2="176" stroke="#D3D9D2"/><line x1="419.5" y1="14" x2="419.5" y2="176" stroke="#D3D9D2"/><line x1="468.8" y1="14" x2="468.8" y2="176" stroke="#D3D9D2"/><line x1="519.7" y1="14" x2="519.7" y2="176" stroke="#D3D9D2"/><line x1="569.0" y1="14" x2="569.0" y2="176" stroke="#D3D9D2"/><line x1="620.0" y1="14" x2="620.0" y2="176" stroke="#D3D9D2"/>
           <text x="153" y="36" font-size="15" font-weight="600" fill="#262A24">Indução pelo frio e pela seca</text><rect x="153.2" y="44" width="147.9" height="16" rx="2" fill="#4F7A5A"/>
           <text x="362" y="92" font-size="15" font-weight="600" fill="#262A24">Florada no pomar irrigado</text><rect x="361.9" y="100" width="14.8" height="16" rx="2" fill="#E2770F"/><rect x="368.6" y="96" width="3" height="24" fill="#1E4B32"/>
@@ -44,6 +42,10 @@
         </svg></div>
         <p class="calendario-nota">Datas típicas no cinturão citrícola, 1996–2025. As barras mostram onde a florada cai em 8 de cada 10 anos; o traço escuro é o ano normal.</p>
       </div>
+      <figure class="foto-abertura">
+        <img src="img/flor_aberta.jpg" alt="Cacho de flores de laranjeira abertas entre folhas verdes" width="813" height="1080">
+        <figcaption>Laranjeira em plena florada.</figcaption>
+      </figure>
     </div>
   </section>
 
@@ -154,6 +156,21 @@
       <h2>2. Resultado</h2>
       <div id="conteudo-resultado"></div>
     </section>
+
+    <section class="cartao largo cinturao-resumo">
+      <h2>O cinturão num ano normal</h2>
+      <p>Cada município pintado pela data da plena florada da Pera no ano normal (1996–2025). No irrigado o cinturão inteiro floresce quase junto; no sequeiro, o norte do cinturão espera mais pela chuva e floresce mais tarde.</p>
+      <div class="mini-mapas">
+        <figure><div class="mini-mapa-caixa" data-src="img/cinturao_irrigado.svg"></div><figcaption>Pomar irrigado</figcaption></figure>
+        <figure><div class="mini-mapa-caixa" data-src="img/cinturao_sequeiro.svg"></div><figcaption>Pomar de sequeiro</figcaption></figure>
+      </div>
+      <div class="legenda-mapa">
+        <div class="legenda-titulo">Data da plena florada</div>
+        <div class="legenda-barra" style="background:linear-gradient(90deg,#FFFFCC,#D9F0A3,#ADDD8E,#78C679,#41AB5D,#238443,#1D6F84,#253494,#081D58)"></div>
+        <div class="legenda-marcas"><span style="left:0.0%">15/07</span><span style="left:22.5%">15/08</span><span style="left:44.9%">15/09</span><span style="left:66.7%">15/10</span><span style="left:89.1%">15/11</span><span style="left:100.0%">30/11</span></div>
+      </div>
+      <p><a class="link-seta" href="cinturao.html">Ver o mapa completo do cinturão, ano a ano</a></p>
+    </section>
   </main>
 
   <footer class="rodape">
@@ -170,6 +187,7 @@
           <li>Área irrigada por região: Fundecitrus</li>
           <li>Contornos dos municípios: IBGE</li>
           <li>Mapa de fundo: OpenStreetMap</li>
+          <li>Estádios da flor: Agustí et al. (1995)</li>
         </ul>
       </div>
       <div>
@@ -178,6 +196,7 @@
           <li><a href="index.html">Prever a florada</a></li>
           <li><a href="historico.html">Mapa da florada por município</a></li>
           <li><a href="cinturao.html">Cinturão citrícola</a></li>
+          <li><a href="como-funciona.html">Como a florada acontece</a></li>
         </ul>
       </div>
       <p class="versao">Modelo versão 1, atualizado em dezembro de 2026.</p>
@@ -191,5 +210,8 @@
   <script src="js/explicacao.js"></script>
   <script src="js/conversor.js"></script>
   <script src="js/app.js"></script>
+  <script>
+    document.querySelectorAll('.mini-mapa-caixa').forEach(c => fetch(c.dataset.src).then(r => r.text()).then(s => { c.innerHTML = s; }).catch(() => {}));
+  </script>
 </body>
 </html>
