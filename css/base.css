@@ -470,3 +470,33 @@ textarea:focus-visible { outline: 3px solid var(--laranja); outline-offset: 1px;
 .aviso-floradas p { margin: 0; }
 .destaque-floradas { background: var(--ramo-claro); border-left: 4px solid var(--folha); padding: 18px 22px; }
 #legenda-tend { max-width: 720px; }
+.modelos-semana { margin-top: 20px; }
+.barras-semana.modelos li { grid-template-columns: 10em minmax(0, 1fr) 4.5em 4.6em; }
+.barras-semana.modelos small { color: var(--texto-2); display: block; font-size: 12px; }
+.barras-semana .reg-normal { top: -3px; bottom: -3px; }
+.bs-valor.prev-media { background: #2F6F98; }
+.media-mod { border-top: 1px solid var(--linha); }
+.mod-temp { text-align: right; }
+.placar-modelos tr.melhor td { font-weight: 700; color: var(--folha); }
+.mes-semanas { list-style: none; padding: 0; margin: 14px 0 8px; display: grid; grid-template-columns: repeat(5, minmax(0, 1fr)); border-top: 2px solid var(--folha); border-bottom: 1px solid var(--linha); }
+.cartao-mes { display: flex; flex-direction: column; gap: 3px; padding: 12px 14px 14px; }
+.cartao-mes + .cartao-mes { border-left: 1px solid var(--linha); }
+.cartao-mes:last-child { background: var(--nevoa); }
+.mes-semana { font-family: var(--titulo); font-weight: 750; color: var(--folha); font-size: 1.05rem; }
+.mes-datas { font-size: 13px; color: var(--texto-2); margin-bottom: 6px; }
+.mes-rotulo { font-size: 13px; color: var(--texto-2); margin-top: 6px; }
+.mes-veredito { font-family: var(--titulo); font-stretch: 85%; font-weight: 800; font-size: 1.2rem; line-height: 1.15; }
+.mes-veredito.acima, .mes-veredito.t-frio { color: #2F6F98; }
+.mes-veredito.abaixo, .mes-veredito.t-quente { color: #B4581A; }
+.mes-num { font-size: 14px; }
+.mes-num small { color: var(--texto-2); }
+td.agua { color: #2F6F98; font-weight: 600; }
+@media (max-width: 900px) { .mes-semanas { grid-template-columns: repeat(2, minmax(0, 1fr)); } .cartao-mes + .cartao-mes { border-left: 0; } .cartao-mes { border-bottom: 1px solid var(--linha); } }
+.abas-clima { display: inline-flex; border: 1px solid var(--linha); border-radius: 4px; overflow: hidden; margin-bottom: 14px; background: #fff; }
+.aba-clima { font: inherit; font-weight: 600; padding: 8px 16px; border: 0; background: #fff; color: var(--folha); cursor: pointer; }
+.aba-clima + .aba-clima { border-left: 1px solid var(--linha); }
+.aba-clima[aria-selected="true"] { background: var(--folha); color: #fff; }
+.aba-clima:focus-visible, .botao-regiao:focus-visible { outline: 3px solid var(--laranja); outline-offset: 1px; }
+.lista-regioes-clima { display: flex; flex-wrap: wrap; gap: 6px; }
+.botao-regiao { font: inherit; font-size: 14px; padding: 5px 10px; border: 1px solid var(--linha); border-radius: 3px; background: #fff; color: var(--terra); cursor: pointer; }
+.botao-regiao[aria-pressed="true"] { background: var(--folha); border-color: var(--folha); color: #fff; }

@@ -56,6 +56,7 @@ def main():
     print(f"Comparando a previsão de {prev['inicio']} a {prev['fim']}")
 
     mun, acerto, n_terco, erros_chuva, erros_tx, erros_tn = {}, 0, 0, [], [], []
+    placar = {}   # por modelo (e "media"): acertos do terço da chuva e erro da chuva da semana
     regioes = {}
     for c, p in prev["municipios"].items():
         med = {v: [o["municipios"].get(c, {}).get(v, [None] * 4) for o in obs] for v in ("chuva", "tmax", "tmin")}
@@ -78,6 +79,23 @@ def main():
                              "erro_medio_tmax": media(ex), "erro_medio_tmin": media(en)}}
         if tp and to:
             n_terco += 1; acerto += tp == to
+        # cada modelo, quando a previsão guardada tem os três
+        candidatos = {"media": {"chuva": sem_p, "tmax": p["semana"]["tmax"], "tmin": p["semana"]["tmin"]}}
+        candidatos.update({k: m for k, m in p.get("modelos", {}).items()})
+        mun[c]["modelos"] = {}
+        for k, m in candidatos.items():
+            tk = terco(m["chuva"], p["semana"]["chuva_tercos"])
+            pl = placar.setdefault(k, {"certo": 0, "n": 0, "erro_chuva": [], "erro_tmed": []})
+            if tk and to:
+                pl["n"] += 1; pl["certo"] += tk == to
+            if None not in (m["chuva"], sem_o):
+                pl["erro_chuva"].append(abs(m["chuva"] - sem_o))
+            tmed_p = (m["tmax"] + m["tmin"]) / 2 if None not in (m["tmax"], m["tmin"]) else None
+            tmed_o = (media(val["tmax"]) + media(val["tmin"])) / 2 if None not in (media(val["tmax"]), media(val["tmin"])) else None
+            if None not in (tmed_p, tmed_o):
+                pl["erro_tmed"].append(abs(tmed_p - tmed_o))
+            if k != "media":
+                mun[c]["modelos"][k] = {"chuva": m["chuva"], "terco": tk, "tmax": m["tmax"], "tmin": m["tmin"]}
         if None not in (sem_p, sem_o):
             erros_chuva.append(abs(sem_p - sem_o))
         erros_tx += [abs(e) for e in ex if e is not None]; erros_tn += [abs(e) for e in en if e is not None]
@@ -89,6 +107,10 @@ def main():
            "resumo": {"municipios": len(mun), "terco_da_chuva_certo": f"{acerto} de {n_terco}",
                       "erro_medio_chuva_semana_mm": media(erros_chuva),
                       "erro_medio_tmax_c": media(erros_tx), "erro_medio_tmin_c": media(erros_tn)},
+           "placar_modelos": {k: {"terco_certo": v["certo"], "municipios": v["n"],
+                                  "erro_medio_chuva_semana_mm": media(v["erro_chuva"]), "erro_medio_tmed_c": media(v["erro_tmed"])}
+                              for k, v in placar.items()},
+           "modelos": prev.get("modelos"),
            "regioes": {k: {"chuva_prev": media(v["prev"]), "chuva_medida": media(v["med"]), "chuva_normal": media(v["norm"])}
                        for k, v in regioes.items()},
            "municipios": mun}

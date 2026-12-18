@@ -3,8 +3,10 @@
 Roda toda segunda-feira pelo GitHub Actions (.github/workflows/previsao-semana.yml).
 
 1. Lê os municípios do cinturão em dados/municipios.json (os que têm "cint").
-2. Baixa a previsão diária do ECMWF (modelo IFS, dados abertos, CC BY 4.0)
-   pelo Open-Meteo, de segunda a domingo.
+2. Baixa a previsão diária de três modelos pelo Open-Meteo, de segunda a domingo:
+   ECMWF IFS (Europa, dados abertos, CC BY 4.0), GFS (NOAA, EUA) e ICON (DWD, Alemanha).
+   A previsão principal é a média dos três; cada modelo também fica guardado,
+   para a revisão contar quem acerta mais.
 3. Calcula o normal de cada dia com o clima Xavier 1996-2025 de dados/clima/<código>.json.
 4. Grava dados/tempo/semana.json (lido pela tela "Previsão da semana")
    e uma cópia em dados/tempo/arquivo/semana_<AAAA-MM-DD>.json, que é a
@@ -27,7 +29,8 @@ SAIDA = os.path.join(DADOS, "tempo")
 ARQUIVO = os.path.join(SAIDA, "arquivo")
 
 URL_OPEN_METEO = "https://api.open-meteo.com/v1/forecast"
-MODELO = "ecmwf_ifs025"
+MODELOS = {"ecmwf": "ecmwf_ifs025", "gfs": "gfs_seamless", "icon": "icon_seamless"}
+NOME_MODELO = {"ecmwf": "ECMWF IFS (Europa)", "gfs": "GFS (NOAA, EUA)", "icon": "ICON (DWD, Alemanha)"}
 VARIAVEIS = {
     "chuva": "precipitation_sum",
     "tmax": "temperature_2m_max",
@@ -118,7 +121,8 @@ def quantil(valores, q):
 
 
 def baixar_previsao(municipios, inicio, fim):
-    """Previsão diária do ECMWF para todos os municípios, em lotes."""
+    """Previsão diária dos três modelos para todos os municípios, em lotes.
+    Volta {cod: {"datas": [...], "modelos": {modelo: {var: [7 valores]}}}}."""
     codigos = list(municipios)
     prev = {}
     for k in range(0, len(codigos), LOTE):
@@ -127,13 +131,13 @@ def baixar_previsao(municipios, inicio, fim):
             "latitude": ",".join(str(municipios[c]["lat"]) for c in lote),
             "longitude": ",".join(str(municipios[c]["lon"]) for c in lote),
             "daily": ",".join(VARIAVEIS.values()),
-            "models": MODELO,
+            "models": ",".join(MODELOS.values()),
             "timezone": "America/Sao_Paulo",
             "start_date": inicio.isoformat(),
             "end_date": fim.isoformat(),
         }
         for tentativa in range(4):
-            r = requests.get(URL_OPEN_METEO, params=params, timeout=60)
+            r = requests.get(URL_OPEN_METEO, params=params, timeout=90)
             if r.status_code == 200:
                 break
             print(f"  Open-Meteo respondeu {r.status_code}; nova tentativa em {10 * (tentativa + 1)} s")
@@ -144,11 +148,29 @@ def baixar_previsao(municipios, inicio, fim):
             resp = [resp]
         for cod, item in zip(lote, resp):
             d = item["daily"]
-            prev[cod] = {v: d[nome] for v, nome in VARIAVEIS.items()}
-            prev[cod]["datas"] = d["time"]
+            mods = {}
+            for chave, nome_api in MODELOS.items():
+                # com vários modelos, cada variável vem com o nome do modelo no fim
+                serie = {v: d.get(f"{nome}_{nome_api}") for v, nome in VARIAVEIS.items()}
+                if all(x is None for x in serie.values()) and len(MODELOS) == 1:
+                    serie = {v: d.get(nome) for v, nome in VARIAVEIS.items()}
+                if serie["chuva"] is not None and any(x is not None for x in serie["chuva"]):
+                    mods[chave] = serie
+            prev[cod] = {"datas": d["time"], "modelos": mods}
+        if k == 0:
+            print("  modelos recebidos no primeiro lote:", sorted(prev[lote[0]]["modelos"]))
         print(f"  {min(k + LOTE, len(codigos))} de {len(codigos)} municípios")
         time.sleep(1)
     return prev
+
+
+def media_dos_modelos(mods, var, n=7):
+    """Média, dia a dia, dos modelos que têm o valor."""
+    out = []
+    for i in range(n):
+        v = [m[var][i] for m in mods.values() if m.get(var) and i < len(m[var]) and m[var][i] is not None]
+        out.append(sum(v) / len(v) if v else None)
+    return out
 
 
 def soma(lista):
@@ -169,7 +191,9 @@ def montar_semana(municipios, prev, inicio):
     for cod, m in municipios.items():
         serie = ler_clima(cod)
         normais = [normal_do_dia(serie, d) for d in datas]
-        p = prev[cod]
+        mods = prev[cod]["modelos"]
+        p = {v: media_dos_modelos(mods, v) for v in VARIAVEIS}
+        p["datas"] = prev[cod]["datas"]
         totais = semana_nos_anos(serie, datas)
         sem = {
             "chuva": arred(soma(p["chuva"])),
@@ -189,6 +213,9 @@ def montar_semana(municipios, prev, inicio):
             "prev": {v: [arred(x) for x in p[v]] for v in VARIAVEIS},
             "normal": {v: [n[v] for n in normais] for v in list(VARIAVEIS) + ["p_chuva"]},
             "semana": sem,
+            "modelos": {k: {"chuva": arred(soma(m["chuva"])), "tmax": arred(media(m["tmax"])), "tmin": arred(media(m["tmin"])),
+                            "prev": {v: [arred(x) for x in m[v]] for v in ("chuva", "tmax", "tmin")}}
+                        for k, m in mods.items()},
         }
         if aviso_frio:
             for d, t in zip(p["datas"], p["tmin"]):
@@ -246,7 +273,8 @@ def main():
         "gerado_em": datetime.now(timezone.utc).isoformat(timespec="minutes"),
         "inicio": inicio.isoformat(),
         "fim": fim.isoformat(),
-        "fonte_previsao": "ECMWF IFS (dados abertos, CC BY 4.0) via Open-Meteo, modelo " + MODELO,
+        "fonte_previsao": "Média de ECMWF IFS 0,25° (CC BY 4.0), GFS (NOAA) e ICON (DWD) via Open-Meteo",
+        "modelos": NOME_MODELO,
         "fonte_normal": "Clima diário Xavier et al. (2022), 1996-2025, média de 7 dias centrada em cada data",
         "aviso_geada_ativo": aviso_frio,
         "limiar_geada_c": LIMIAR_GEADA,

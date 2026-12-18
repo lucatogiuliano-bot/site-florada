@@ -3,7 +3,7 @@
 <head>
   <meta charset="utf-8">
   <meta name="viewport" content="width=device-width, initial-scale=1">
-  <title>Tempo da semana · Previsão da florada</title>
+  <title>Semana e mês · Previsão da florada</title>
   <link rel="stylesheet" href="js/lib/leaflet/leaflet.css">
   <link rel="stylesheet" href="css/base.css">
 </head>
@@ -19,7 +19,7 @@
         <a href="index.html">Prever</a>
         <a href="#">Safra 2027</a>
         <a href="historico.html">Histórico</a>
-        <a href="semana.html" class="ativo" aria-current="page">Tempo da semana</a>
+        <a href="semana.html" class="ativo" aria-current="page">Semana e mês</a>
         <a href="cinturao.html">Cinturão citrícola</a>
         <a href="clima.html">Clima</a>
         <a href="como-funciona.html">Como funciona</a>
@@ -31,7 +31,7 @@
   <section class="abertura abertura-semana">
     <div class="conteudo">
       <div>
-        <h1>A semana no pomar</h1>
+        <h1>A semana e o mês no pomar</h1>
         <p id="semana-abertura">Carregando a previsão...</p>
         <p class="nota" id="semana-atualizado"></p>
       </div>
@@ -46,6 +46,11 @@
 
   <main class="conteudo">
     <section class="cartao largo" id="semana-municipio" aria-live="polite"></section>
+
+    <section class="cartao largo" id="proximas-semanas">
+      <h2>As próximas 4 semanas</h2>
+      <div id="mes-municipio"></div>
+    </section>
 
     <section class="cartao largo">
       <h2>O cinturão na semana</h2>
@@ -78,7 +83,7 @@
 
     <section class="cartao">
       <h2>De onde vem a previsão</h2>
-      <p>A previsão é do modelo europeu (ECMWF), em dados abertos, lida pelo Open-Meteo para o centro de cada município toda segunda-feira. O site mostra o total da semana, e não dia a dia, porque o que a previsão acerta melhor é se a semana vai ser mais chuvosa ou mais seca, mais quente ou mais fria que o normal. O normal de cada dia é a média de 1996 a 2025 do clima de Xavier et al. (2022). A chuva e a temperatura medidas vêm das estações do CIIAGRO, do Instituto Agronômico, usando a estação mais próxima; onde não há estação perto, o site usa a estimativa da NASA POWER e avisa.</p>
+      <p>A previsão é a média de três modelos: o europeu (ECMWF), o americano (GFS, da NOAA) e o alemão (ICON, do serviço de meteorologia da Alemanha), lidos pelo Open-Meteo para o centro de cada município toda segunda-feira. As próximas 4 semanas vêm do ECMWF EC46, a previsão do centro europeu para até 46 dias, também aberta. O site mostra o total de cada semana, e não dia a dia, porque o que a previsão acerta melhor é se a semana vai ser mais chuvosa ou mais seca, mais quente ou mais fria que o normal. O normal de cada dia é a média de 1996 a 2025 do clima de Xavier et al. (2022). A chuva e a temperatura medidas vêm das estações do CIIAGRO, do Instituto Agronômico, usando a estação mais próxima; onde não há estação perto, o site usa a estimativa da NASA POWER e avisa.</p>
       <p class="nota">Previsão para o município não é previsão para o talhão: chuva de verão cai em pancadas, e a fazenda ao lado pode ter outro número no pluviômetro.</p>
     </section>
   </main>
@@ -96,7 +101,7 @@
           <li>Solo e água disponível: IBGE (BDiA) e Araújo Filho et al. (2022)</li>
           <li>Área irrigada por região: Fundecitrus</li>
           <li>Contornos dos municípios: IBGE</li>
-          <li>Previsão do tempo: ECMWF (Open-Meteo)</li>
+          <li>Previsão do tempo: ECMWF, GFS e ICON (Open-Meteo)</li>
           <li>Chuva medida: CIIAGRO/IAC e NASA POWER</li>
           <li>Mapa de fundo: OpenStreetMap</li>
           <li>Estádios da flor: Agustí et al. (1995)</li>
@@ -108,7 +113,7 @@
           <li><a href="index.html">Prever a florada</a></li>
           <li><a href="historico.html">Mapa da florada por município</a></li>
           <li><a href="cinturao.html">Cinturão citrícola</a></li>
-          <li><a href="semana.html">Tempo da semana</a></li>
+          <li><a href="semana.html">Semana e mês</a></li>
           <li><a href="clima.html">Clima do município</a></li>
           <li><a href="como-funciona.html">Como a florada acontece</a></li>
         </ul>

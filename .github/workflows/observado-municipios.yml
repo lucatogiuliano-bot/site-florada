@@ -39,6 +39,9 @@ jobs:
         run: python scripts/observado_municipios.py ${{ github.event.inputs.inicio }} ${{ github.event.inputs.fim }}
       - name: Como foi a semana passada (todo dia; usa a última semana guardada que já está completa)
         run: python scripts/semana_passada.py || echo "Ainda não há semana completa para comparar."
+            
+      - name: Como foram as 4 semanas passadas
+        run: python scripts/mes_passado.py || echo "Ainda não há mês completo para comparar."
       - name: Salvar no repositório
         run: |
           git config user.name "github-actions[bot]"

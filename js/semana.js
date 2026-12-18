@@ -13,7 +13,7 @@ const ORDEM_REG = ['TMG', 'VOT', 'SJO', 'BEB', 'ALT', 'MAT', 'DUA', 'BRO', 'PFE'
 const MESES = ['janeiro', 'fevereiro', 'março', 'abril', 'maio', 'junho', 'julho', 'agosto', 'setembro', 'outubro', 'novembro', 'dezembro'];
 const COR_AGUA = '#3D7EA6', COR_AGUA_CLARA = '#DCEAF2';
 
-const sem = { prev: null, passada: null, codigo: null, mapa: null, camadaMapa: null, variavel: 'chuva' };
+const sem = { mes: null, mesPassado: null, prev: null, passada: null, codigo: null, mapa: null, camadaMapa: null, variavel: 'chuva' };
 
 const num = (v, casas = 0) => v == null ? '–' : Number(v).toFixed(casas).replace('.', ',');
 const dataDe = iso => { const [a, m, d] = iso.split('-').map(Number); return new Date(Date.UTC(a, m - 1, d)); };
@@ -102,6 +102,43 @@ function corTemp(an) {
 
 function corTexto(an) { return an == null ? '#5A6257' : an > 1 ? '#B4581A' : an < -1 ? '#2F6F98' : '#262A24'; }
 
+
+// ---------- os três modelos ----------
+
+const NOMES_MOD = { ecmwf: 'ECMWF', gfs: 'GFS', icon: 'ICON' };
+const ORIGEM_MOD = { ecmwf: 'Europa', gfs: 'Estados Unidos', icon: 'Alemanha' };
+
+function blocoModelos(m) {
+  const mods = m.modelos || {};
+  const ks = Object.keys(mods);
+  if (ks.length < 2) return '';
+  const s = m.semana;
+  const nt = tmedia(s.tmax_normal, s.tmin_normal);
+  const linhas = ks.map(k => {
+    const x = mods[k], t = terco(x.chuva, s.chuva_tercos), an = tmedia(x.tmax, x.tmin) == null || nt == null ? null : tmedia(x.tmax, x.tmin) - nt;
+    return { k, chuva: x.chuva, t, an, ct: classeTemp(an) };
+  });
+  const topo = Math.max(...linhas.map(l => l.chuva || 0), s.chuva || 0, s.chuva_normal || 0) * 1.08 || 1;
+  const tercos = linhas.map(l => l.t).filter(Boolean), temps = linhas.map(l => l.ct).filter(Boolean);
+  const iguais = v => v.length === ks.length && v.every(x => x === v[0]);
+  const fraseChuva = iguais(tercos) ? `Os ${ks.length} modelos concordam: chuva ${TEXTO_TERCO[tercos[0]]}.`
+    : `Os modelos não concordam na chuva (${linhas.map(l => `${NOMES_MOD[l.k]}: ${l.t ? TEXTO_TERCO[l.t] : '–'}`).join('; ')}), então a previsão é mais incerta.`;
+  const fraseTemp = iguais(temps) ? `Na temperatura, todos indicam semana ${TEXTO_TEMP[temps[0]]}.`
+    : 'Na temperatura, eles divergem.';
+  return `<div class="modelos-semana">
+      <h3>O que dizem os três modelos</h3>
+      <ul class="barras-semana modelos">${linhas.map(l => `<li><span><b>${NOMES_MOD[l.k]}</b> <small>${ORIGEM_MOD[l.k]}</small></span>
+        <span class="bs-barra"><span class="bs-valor med" style="width:${(100 * (l.chuva || 0) / topo).toFixed(1)}%"></span><span class="reg-normal" style="left:${(100 * (s.chuva_normal || 0) / topo).toFixed(1)}%"></span></span>
+        <b>${num(l.chuva)} mm</b><b class="mod-temp" style="color:${corTexto(l.an)}">${l.an == null ? '–' : (l.an >= 0 ? '+' : '−') + num(Math.abs(l.an), 1) + ' °C'}</b></li>`).join('')}
+        <li class="media-mod"><span><b>Média</b> <small>a previsão do site</small></span>
+        <span class="bs-barra"><span class="bs-valor prev-media" style="width:${(100 * (s.chuva || 0) / topo).toFixed(1)}%"></span><span class="reg-normal" style="left:${(100 * (s.chuva_normal || 0) / topo).toFixed(1)}%"></span></span>
+        <b>${num(s.chuva)} mm</b><b class="mod-temp" style="color:${corTexto(anomaliaTemp(s))}">${anomaliaTemp(s) == null ? '–' : (anomaliaTemp(s) >= 0 ? '+' : '−') + num(Math.abs(anomaliaTemp(s)), 1) + ' °C'}</b></li>
+      </ul>
+      <p>${fraseChuva} ${fraseTemp}</p>
+      <p class="nota">Barra: chuva da semana; traço: o normal (${num(s.chuva_normal)} mm). À direita, a temperatura média em relação ao normal. A média dos modelos costuma errar menos que cada um sozinho; a revisão das semanas mostra qual acerta mais no cinturão.</p>
+    </div>`;
+}
+
 // ---------- o que significa para o pomar ----------
 
 function significado(m) {
@@ -168,12 +205,66 @@ function mostrarMunicipio(codigo) {
         </div>
       </div>
     </div>
+    ${blocoModelos(m)}
     <div class="significado">
       <h3>O que isso quer dizer para o pomar</h3>
       <dl>${significado(m).map(([a, b]) => `<dt>${a}</dt><dd>${b}</dd>`).join('')}</dl>
     </div>`;
   mostrarPassadaMunicipio(codigo);
+  mostrarMes(codigo);
   realcarNoMapa();
+}
+
+
+// ---------- as próximas 4 semanas (ECMWF EC46) ----------
+
+function cartaoSemanaMes(s, k, ini, fim) {
+  const tc = terco(s.chuva, s.chuva_tercos), an = anomaliaTemp(s), ct = classeTemp(an);
+  const topo = Math.max(s.chuva || 0, s.chuva_normal || 0, (s.chuva_tercos || [0, 0])[1] || 0) * 1.1 || 1;
+  return `<li class="cartao-mes">
+      <span class="mes-semana">${k === 4 ? 'As 4 semanas' : `${k + 1}ª semana`}</span>
+      <span class="mes-datas">${ddmm(ini)} a ${ddmm(fim)}</span>
+      <span class="mes-rotulo">Chuva</span>
+      <span class="mes-veredito ${tc || ''}">${tc ? TEXTO_TERCO[tc] : 'sem dado'}</span>
+      <span class="bs-barra"><span class="bs-valor med" style="width:${(100 * (s.chuva || 0) / topo).toFixed(1)}%"></span><span class="reg-normal" style="left:${(100 * (s.chuva_normal || 0) / topo).toFixed(1)}%"></span></span>
+      <span class="mes-num">${num(s.chuva)} mm <small>normal ${num(s.chuva_normal)}</small></span>
+      <span class="mes-rotulo">Temperatura</span>
+      <span class="mes-veredito t-${ct || ''}">${ct ? (an >= 0 ? '+' : '−') + num(Math.abs(an), 1) + ' °C' : '–'}</span>
+      <span class="mes-num"><small>${ct ? TEXTO_TEMP[ct] : ''}</small></span>
+    </li>`;
+}
+
+function mostrarMes(codigo) {
+  const caixa = document.getElementById('mes-municipio');
+  if (!caixa) return;
+  if (!sem.mes || !sem.mes.municipios[codigo]) {
+    caixa.innerHTML = '<p>A previsão das próximas 4 semanas sai na segunda-feira, junto com a da semana.</p>';
+    return;
+  }
+  const m = sem.mes.municipios[codigo], S = sem.mes.semanas;
+  const tot = m.total, tc = terco(tot.chuva, tot.chuva_tercos), an = anomaliaTemp(tot);
+  caixa.innerHTML = `
+    <p class="semana-frase">${m.n}, de ${periodo(sem.mes.inicio, sem.mes.fim)}: ${tc ? `chuva <b>${TEXTO_TERCO[tc]}</b> nas 4 semanas` : 'chuva sem previsão'} (${num(tot.chuva)} mm, normal ${num(tot.chuva_normal)} mm) e temperatura ${an == null ? '–' : `<b>${TEXTO_TEMP[classeTemp(an)]}</b> (${an >= 0 ? '+' : '−'}${num(Math.abs(an), 1)} °C)`}.</p>
+    <ol class="mes-semanas">${m.semanas.map((s, k) => cartaoSemanaMes(s, k, S[k][0], S[k][1])).join('')}${cartaoSemanaMes(tot, 4, sem.mes.inicio, sem.mes.fim)}</ol>
+    <p class="nota">Quanto mais longe a semana, menos a previsão acerta: a 1ª semana é bem mais confiável que a 4ª. Use as semanas 3 e 4 como tendência, não como data marcada.</p>
+    ${passadoMes(codigo)}`;
+}
+
+function passadoMes(codigo) {
+  const P = sem.mesPassado;
+  if (!P || !P.municipios[codigo]) return '';
+  const p = P.municipios[codigo], pl = P.placar;
+  const linha = (x, rot) => {
+    const ok = x.terco_prev && x.terco_medido ? x.terco_prev === x.terco_medido : null;
+    return `<tr><td>${rot}</td><td class="n">${num(x.chuva_prev)}</td><td class="n agua">${num(x.chuva_medida)}</td><td class="n">${num(x.chuva_normal)}</td>
+      <td>${ok == null ? '–' : ok ? '<span class="certo">acertou</span>' : `<span class="errado">errou</span> (veio ${TEXTO_TERCO[x.terco_medido]})`}</td></tr>`;
+  };
+  return `<h3>Como foram as 4 semanas de ${periodo(P.inicio, P.fim)}</h3>
+    <div class="tabela"><table>
+      <thead><tr><th>Semana</th><th class="n">Prevista (mm)</th><th class="n">Medida (mm)</th><th class="n">Normal (mm)</th><th>Tipo de semana</th></tr></thead>
+      <tbody>${p.semanas.map((x, k) => linha(x, `${k + 1}ª semana`)).join('')}${linha(p.total, 'As 4 juntas')}</tbody>
+    </table></div>
+    <p class="nota">No cinturão, a previsão acertou o tipo de semana na chuva em ${pl.semanas.map((x, k) => `${x.chuva_certo} de ${x.chuva_n} municípios na ${k + 1}ª semana`).join(', ')}. Por acaso, daria 1 em 3.</p>`;
 }
 
 // ---------- cinturão ----------
@@ -302,6 +393,21 @@ function mostrarPassadaMunicipio(codigo) {
     <p class="nota">Medido: ${fonte}.</p>`;
 }
 
+function placarModelos(P) {
+  const pm = P.placar_modelos || {};
+  const ks = ['media', 'ecmwf', 'gfs', 'icon'].filter(k => pm[k]);
+  if (ks.length < 2) return '';
+  const melhor = ks.reduce((a, b) => (pm[b].terco_certo / pm[b].municipios > pm[a].terco_certo / pm[a].municipios ? b : a));
+  const nome = k => k === 'media' ? 'Média dos modelos' : `${NOMES_MOD[k]} (${ORIGEM_MOD[k]})`;
+  return `<h3>Quem acertou mais nesta semana</h3>
+    <div class="tabela"><table class="placar-modelos">
+      <thead><tr><th>Previsão</th><th class="n">Acertou o tipo de semana (chuva)</th><th class="n">Erro médio da chuva</th><th class="n">Erro médio da temperatura</th></tr></thead>
+      <tbody>${ks.map(k => `<tr class="${k === melhor ? 'melhor' : ''}"><td>${nome(k)}</td>
+        <td class="n">${pm[k].terco_certo} de ${pm[k].municipios}</td><td class="n">${num(pm[k].erro_medio_chuva_semana_mm)} mm</td><td class="n">${num(pm[k].erro_medio_tmed_c, 1)} °C</td></tr>`).join('')}</tbody>
+    </table></div>
+    <p class="nota">Uma semana só não diz qual modelo é melhor: o placar vale com muitas semanas somadas.</p>`;
+}
+
 function mostrarPassadaCinturao() {
   const caixa = document.getElementById('passada-cinturao');
   const P = sem.passada;
@@ -326,6 +432,7 @@ function mostrarPassadaCinturao() {
       <div><span class="resumo-rotulo">Acertou se a semana seria seca, normal ou chuvosa</span><span class="resumo-valor">${certo} de ${total} municípios</span></div>
       <div><span class="resumo-rotulo">Acertou se seria quente, normal ou fria</span><span class="resumo-valor">${tCerto} de ${tTotal} municípios</span></div>
     </div>
+    ${placarModelos(P)}
     <p class="nota">Por acaso, cada um desses acertos aconteceria em mais ou menos 1 de cada 3 municípios. Chuva de verão cai em pancadas, e a previsão acerta melhor a região do que o sítio.</p>
     <h3>Chuva da semana por região (mm)</h3>
     <ul class="regioes-passada">${reg}</ul>`;
@@ -348,11 +455,13 @@ async function iniciarSemana() {
     return;
   }
   try { sem.passada = await lerJSON('dados/tempo/semana_passada.json'); } catch (e) { sem.passada = null; }
+  try { sem.mes = await lerJSON('dados/tempo/mes.json'); } catch (e) { sem.mes = null; }
+  try { sem.mesPassado = await lerJSON('dados/tempo/mes_passado.json'); } catch (e) { sem.mesPassado = null; }
 
   const atualizado = new Date(sem.prev.gerado_em);
   document.getElementById('semana-abertura').textContent = fraseCinturao();
   document.getElementById('semana-atualizado').textContent =
-    `Previsão semanal do ECMWF, feita em ${atualizado.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} às ` +
+    `Previsão da semana (média de ECMWF, GFS e ICON), feita em ${atualizado.toLocaleDateString('pt-BR', { timeZone: 'America/Sao_Paulo' })} às ` +
     `${atualizado.toLocaleTimeString('pt-BR', { timeZone: 'America/Sao_Paulo', hour: '2-digit', minute: '2-digit' })}.`;
 
   const lista = document.getElementById('lista-semana'), porNome = {};

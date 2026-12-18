@@ -19,7 +19,7 @@
         <a href="index.html">Prever</a>
         <a href="#">Safra 2027</a>
         <a href="historico.html">Histórico</a>
-        <a href="semana.html">Tempo da semana</a>
+        <a href="semana.html">Semana e mês</a>
         <a href="cinturao.html">Cinturão citrícola</a>
         <a href="clima.html" class="ativo" aria-current="page">Clima</a>
         <a href="como-funciona.html">Como funciona</a>
@@ -34,11 +34,21 @@
         <h1>O clima do município</h1>
         <p>Como é o ano típico, quando falta água, quando a chuva volta no inverno, quanto gela, como tudo isso mudou desde 1961 e quanto o clima de cada ano mexeu na data da florada. Para cada município de São Paulo, Minas Gerais e dos estados vizinhos.</p>
       </div>
-      <div class="campo campo-busca">
-        <label for="busca-tend">Escolha o município</label>
-        <input type="text" id="busca-tend" list="lista-tend" placeholder="Digite o nome do município" autocomplete="off">
-        <datalist id="lista-tend"></datalist>
-        <p class="nota">Ou clique no mapa mais abaixo.</p>
+      <div>
+        <div class="abas-clima" role="tablist">
+          <button type="button" class="aba-clima" data-modo="municipios" role="tab" aria-selected="true">Todos os municípios</button>
+          <button type="button" class="aba-clima" data-modo="cinturao" role="tab" aria-selected="false">Cinturão citrícola</button>
+        </div>
+        <div class="campo campo-busca" id="escolha-municipio">
+          <label for="busca-tend">Escolha o município</label>
+          <input type="text" id="busca-tend" list="lista-tend" placeholder="Digite o nome do município" autocomplete="off">
+          <datalist id="lista-tend"></datalist>
+          <p class="nota">Ou clique no mapa mais abaixo.</p>
+        </div>
+        <div id="escolha-regiao" hidden>
+          <p class="nota">Escolha o cinturão inteiro ou uma das 12 regiões do Fundecitrus:</p>
+          <div id="lista-regioes-clima" class="lista-regioes-clima"></div>
+        </div>
       </div>
     </div>
   </section>
@@ -94,7 +104,7 @@
           <li><a href="index.html">Prever a florada</a></li>
           <li><a href="historico.html">Mapa da florada por município</a></li>
           <li><a href="cinturao.html">Cinturão citrícola</a></li>
-          <li><a href="semana.html">Tempo da semana</a></li>
+          <li><a href="semana.html">Semana e mês</a></li>
           <li><a href="clima.html">Clima do município</a></li>
           <li><a href="como-funciona.html">Como a florada acontece</a></li>
         </ul>

@@ -288,19 +288,11 @@ function blocoNormais(c) {
     <div class="frio-geada">${graficoGeada(n)}<p>Chance de pelo menos uma noite com mínima de 3 °C ou menos, em cada mês do inverno (1996–2025). Na baixada e na face sul do morro o frio é maior do que o do município.</p></div>`;
 }
 
-async function mostrarTendMunicipio(codigo) {
-  const caixa = document.getElementById('tend-municipio');
-  const m = tnd.municipios[codigo];
-  if (!m) return;
-  tnd.codigo = codigo;
-  caixa.innerHTML = '<p class="nota">Carregando o clima do município...</p>';
-  let c;
-  try { c = await climaDe(codigo); } catch (e) { c = null; }
-  if (!c) { caixa.innerHTML = `<h2>${m.n} (${m.uf})</h2><p>O clima deste município ainda está sendo calculado e entra no site em breve. Por enquanto, a aba já tem os municípios de Minas Gerais.</p>`; return; }
+function renderClima(titulo, c, subtitulo = '') {
   const temp = tendenciaDe(c.tmed_ano), dec = porDecada(c.tmed_ano);
   const ini = dec[0].media, fim = dec[5].media;
-  caixa.innerHTML = `
-    <h2>${m.n} (${m.uf})</h2>
+  return `
+    <h2>${titulo}</h2>${subtitulo ? `<p class="nota">${subtitulo}</p>` : ''}
     <p class="tend-frase">${c.normal ? `Um ano típico tem ${n2(c.normal.chuva.reduce((a, b) => a + b, 0))} mm de chuva. ` : ''}Nos anos 1960, a temperatura média do ano era de ${n2(ini, 1)} °C; de 2011 a 2020, de ${n2(fim, 1)} °C.
       ${temp ? `A tendência é de ${sinal(temp.porDecada, 2)} °C por década${temp.firme ? '' : ', mas pode ser acaso'}.` : ''}</p>
     ${blocoNormais(c)}
@@ -309,7 +301,74 @@ async function mostrarTendMunicipio(codigo) {
     <p class="nota">Barras claras: 2021 a 2025, só cinco anos. Tendência pelo método de Sen e teste de Mann-Kendall, de 1961 a 2025.</p>
     <h3>O clima e a florada</h3>
     ${blocoClimaFlorada(c)}`;
+}
+
+async function mostrarTendMunicipio(codigo) {
+  const caixa = document.getElementById('tend-municipio');
+  const m = tnd.municipios[codigo];
+  if (!m) return;
+  tnd.codigo = codigo;
+  caixa.innerHTML = '<p class="nota">Carregando o clima do município...</p>';
+  let c;
+  try { c = await climaDe(codigo); } catch (e) { c = null; }
+  if (!c) { caixa.innerHTML = `<h2>${m.n} (${m.uf})</h2><p>O clima deste município ainda está sendo calculado e entra no site em breve.</p>`; return; }
+  caixa.innerHTML = renderClima(`${m.n} (${m.uf})`, c, m.cint ? `Região de ${NOMES_REG_T[m.cint]}, no cinturão citrícola.` : '');
   realcarT();
+}
+
+// ---------- cinturão: regiões do Fundecitrus ----------
+
+const NOMES_REG_T = { TMG: 'Triângulo Mineiro', VOT: 'Votuporanga', SJO: 'São José do Rio Preto', BEB: 'Bebedouro', ALT: 'Altinópolis',
+  MAT: 'Matão', DUA: 'Duartina', BRO: 'Brotas', PFE: 'Porto Ferreira', LIM: 'Limeira', AVA: 'Avaré', ITG: 'Itapetininga' };
+const ORDEM_REG_T = ['TMG', 'VOT', 'SJO', 'BEB', 'ALT', 'MAT', 'DUA', 'BRO', 'PFE', 'LIM', 'AVA', 'ITG'];
+
+const medVals = v => { const x = v.filter(y => y != null); return x.length ? x.reduce((a, b) => a + b, 0) / x.length : null; };
+const medianaVals = v => { const x = v.filter(y => y != null); return x.length * 2 > v.length ? mediana(x) : null; };
+
+// Média dos municípios da região, ano a ano e mês a mês
+async function climaDaRegiao(reg) {
+  const cods = Object.keys(tnd.municipios).filter(c => tnd.municipios[c].cint && (reg === 'todas' || tnd.municipios[c].cint === reg));
+  const series = (await Promise.all(cods.map(c => climaDe(c).catch(() => null)))).filter(Boolean);
+  if (!series.length) return { c: null, n: 0, total: cods.length };
+  const out = {}, n = series[0].tmed_ano.length;
+  Object.keys(series[0]).filter(k => Array.isArray(series[0][k])).forEach(k => {
+    out[k] = Array.from({ length: n }, (_, i) => (k === 'volta' ? medianaVals : medVals)(series.map(s => (s[k] || [])[i] ?? null)));
+  });
+  const comNormal = series.filter(s => s.normal);
+  if (comNormal.length) {
+    out.normal = {};
+    Object.keys(comNormal[0].normal).forEach(v => {
+      out.normal[v] = Array.from({ length: 12 }, (_, k) => {
+        const vals = comNormal.map(s => s.normal[v][k]);
+        return v === 'tmax_rec' ? Math.max(...vals) : v === 'tmin_rec' ? Math.min(...vals) : medVals(vals);
+      });
+    });
+  }
+  return { c: out, n: series.length, total: cods.length };
+}
+
+async function mostrarRegiao(reg) {
+  const caixa = document.getElementById('tend-municipio');
+  tnd.regiao = reg;
+  document.querySelectorAll('.botao-regiao').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.reg === reg)));
+  caixa.innerHTML = '<p class="nota">Juntando o clima dos municípios da região...</p>';
+  const { c, n, total } = await climaDaRegiao(reg);
+  const titulo = reg === 'todas' ? 'Cinturão citrícola inteiro' : `Região de ${NOMES_REG_T[reg]}`;
+  if (!c) { caixa.innerHTML = `<h2>${titulo}</h2><p>O clima desta região ainda está sendo calculado e entra no site em breve.</p>`; return; }
+  caixa.innerHTML = renderClima(titulo, c, `Média dos ${n} municípios ${reg === 'todas' ? 'do cinturão' : 'da região'} (regiões do Fundecitrus)${n < total ? `; ${total - n} ainda sem dado` : ''}.`);
+}
+
+function trocarModo(modo) {
+  tnd.modo = modo;
+  document.querySelectorAll('.aba-clima').forEach(b => b.setAttribute('aria-selected', String(b.dataset.modo === modo)));
+  document.getElementById('escolha-municipio').hidden = modo !== 'municipios';
+  document.getElementById('escolha-regiao').hidden = modo !== 'cinturao';
+  if (modo === 'cinturao') mostrarRegiao(tnd.regiao || 'todas');
+  else if (tnd.codigo) mostrarTendMunicipio(tnd.codigo);
+  if (tnd.geo) {
+    const lim = modo === 'cinturao' ? tnd.limCinturao : tnd.limTodos;
+    if (lim) tnd.mapa.fitBounds(lim, { padding: [8, 8] });
+  }
 }
 
 // ---------- mapa ----------
@@ -362,9 +421,12 @@ async function desenharMapaT() {
         const t = tnd.tend.municipios[c], cfg = CAMADAS_T[tnd.camada], v = t && t[tnd.camada];
         return `<b>${m.n} (${m.uf})</b><br>${cfg.titulo}: ${v ? `${sinal(v[0], cfg.casas)} ${cfg.unid}${v[1] < 0.05 ? '' : ' (pode ser acaso)'}` : 'sem dado'}`;
       }, { sticky: true });
-      camada.on('click', () => escolherT(c));
+      camada.on('click', () => { if (tnd.modo === 'cinturao' && m.cint) mostrarRegiao(m.cint); else escolherT(c); });
     },
   }).addTo(tnd.mapa);
+  tnd.limTodos = tnd.geo.getBounds();
+  const cint = L.featureGroup(); tnd.geo.eachLayer(l => { const m = tnd.municipios[String(l.feature.properties.c)]; if (m && m.cint) cint.addLayer(L.geoJSON(l.feature)); });
+  tnd.limCinturao = cint.getLayers().length ? cint.getBounds() : null;
   legendaT();
 }
 
@@ -387,6 +449,11 @@ async function iniciarTend() {
   const ent = document.getElementById('busca-tend');
   ent.addEventListener('change', () => { const c = porNome[ent.value.trim()]; if (c) escolherT(c); });
   document.querySelectorAll('input[name="camada-tend"]').forEach(r => r.addEventListener('change', () => { tnd.camada = r.value; legendaT(); realcarT(); }));
+  document.querySelectorAll('.aba-clima').forEach(b => b.addEventListener('click', () => trocarModo(b.dataset.modo)));
+  const caixaReg = document.getElementById('lista-regioes-clima');
+  caixaReg.innerHTML = [['todas', 'Cinturão inteiro'], ...ORDEM_REG_T.map(k => [k, NOMES_REG_T[k]])]
+    .map(([k, n]) => `<button type="button" class="botao-regiao" data-reg="${k}" aria-pressed="false">${n}</button>`).join('');
+  caixaReg.querySelectorAll('.botao-regiao').forEach(b => b.addEventListener('click', () => mostrarRegiao(b.dataset.reg)));
   escolherT('3170206');
   if (typeof L !== 'undefined') await desenharMapaT();
 }
