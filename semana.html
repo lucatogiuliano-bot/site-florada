@@ -30,7 +30,7 @@
   <section class="abertura abertura-semana">
     <div class="conteudo">
       <div>
-        <h1>O tempo da semana no pomar</h1>
+        <h1>A semana no pomar</h1>
         <p id="semana-abertura">Carregando a previsão...</p>
         <p class="nota" id="semana-atualizado"></p>
       </div>
@@ -48,20 +48,23 @@
 
     <section class="cartao largo">
       <h2>O cinturão na semana</h2>
+      <fieldset class="campo campo-curto">
+        <legend>O que o mapa mostra</legend>
+        <div class="chips">
+          <label class="chip"><input type="radio" name="variavel-semana" value="chuva" checked> Chuva</label>
+          <label class="chip"><input type="radio" name="variavel-semana" value="temp"> Temperatura</label>
+        </div>
+      </fieldset>
       <div class="cinturao-semana">
         <div>
           <div id="mapa-semana" class="mapa mapa-semana"></div>
-          <div class="legenda-terco">
-            <span><span class="quadrado" style="background:#E9B36A"></span> abaixo do normal</span>
-            <span><span class="quadrado" style="background:#A9CBDD"></span> perto do normal</span>
-            <span><span class="quadrado" style="background:#2F6F98"></span> acima do normal</span>
-          </div>
-          <p class="nota">Chuva prevista para a semana, comparada com a mesma semana de 1996 a 2025. "Perto do normal" é o terço do meio dos anos. Clique num município para ver a previsão dele.</p>
+          <div id="legenda-semana" class="legenda-mapa"></div>
+          <p class="nota">Comparado com a mesma semana de 1996 a 2025. Na chuva, "perto do normal" é o terço do meio dos anos; na temperatura, até 1 °C de diferença. Clique num município para ver a semana dele.</p>
         </div>
         <div>
-          <h3>Chuva prevista por região</h3>
+          <h3>Por região</h3>
           <ul class="regioes-semana" id="regioes-semana"></ul>
-          <p class="nota"><span class="traco-normal"></span> traço: a chuva normal da semana na região.</p>
+          <p class="nota">Barra: chuva prevista na semana; <span class="traco-normal"></span> traço: a chuva normal. À direita, a temperatura média em relação ao normal.</p>
         </div>
       </div>
     </section>
@@ -74,7 +77,7 @@
 
     <section class="cartao">
       <h2>De onde vem a previsão</h2>
-      <p>A previsão é do modelo europeu (ECMWF), em dados abertos, lida pelo Open-Meteo para o centro de cada município. O normal de cada dia é a média de 1996 a 2025 do clima de Xavier et al. (2022). A chuva e a temperatura medidas vêm das estações do CIIAGRO, do Instituto Agronômico, usando a estação mais próxima; onde não há estação perto, o site usa a estimativa da NASA POWER e avisa.</p>
+      <p>A previsão é do modelo europeu (ECMWF), em dados abertos, lida pelo Open-Meteo para o centro de cada município toda segunda-feira. O site mostra o total da semana, e não dia a dia, porque o que a previsão acerta melhor é se a semana vai ser mais chuvosa ou mais seca, mais quente ou mais fria que o normal. O normal de cada dia é a média de 1996 a 2025 do clima de Xavier et al. (2022). A chuva e a temperatura medidas vêm das estações do CIIAGRO, do Instituto Agronômico, usando a estação mais próxima; onde não há estação perto, o site usa a estimativa da NASA POWER e avisa.</p>
       <p class="nota">Previsão para o município não é previsão para o talhão: chuva de verão cai em pancadas, e a fazenda ao lado pode ter outro número no pluviômetro.</p>
     </section>
   </main>

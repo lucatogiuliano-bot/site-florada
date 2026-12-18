@@ -1,16 +1,14 @@
 """Previsão da semana para os municípios do cinturão citrícola.
 
-Roda todo dia pelo GitHub Actions (.github/workflows/previsao-semana.yml): a página mostra sempre
-os 7 dias a partir de hoje.
+Roda toda segunda-feira pelo GitHub Actions (.github/workflows/previsao-semana.yml).
 
 1. Lê os municípios do cinturão em dados/municipios.json (os que têm "cint").
 2. Baixa a previsão diária do ECMWF (modelo IFS, dados abertos, CC BY 4.0)
    pelo Open-Meteo, de segunda a domingo.
 3. Calcula o normal de cada dia com o clima Xavier 1996-2025 de dados/clima/<código>.json.
 4. Grava dados/tempo/semana.json (lido pela tela "Previsão da semana")
-   e, às segundas-feiras (ou quando a data é dada na mão), uma cópia em
-   dados/tempo/arquivo/semana_<AAAA-MM-DD>.json: é a previsão guardada para
-   comparar depois com o que as estações mediram.
+   e uma cópia em dados/tempo/arquivo/semana_<AAAA-MM-DD>.json, que é a
+   previsão guardada para comparar depois com o que as estações mediram.
 
 Uso:  python scripts/tempo_semana.py            (semana que começa hoje)
       python scripts/tempo_semana.py 2026-12-14 (outra segunda-feira)
@@ -233,7 +231,8 @@ def main():
     if len(sys.argv) > 1:
         inicio = date.fromisoformat(sys.argv[1])
     else:
-        # hoje, no horário de Brasília: a semana mostrada começa sempre no dia da rodada
+        # hoje, no horário de Brasília: na rodada de segunda é a própria segunda;
+        # numa rodada feita à mão em outro dia, a semana começa no dia da rodada
         inicio = datetime.now(timezone(timedelta(hours=-3))).date()
     fim = inicio + timedelta(days=6)
     print(f"Previsão de {inicio:%d/%m/%Y} a {fim:%d/%m/%Y}")
@@ -256,10 +255,8 @@ def main():
         "municipios": saida,
     }
     os.makedirs(ARQUIVO, exist_ok=True)
-    caminhos = [os.path.join(SAIDA, "semana.json")]
-    if inicio.weekday() == 0 or len(sys.argv) > 1:     # segunda-feira: guarda para a comparação
-        caminhos.append(os.path.join(ARQUIVO, f"semana_{inicio.isoformat()}.json"))
-    for caminho in caminhos:
+    for caminho in (os.path.join(SAIDA, "semana.json"),
+                    os.path.join(ARQUIVO, f"semana_{inicio.isoformat()}.json")):
         with open(caminho, "w", encoding="utf-8") as f:
             json.dump(doc, f, ensure_ascii=False, separators=(",", ":"))
         print("gravado:", os.path.relpath(caminho, RAIZ))

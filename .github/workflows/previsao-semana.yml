@@ -3,7 +3,7 @@ name: Previsão da semana (ECMWF)
 on:
   schedule:
         # Todo dia às 09:00 UTC = 06:00 em Brasília (segunda-feira também guarda a semana para comparar)
-    - cron: "0 9 * * *"
+        - cron: "0 9 * * 1"
   workflow_dispatch:   # botão "Run workflow" para rodar na mão
 
 permissions:

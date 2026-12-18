@@ -388,3 +388,41 @@ select:disabled { opacity: .5; }
 .dia.passou { opacity: .5; }
 .selo-hoje { position: absolute; top: 0; left: 50%; transform: translateX(-50%); background: var(--laranja); color: #fff; font-size: 11px; font-weight: 700; padding: 0 8px; border-radius: 0 0 3px 3px; }
 .dia.hoje { padding-top: 18px; }
+.semana-nome { font-size: 1.6rem; margin: 0 0 12px; }
+.semana-nome span { display: block; font-family: var(--corpo); font-size: 1rem; font-weight: 400; color: var(--texto-2); }
+.semana-medidores { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 24px; border-top: 2px solid var(--folha); border-bottom: 1px solid var(--linha); padding: 16px 0; }
+.medidor { display: grid; grid-template-columns: 170px minmax(0, 1fr); gap: 14px; align-items: center; }
+.medidor .pluviometro { width: 170px; }
+.medidor + .medidor { border-left: 1px solid var(--linha); padding-left: 24px; }
+.medidor-rotulo { display: block; font-size: 14px; color: var(--texto-2); }
+.medidor-veredito { display: block; font-family: var(--titulo); font-stretch: 85%; font-weight: 800; font-size: 1.7rem; line-height: 1.15; margin: 2px 0 8px; color: var(--terra); }
+.medidor-veredito.acima { color: #2F6F98; }
+.medidor-veredito.abaixo, .medidor-veredito.t-quente { color: #B4581A; }
+.medidor-veredito.t-frio { color: #2F6F98; }
+.reg-temp { font-weight: 700; text-align: right; font-size: 15px; }
+.regioes-semana li { grid-template-columns: 9.5em minmax(0, 1fr) 6.4em 3.2em; }
+.passada-duas { display: grid; grid-template-columns: minmax(0, 3fr) minmax(0, 2fr); gap: 32px; margin-top: 8px; }
+.barras-semana { list-style: none; padding: 0; margin: 6px 0 10px; }
+.barras-semana li { display: grid; grid-template-columns: 5.5em minmax(0, 1fr) 4.5em; gap: 10px; align-items: center; padding: 5px 0; }
+.barras-semana b { text-align: right; }
+.barras-semana.temp li { grid-template-columns: 5.5em auto; }
+.barras-semana.temp b { text-align: left; font-family: var(--titulo); font-size: 1.4rem; }
+.bs-barra { height: 16px; background: var(--nevoa); border-radius: 2px; position: relative; }
+.bs-valor { position: absolute; left: 0; top: 0; bottom: 0; border-radius: 2px; }
+.bs-valor.prev { background: #fff; border: 1.6px dashed #3D7EA6; }
+.bs-valor.med { background: #3D7EA6; }
+.bs-valor.norm { background: #BFC7BE; }
+.certo { font-weight: 700; color: var(--folha); }
+.errado { font-weight: 700; color: var(--laranja-texto); }
+.regioes-passada { list-style: none; padding: 0; margin: 6px 0; columns: 2; column-gap: 32px; }
+.regioes-passada li { break-inside: avoid; display: flex; justify-content: space-between; gap: 10px; padding: 6px 0; border-bottom: 1px solid var(--nevoa); font-size: 15px; }
+.reg-par { display: flex; gap: 12px; color: var(--texto-2); }
+.reg-par b { color: var(--terra); }
+.reg-par b.agua { color: #2F6F98; }
+@media (max-width: 900px) {
+  .semana-medidores, .passada-duas { grid-template-columns: 1fr; }
+  .medidor + .medidor { border-left: 0; padding-left: 0; border-top: 1px solid var(--linha); padding-top: 16px; }
+  .regioes-passada { columns: 1; }
+}
+@media (max-width: 520px) { .medidor { grid-template-columns: 120px minmax(0, 1fr); } .medidor .pluviometro { width: 120px; } }
+.campo-curto { width: max-content; max-width: 100%; }
