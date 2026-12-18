@@ -135,3 +135,23 @@ input[type=text] { width: 100%; }
 .tabela-previa { border-collapse: collapse; margin: 8px 0; font-size: .92rem; }
 .tabela-previa th, .tabela-previa td { border-bottom: 1px solid #DDE5E0; padding: 4px 10px; text-align: left; }
 .tabela-previa select { max-width: 320px; }
+
+/* Mapa da florada (historico.html e cinturao.html) */
+.controles-mapa { display: flex; flex-wrap: wrap; gap: 16px 32px; align-items: flex-end; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: flex; align-items: center; gap: 8px; padding: 8px 14px; border: 1px solid #C9D1CC;
+        border-radius: 999px; cursor: pointer; font-weight: 600; }
+.chip:has(input:checked) { border: 2px solid var(--verde); background: var(--verde-claro); }
+fieldset.campo { border: 0; padding: 0; margin: 0; }
+.titulo-mapa { font-size: 1.1rem; }
+.mapa { height: 620px; border-radius: 12px; border: 1px solid var(--borda); }
+@media (max-width: 700px) { .mapa { height: 460px; } }
+.legenda-mapa { max-width: 520px; }
+.legenda-titulo { font-weight: 600; font-size: 15px; margin-bottom: 4px; }
+.legenda-barra { height: 14px; border-radius: 4px; }
+.legenda-marcas { position: relative; height: 20px; font-size: 13px; color: var(--texto-2); }
+.legenda-marcas span { position: absolute; transform: translateX(-50%); }
+.legenda-marcas span:first-child { transform: none; }
+.legenda-marcas span:last-child { transform: translateX(-100%); }
+.legenda-extra { font-size: 13px; color: var(--texto-2); display: flex; align-items: center; gap: 6px; margin-top: 4px; }
+.quadrado { display: inline-block; width: 14px; height: 14px; border-radius: 3px; border: 1px solid #ccc; }

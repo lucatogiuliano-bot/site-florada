@@ -1,0 +1,61 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Histórico · Previsão da florada</title>
+  <link rel="stylesheet" href="js/lib/leaflet/leaflet.css">
+  <link rel="stylesheet" href="css/base.css">
+</head>
+<body>
+  <header class="topo">
+    <div class="conteudo">
+      <span class="marca">Previsão da florada</span>
+      <nav>
+        <a href="index.html">Prever</a>
+        <a href="#">Safra 2027</a>
+        <a href="historico.html" class="ativo">Histórico</a>
+        <a href="#">Florada ano a ano</a>
+        <a href="cinturao.html">Cinturão citrícola</a>
+        <a href="#">Como funciona</a>
+        <a href="#">Dados</a>
+      </nav>
+    </div>
+  </header>
+
+  <main class="conteudo">
+    <section class="cartao">
+      <h2>Mapa da florada por município</h2>
+      <p>Escolha o ano e o tipo de pomar. Sem ano escolhido, o mapa mostra o ano normal, a data mais comum entre 1996 e 2025.</p>
+      <div class="controles-mapa">
+        <div class="campo">
+          <label for="ano-mapa">Ano</label>
+          <select id="ano-mapa"><option value="normal" selected>Ano normal (1996–2025)</option></select>
+        </div>
+        <fieldset class="campo">
+          <legend>Pomar</legend>
+          <div class="chips">
+            <label class="chip"><input type="radio" name="tipo-mapa" value="i" checked> Irrigado</label>
+            <label class="chip"><input type="radio" name="tipo-mapa" value="s"> Sequeiro (solo do município)</label>
+            <label class="chip"><input type="radio" name="tipo-mapa" value="s100"> Sequeiro (CAD de 100 mm)</label>
+          </div>
+        </fieldset>
+      </div>
+      <h3 id="titulo-mapa" class="titulo-mapa"></h3>
+      <p id="aviso-mapa" class="nota">Carregando o mapa...</p>
+      <div id="mapa" class="mapa"></div>
+      <div id="legenda-mapa" class="legenda-mapa"></div>
+      <div id="detalhe-mapa" class="bloco" hidden></div>
+      <p class="nota">Plena florada da laranja Pera calculada com o clima de Xavier et al. (2022). No irrigado, a florada depende só do calor depois de 21/06. No sequeiro, ela espera a chuva; nos invernos secos, vale a primeira chuva de pelo menos 20 mm em 5 dias depois da seca, como mostraram Soares-Colletti, Alvares e Sentelhas (2016). Passe o mouse (ou toque) num município para ver a data; clique para ver o ano normal.</p>
+    </section>
+  </main>
+
+  <footer class="conteudo">
+    <span>Previsão da florada de citros · modelo versão 1 · Contornos dos municípios: IBGE · Mapa de fundo: OpenStreetMap</span>
+  </footer>
+
+  <script>window.CONFIG_MAPA = { modo: 'brasil' };</script>
+  <script src="js/lib/leaflet/leaflet.js"></script>
+  <script src="js/mapa.js"></script>
+</body>
+</html>
