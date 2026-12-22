@@ -2,57 +2,17 @@
  "fonte": "UNIFEI, ferramenta de teleconexões (cópia do RMM do BoM)",
  "url": "https://meteorologia.unifei.edu.br/teleconexoes/cache/mjo.txt",
  "credito": "Índice RMM (Wheeler e Hendon, 2004). © Bureau of Meteorology, Commonwealth of Australia. Tendências calculadas pelo site com o clima de 1996–2025.",
- "gerado_em": "2026-12-15T10:54Z",
+ "gerado_em": "2026-12-22T19:57Z",
  "regra": "protocolo v85, seção R54",
  "hoje": {
-  "data": "2026-12-12",
+  "data": "2026-12-20",
   "fase": 3,
-  "amplitude": 2.85,
-  "ativa": true,
+  "amplitude": 0.78,
+  "ativa": false,
   "janela_21jun_31out": false,
-  "frase": "A MJO está na fase 3, com a chuva forte dela sobre o leste do Oceano Índico. No verão (dez–fev), de 1996 a 2025, dias com a MJO nesta fase vieram com chuva cerca de 15 % abaixo do normal no cinturão, no mesmo dia e nos 5 dias seguintes. É uma tendência fraca: ajuda a entender a previsão, mas não muda os números."
+  "frase": "A MJO está fraca (amplitude abaixo de 1). Quando ela está fraca, não se espera influência dela no tempo do cinturão."
  },
  "ultimos_90_dias": [
-  [
-   "2026-09-14",
-   1,
-   0.72
-  ],
-  [
-   "2026-09-15",
-   1,
-   0.55
-  ],
-  [
-   "2026-09-16",
-   8,
-   0.58
-  ],
-  [
-   "2026-09-17",
-   8,
-   0.81
-  ],
-  [
-   "2026-09-18",
-   8,
-   1.16
-  ],
-  [
-   "2026-09-19",
-   8,
-   1.2
-  ],
-  [
-   "2026-09-20",
-   8,
-   1.33
-  ],
-  [
-   "2026-09-21",
-   1,
-   1.34
-  ],
   [
    "2026-09-22",
    1,
@@ -462,6 +422,46 @@
    "2026-12-12",
    3,
    2.85
+  ],
+  [
+   "2026-12-13",
+   3,
+   2.93
+  ],
+  [
+   "2026-12-14",
+   3,
+   2.96
+  ],
+  [
+   "2026-12-15",
+   3,
+   2.76
+  ],
+  [
+   "2026-12-16",
+   3,
+   2.58
+  ],
+  [
+   "2026-12-17",
+   3,
+   2.24
+  ],
+  [
+   "2026-12-18",
+   3,
+   1.81
+  ],
+  [
+   "2026-12-19",
+   3,
+   1.16
+  ],
+  [
+   "2026-12-20",
+   3,
+   0.78
   ]
  ],
  "mes_passado": {
