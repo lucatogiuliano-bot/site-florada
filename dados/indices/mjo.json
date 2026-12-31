@@ -2,22 +2,17 @@
  "fonte": "UNIFEI, ferramenta de teleconexões (cópia do RMM do BoM)",
  "url": "https://meteorologia.unifei.edu.br/teleconexoes/cache/mjo.txt",
  "credito": "Índice RMM (Wheeler e Hendon, 2004). © Bureau of Meteorology, Commonwealth of Australia. Tendências calculadas pelo site com o clima de 1996–2025.",
- "gerado_em": "2026-12-30T20:20Z",
+ "gerado_em": "2026-12-31T20:37Z",
  "regra": "protocolo v85, seção R54",
  "hoje": {
-  "data": "2026-12-28",
-  "fase": 6,
-  "amplitude": 0.8,
+  "data": "2026-12-29",
+  "fase": 7,
+  "amplitude": 0.62,
   "ativa": false,
   "janela_21jun_31out": false,
   "frase": "A MJO está fraca (amplitude abaixo de 1). Quando ela está fraca, não se espera influência dela no tempo do cinturão."
  },
  "ultimos_90_dias": [
-  [
-   "2026-09-30",
-   1,
-   1.18
-  ],
   [
    "2026-10-01",
    1,
@@ -462,6 +457,11 @@
    "2026-12-28",
    6,
    0.8
+  ],
+  [
+   "2026-12-29",
+   7,
+   0.62
   ]
  ],
  "mes_passado": {
