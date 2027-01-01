@@ -13,6 +13,20 @@
    "epoca_com_sinal": false,
    "frase": "Em novembro, a MJO esteve ativa em 30 de 30 dias: 0 nas fases 7 e 8 e 26 nas fases 2 e 3. Nesta época do ano a MJO não mostrou relação clara com a chuva do cinturão, então ela fica só como informação.",
    "combinou": null
+  },
+  {
+   "ano": 2026,
+   "mes": 12,
+   "dias_no_arquivo": 30,
+   "dias_ativos": 19,
+   "fases_7_8": 0,
+   "fases_2_3": 19,
+   "fases_4_5": 0,
+   "saldo_7_8_menos_2_3": -0.63,
+   "tendencia": "menos chuva",
+   "epoca_com_sinal": false,
+   "frase": "Em dezembro, a MJO esteve ativa em 19 de 30 dias: 0 nas fases 7 e 8 e 19 nas fases 2 e 3. No verão (dez–fev), as fases 1 e 8 costumam vir com um pouco mais de chuva no cinturão e as fases 3, 4 e 7, com um pouco menos; o mês teve 0 dias no primeiro grupo e 13 no segundo. Nesta época a relação com a chuva do mês é fraca, então isto fica como informação.",
+   "combinou": null
   }
  ]
 }
