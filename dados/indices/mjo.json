@@ -2,22 +2,17 @@
  "fonte": "UNIFEI, ferramenta de teleconexões (cópia do RMM do BoM)",
  "url": "https://meteorologia.unifei.edu.br/teleconexoes/cache/mjo.txt",
  "credito": "Índice RMM (Wheeler e Hendon, 2004). © Bureau of Meteorology, Commonwealth of Australia. Tendências calculadas pelo site com o clima de 1996–2025.",
- "gerado_em": "2027-01-01T20:56Z",
+ "gerado_em": "2027-01-02T18:59Z",
  "regra": "protocolo v85, seção R54",
  "hoje": {
-  "data": "2026-12-30",
+  "data": "2026-12-31",
   "fase": 7,
-  "amplitude": 0.8,
+  "amplitude": 0.67,
   "ativa": false,
   "janela_21jun_31out": false,
   "frase": "A MJO está fraca (amplitude abaixo de 1). Quando ela está fraca, não se espera influência dela no tempo do cinturão."
  },
  "ultimos_90_dias": [
-  [
-   "2026-10-02",
-   1,
-   1.11
-  ],
   [
    "2026-10-03",
    8,
@@ -462,20 +457,25 @@
    "2026-12-30",
    7,
    0.8
+  ],
+  [
+   "2026-12-31",
+   7,
+   0.67
   ]
  ],
  "mes_passado": {
   "ano": 2026,
   "mes": 12,
-  "dias_no_arquivo": 30,
+  "dias_no_arquivo": 31,
   "dias_ativos": 19,
   "fases_7_8": 0,
   "fases_2_3": 19,
   "fases_4_5": 0,
-  "saldo_7_8_menos_2_3": -0.63,
+  "saldo_7_8_menos_2_3": -0.61,
   "tendencia": "menos chuva",
   "epoca_com_sinal": false,
-  "frase": "Em dezembro, a MJO esteve ativa em 19 de 30 dias: 0 nas fases 7 e 8 e 19 nas fases 2 e 3. No verão (dez–fev), as fases 1 e 8 costumam vir com um pouco mais de chuva no cinturão e as fases 3, 4 e 7, com um pouco menos; o mês teve 0 dias no primeiro grupo e 13 no segundo. Nesta época a relação com a chuva do mês é fraca, então isto fica como informação.",
+  "frase": "Em dezembro, a MJO esteve ativa em 19 de 31 dias: 0 nas fases 7 e 8 e 19 nas fases 2 e 3. No verão (dez–fev), as fases 1 e 8 costumam vir com um pouco mais de chuva no cinturão e as fases 3, 4 e 7, com um pouco menos; o mês teve 0 dias no primeiro grupo e 13 no segundo. Nesta época a relação com a chuva do mês é fraca, então isto fica como informação.",
   "combinou": null
  },
  "efeito_por_estacao": {
